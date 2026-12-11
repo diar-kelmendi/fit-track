@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — FitTrack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="auth-navbar">
+    <a class="ft-brand" href="index.html">
+      Fit<span>Track</span><span class="ft-brand-dot ms-1"></span>
+    </a>
+  </nav>
+
+  <div class="auth-page-wrapper">
+    <main class="auth-page" id="main-content" tabindex="-1">
+      <div class="auth-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="auth-card">
+          <div class="auth-logo" aria-hidden="true">Fit<span>Track</span></div>
+          <div class="auth-tagline">Track · Train · Transform</div>
+          <h1 class="auth-title">Welcome Back</h1>
+          <p class="auth-subtitle">Log in to access your workouts and goals.</p>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="login-email">Email Address</label>
+              <div style="position:relative;">
+                <input type="email" id="login-email" class="form-control-custom" placeholder="you@example.com" autocomplete="email" required />
+                <span class="input-icon" aria-hidden="true">✉</span>
+              </div>
+            </div>
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="login-password">Password</label>
+              <div class="password-wrap" style="position:relative;">
+                <input type="password" id="login-password" class="form-control-custom" placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" class="password-toggle"><i class="bi bi-eye" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="remember-row">
+              <label class="custom-check" for="remember-me"><input type="checkbox" id="remember-me" aria-describedby="remember-me-help"> Remember me</label>
+              <span class="visually-hidden" id="remember-me-help">Keeps your login copy in this browser after you close the tab. Do not use on shared computers.</span>
+              <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn-pear-full">Log In</button>
+            <p class="auth-legal-footer" style="margin-top:0.85rem;">By logging in you agree to our <a href="terms.html">Terms &amp; Conditions</a>.</p>
+          </form>
+
+          <div class="auth-divider"><span>or continue as</span></div>
+          <a href="index.html" class="btn-ghost-full"><span aria-hidden="true">👤</span> Continue as Guest</a>
+          <div class="auth-switch">New to FitTrack? <a href="signup.html">Create a free account →</a></div>
+          <div class="auth-legal-footer">
+            &copy; 2026 FitTrack (school project) &middot; <a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="cookies.html">Cookie Notice</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>
+
+
+

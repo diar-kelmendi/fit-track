@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goals — FitTrack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="ft-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="exercises.html">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link active" href="goals.html">Goals</a></li>
+          <li class="nav-item" id="bmiNavItem"><a class="nav-link" href="bmi.html">BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="ai.html">AI Trainer</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="nav-auth-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="goals-page">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="goals-header">
+        <div>
+          <div class="section-label">Tracking</div>
+          <h1 class="goals-title">My Goals</h1>
+          <p class="goals-sub" id="goalsSub">Set, track, and achieve your fitness goals.</p>
+        </div>
+        <button type="button" class="btn-pear" id="addGoalBtn" style="padding:0.65rem 1.4rem;font-size:0.85rem;">+ Add Goal</button>
+      </div>
+      <aside class="ft-notice" aria-label="Health notice"><span class="ft-notice-icon" aria-hidden="true">⚠️</span><p class="mb-0"><strong>Health notice:</strong> FitTrack gives general information only, not medical advice. Talk to a doctor before you start a new training programme, especially if you have a health condition, an injury or are pregnant. Stop straight away if you feel pain, dizziness or shortness of breath. Set goals that are realistic for you; aggressive weight-loss targets can be unhealthy.</p></aside>
+
+      <!-- Stats bar -->
+      <div class="goals-stats-bar" id="goalsStatsBar">
+        <div class="goal-stat-pill">
+          <span class="goal-stat-pill-num" id="statTotal">0</span>
+          <span class="goal-stat-pill-label">Total Goals</span>
+        </div>
+        <div class="goal-stat-pill">
+          <span class="goal-stat-pill-num" style="color:var(--success);" id="statCompleted">0</span>
+          <span class="goal-stat-pill-label">Completed</span>
+        </div>
+        <div class="goal-stat-pill">
+          <span class="goal-stat-pill-num" style="color:var(--warning);" id="statInProgress">0</span>
+          <span class="goal-stat-pill-label">In Progress</span>
+        </div>
+        <div class="goal-stat-pill">
+          <span class="goal-stat-pill-num" style="color:var(--pear);" id="statPercent">0%</span>
+          <span class="goal-stat-pill-label">Avg Progress</span>
+        </div>
+      </div>
+
+      <!-- Guest banner -->
+      <div class="goals-guest-banner" id="guestBanner" style="display:none;">
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--ceiling-white);">You are browsing as a Guest</div>
+          <div style="font-size:0.85rem;color:var(--laurel);">Create a free account to set and track your own goals.</div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="signup.html" class="btn-pear" style="padding:0.5rem 1.2rem;font-size:0.82rem;">Sign Up Free</a>
+          <a href="login.html" class="btn-outline-pear" style="padding:0.5rem 1.2rem;font-size:0.82rem;">Log In</a>
+        </div>
+      </div>
+
+      <!-- Free plan upgrade banner -->
+      <div class="goals-guest-banner" id="freePlanBanner" style="display:none;">
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--ceiling-white);">Goals require a Starter plan or above</div>
+          <div style="font-size:0.85rem;color:var(--laurel);">Upgrade from <strong style="color:var(--pear);">€14.99/month</strong> to set and track your own goals.</div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="pricing.html" class="btn-pear" style="padding:0.5rem 1.2rem;font-size:0.82rem;">View Plans</a>
+        </div>
+      </div>
+
+      <!-- Category filter -->
+      <div class="ex-filters" id="goalCatFilters" style="margin-bottom:2rem;" role="group" aria-label="Filter goals by category">
+        <button type="button" class="ex-filter-btn active" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" class="ex-filter-btn" data-cat="strength" aria-pressed="false"><span aria-hidden="true">💪</span> Strength</button>
+        <button type="button" class="ex-filter-btn" data-cat="cardio" aria-pressed="false"><span aria-hidden="true">🏃</span> Cardio</button>
+        <button type="button" class="ex-filter-btn" data-cat="weight" aria-pressed="false"><span aria-hidden="true">⚖️</span> Weight</button>
+        <button type="button" class="ex-filter-btn" data-cat="habit" aria-pressed="false"><span aria-hidden="true">📅</span> Habit</button>
+        <button type="button" class="ex-filter-btn" data-cat="nutrition" aria-pressed="false"><span aria-hidden="true">🥗</span> Nutrition</button>
+        <button type="button" class="ex-filter-btn" data-cat="flexibility" aria-pressed="false"><span aria-hidden="true">🧘</span> Flexibility</button>
+      </div>
+
+      <!-- Goals Grid -->
+      <div class="row g-3" id="goalsGrid"></div>
+
+      <!-- Empty state -->
+      <div id="goalsEmpty" style="display:none;" class="ex-empty">
+        <div style="font-size:3rem;margin-bottom:1rem;" aria-hidden="true">🎯</div>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--ceiling-white);">No goals yet</h2>
+        <div style="color:var(--laurel);font-size:0.85rem;margin-bottom:1.5rem;">Set your first goal and start tracking your progress.</div>
+        <button type="button" class="btn-pear" onclick="document.getElementById('addGoalBtn').click()" style="padding:0.65rem 1.4rem;font-size:0.85rem;">+ Add Your First Goal</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Add / Edit Goal Modal -->
+  <div class="ex-modal-overlay" id="goalModalOverlay">
+    <div class="ex-modal" style="max-width:500px;">
+      <button type="button" class="ex-modal-close" id="goalModalClose" aria-label="Close">✕</button>
+      <h2 class="ex-modal-title" id="goalModalTitle">New Goal</h2>
+      <p style="color:var(--laurel);font-size:0.85rem;margin-bottom:1.5rem;">Track your progress toward a specific fitness target.</p>
+
+      <div class="form-group-custom">
+        <label class="form-label-custom" for="goalTitle">Goal Title</label>
+        <input type="text" id="goalTitle" class="form-control-custom" placeholder="e.g. Bench press 100kg" maxlength="100" required aria-required="true" />
+      </div>
+
+      <div class="row g-2">
+        <div class="col-6">
+          <div class="form-group-custom">
+            <label class="form-label-custom" for="goalCategory">Category</label>
+            <select id="goalCategory" class="select-custom">
+              <option value="strength">💪 Strength</option>
+              <option value="cardio">🏃 Cardio</option>
+              <option value="weight">⚖️ Weight</option>
+              <option value="habit">📅 Habit</option>
+              <option value="nutrition">🥗 Nutrition</option>
+              <option value="flexibility">🧘 Flexibility</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="form-group-custom">
+            <label class="form-label-custom" for="goalUnit">Unit</label>
+            <input type="text" id="goalUnit" class="form-control-custom" placeholder="kg, km, sessions..." maxlength="20" required aria-required="true" />
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-2">
+        <div class="col-6">
+          <div class="form-group-custom">
+            <label class="form-label-custom" for="goalCurrent">Current Value</label>
+            <input type="number" id="goalCurrent" class="form-control-custom" placeholder="0" min="0" step="any" />
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="form-group-custom">
+            <label class="form-label-custom" for="goalTarget">Target Value</label>
+            <input type="number" id="goalTarget" class="form-control-custom" placeholder="100" min="0" step="any" required aria-required="true" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group-custom">
+        <label class="form-label-custom" for="goalDeadline">Deadline (optional)</label>
+        <input type="date" id="goalDeadline" class="form-control-custom" />
+      </div>
+
+      <div class="form-group-custom">
+        <label class="form-label-custom" for="goalNotes">Notes (optional)</label>
+        <textarea id="goalNotes" class="form-control-custom" placeholder="Add any notes about this goal..." style="height:80px;resize:none;"></textarea>
+      </div>
+
+      <!-- Templates -->
+      <div style="margin-bottom:1.25rem;">
+        <h3 class="form-label-custom" id="goalTemplatesLabel">Quick Templates</h3>
+        <div class="goal-templates" id="goalTemplates" role="group" aria-labelledby="goalTemplatesLabel"></div>
+      </div>
+
+      <button type="button" class="btn-pear-full" id="goalSaveBtn">Save Goal</button>
+    </div>
+  </div>
+
+  <!-- Update Progress Modal -->
+  <div class="ex-modal-overlay" id="progressModalOverlay">
+    <div class="ex-modal" style="max-width:420px;">
+      <button type="button" class="ex-modal-close" id="progressModalClose" aria-label="Close">✕</button>
+      <h2 class="ex-modal-title" id="progressModalTitle">Update Progress</h2>
+      <p style="color:var(--laurel);font-size:0.85rem;margin-bottom:1.5rem;" id="progressModalSub"></p>
+
+      <div class="form-group-custom">
+        <label class="form-label-custom" for="progressValue">New Current Value</label>
+        <input type="number" id="progressValue" class="form-control-custom" min="0" step="any" />
+      </div>
+
+      <div class="goal-progress-preview" aria-live="polite">
+        <div class="goal-progress-bar-track" aria-hidden="true">
+          <div class="goal-progress-bar-fill" id="progressPreviewBar" style="width:0%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:0.4rem;">
+          <span style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--laurel);" id="progressPreviewPct">0%</span>
+          <span style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--laurel);" id="progressPreviewVal"></span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-pear-full" id="progressSaveBtn">Update Progress</button>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="ex-modal-overlay" id="deleteConfirmOverlay">
+    <div class="ex-modal" role="alertdialog" aria-describedby="deleteGoalDesc" style="max-width:400px;text-align:center;">
+      <div style="font-size:3rem;margin-bottom:0.5rem;" aria-hidden="true">⚠️</div>
+      <h2 class="ex-modal-title">Delete Goal</h2>
+      <p id="deleteGoalDesc" style="color:var(--laurel);font-size:0.9rem;margin-bottom:1.5rem;">Are you sure you want to delete <strong id="deleteGoalName" style="color:var(--ceiling-white);">this goal</strong>? This action cannot be undone.</p>
+      
+      <div class="d-flex gap-3 justify-content-center align-items-center">
+        <button type="button" id="deleteConfirmCancel" class="ft-btn-secondary" data-dialog-close data-autofocus>Cancel</button>
+        <button type="button" class="btn-pear-full" id="deleteConfirmYes" style="background:var(--danger-strong);border-color:var(--danger-strong);color:#ffffff;padding:0.6rem 1.5rem;font-size:0.9rem;">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/goals-db.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script>
+
+    const CAT_COLORS_G = {
+      strength:'#bcff00', cardio:'#00d4ff', weight:'#ff9900',
+      habit:'#cc88ff', nutrition:'#00ff88', flexibility:'#ff6688'
+    };
+
+    let goals = [];
+    let editingGoalId = null;
+    let updatingGoalId = null;
+    let activeCatFilter = 'all';
+    let isGuest = false;
+    let canUseGoals = false;
+
+    // ── Init ──────────────────────────────────────────
+    async function init() {
+      const user = getUser();
+
+      if (!user) {
+        // Guest: show banner, hide add button & stats, show blurred demo goals
+        isGuest = true;
+        canUseGoals = false;
+        document.getElementById('guestBanner').style.display = 'flex';
+        document.getElementById('addGoalBtn').style.display = 'none';
+        document.getElementById('goalsStatsBar').style.display = 'none';
+        renderGuestGoals();
+        return;
+      }
+
+      // Admin always gets full access
+      if (isAdmin()) {
+        canUseGoals = true;
+        await loadGoals();
+        renderGoals();
+        renderTemplates();
+        return;
+      }
+
+      const sub = getUserSubscription();
+      const plan = sub?.plan || 'free';
+
+      if (plan === 'free') {
+        // Logged in but free plan: show upgrade banner, hide add button & stats, show blurred demo goals
+        canUseGoals = false;
+        document.getElementById('freePlanBanner').style.display = 'flex';
+        document.getElementById('addGoalBtn').style.display = 'none';
+        document.getElementById('goalsStatsBar').style.display = 'none';
+        renderGuestGoals();
+        return;
+      }
+
+      // Starter+ plan: full access
+      canUseGoals = true;
+      await loadGoals();
+      renderGoals();
+      renderTemplates();
+    }
+
+    async function loadGoals() {
+      try {
+        const res = await fetch('../backend/api/goals.php', { credentials: 'include' });
+        const data = await res.json();
+        goals = (data.goals || []).map(g => ({
+          ...g,
+          id: String(g.id),
+          start: parseFloat(g.start_value),
+          current: parseFloat(g.current_value) || 0,
+          target: parseFloat(g.target) || 0,
+        }));
+      } catch (err) {
+        console.error('Failed to load goals:', err);
+        goals = [];
+      }
+    }
+
+    // ── Helper: calculate progress ────────────────────
+    function calcGoalProgress(goal, simulatedCurrent = null) {
+      const cur = simulatedCurrent !== null ? simulatedCurrent : (parseFloat(goal.current) || 0);
+      const tgt = parseFloat(goal.target) || 1;
+      let start = parseFloat(goal.start);
+      // Fallback start_value for old goals: if current > target, assume it started at current, else 0
+      if (isNaN(start)) start = (cur > tgt) ? cur : 0;
+      
+      let pct, isComplete;
+      if (start > tgt) { // Decrease goal
+        const total = start - tgt;
+        const progress = start - cur;
+        pct = total > 0 ? (progress / total) * 100 : 100;
+        isComplete = cur <= tgt;
+      } else { // Increase goal
+        const total = tgt - start;
+        const progress = cur - start;
+        pct = total > 0 ? (progress / total) * 100 : 100;
+        isComplete = cur >= tgt;
+      }
+      return { 
+        pct: Math.max(0, Math.min(Math.round(pct), 100)), 
+        isComplete, cur, tgt, start 
+      };
+    }
+
+    // ── Render goals ──────────────────────────────────
+    function renderGoals() {
+      const grid = document.getElementById('goalsGrid');
+      const empty = document.getElementById('goalsEmpty');
+
+      updateStatsBar();
+
+      let filtered = activeCatFilter === 'all'
+        ? goals
+        : goals.filter(g => g.category === activeCatFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+
+      grid.innerHTML = filtered.map(goal => {
+        const p = calcGoalProgress(goal);
+        const color = CAT_COLORS_G[goal.category] || '#bcff00';
+        const daysLeft = goal.deadline ? getDaysLeft(goal.deadline) : null;
+        const t = escapeHtml(goal.title), u = escapeHtml(goal.unit), c = escapeHtml(goal.category);
+
+        return `
+          <div class="col-sm-6 col-lg-4">
+            <div class="goal-card ${p.isComplete ? 'goal-complete' : ''}">
+              <div class="goal-card-top">
+                <div class="goal-card-icon" style="background:${color}18;" aria-hidden="true">${getCatIcon(goal.category)}</div>
+                <div class="goal-card-badges">
+                  <span class="ex-badge-cat" style="border-color:${color};">${c}</span>
+                  ${p.isComplete ? '<span class="goal-complete-badge">✓ Complete</span>' : ''}
+                </div>
+                <div class="goal-card-actions">
+                  <button type="button" class="goal-action-btn" onclick="openEditGoal('${goal.id}')" aria-label="Edit goal: ${t}"><span aria-hidden="true">✎</span></button>
+                  <button type="button" class="goal-action-btn danger" onclick="deleteGoal('${goal.id}')" aria-label="Delete goal: ${t}"><span aria-hidden="true">✕</span></button>
+                </div>
+              </div>
+
+              <h2 class="goal-card-title">${t}</h2>
+
+              ${goal.notes ? `<div class="goal-card-notes">${escapeHtml(goal.notes)}</div>` : ''}
+
+              <div class="goal-card-progress">
+                <div class="goal-progress-bar-track" aria-hidden="true">
+                  <div class="goal-progress-bar-fill" style="width:${p.pct}%;background:${color};"></div>
+                </div>
+                <div class="goal-progress-labels">
+                  <span style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--ceiling-white);">${p.pct}%<span class="visually-hidden"> done</span></span>
+                  <span style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--laurel);">${p.cur} / ${p.tgt} ${u}</span>
+                </div>
+              </div>
+
+              ${daysLeft !== null ? `
+                <div class="goal-deadline ${daysLeft < 7 ? 'urgent' : ''}">
+                  ${daysLeft < 0 ? '⚠ Overdue' : daysLeft === 0 ? '⚡ Due today' : `📅 ${daysLeft} days left`}
+                </div>
+              ` : ''}
+
+              ${!p.isComplete ? `
+                <button type="button" class="goal-update-btn" onclick="openUpdateProgress('${goal.id}')">Update Progress<span class="visually-hidden">: ${t}</span></button>
+              ` : `
+                <div style="text-align:center;font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--success);padding:0.5rem;"><span aria-hidden="true">🎉</span> Goal Achieved!</div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGuestGoals() {
+      const grid = document.getElementById('goalsGrid');
+      const empty = document.getElementById('goalsEmpty');
+      empty.style.display = 'none';
+
+      const allDemo = [
+        { title:'Bench Press 100kg', category:'strength', current:75, target:100, unit:'kg', notes:'Making great progress!' },
+        { title:'Run 5km', category:'cardio', current:3.2, target:5, unit:'km', notes:'' },
+        { title:'Lose 8kg', category:'weight', current:4, target:8, unit:'kg', notes:'Halfway there' },
+        { title:'Train 4x/week', category:'habit', current:3, target:4, unit:'sessions', notes:'' },
+        { title:'Eat 5 Fruits/Day', category:'nutrition', current:3, target:5, unit:'portions', notes:'Stay consistent!' },
+        { title:'Weekly Stretching', category:'flexibility', current:2, target:4, unit:'sessions', notes:'Daily stretching helps' },
+      ];
+
+      const filtered = activeCatFilter === 'all'
+        ? allDemo
+        : allDemo.filter(g => g.category === activeCatFilter);
+
+      const cardsHTML = filtered.map(goal => {
+        const pct = Math.round((goal.current / goal.target) * 100);
+        const color = CAT_COLORS_G[goal.category] || '#bcff00';
+        return `
+          <div class="col-sm-6 col-lg-3">
+            <div class="goal-card" style="pointer-events:none;">
+              <div class="goal-card-top">
+                <div class="goal-card-icon" style="background:${color}18;" aria-hidden="true">${getCatIcon(goal.category)}</div>
+                <span class="ex-badge-cat" style="border-color:${color};">${goal.category}</span>
+              </div>
+              <h2 class="goal-card-title">${goal.title}</h2>
+              ${goal.notes ? `<div class="goal-card-notes">${goal.notes}</div>` : ''}
+              <div class="goal-card-progress">
+                <div class="goal-progress-bar-track">
+                  <div class="goal-progress-bar-fill" style="width:${pct}%;background:${color};"></div>
+                </div>
+                <div class="goal-progress-labels">
+                  <span style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--ceiling-white);">${pct}%</span>
+                  <span style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--laurel);">${goal.current} / ${goal.target} ${goal.unit}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.innerHTML = `
+        <div class="col-12">
+          <div class="goals-locked-wrap">
+            <p class="visually-hidden">Example goals with sample data:</p>
+            <div class="row g-3" aria-hidden="true">
+              ${cardsHTML}
+            </div>
+            <div class="goals-locked-overlay">
+              <div class="goals-locked-icon" aria-hidden="true">🔒</div>
+              <div class="goals-locked-title">Upgrade to Track Goals</div>
+              <p class="goals-locked-desc">Goals tracking requires a Starter plan or above.</p>
+              <a href="pricing.html" class="btn-pear" style="padding:0.65rem 1.4rem;font-size:0.85rem;">View Plans</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateStatsBar() {
+      const total = goals.length;
+      const completed = goals.filter(g => calcGoalProgress(g).isComplete).length;
+      const inProgress = goals.filter(g => {
+        const p = calcGoalProgress(g);
+        return p.pct > 0 && !p.isComplete;
+      }).length;
+      const avgPct = total > 0
+        ? Math.round(goals.reduce((acc, g) => acc + calcGoalProgress(g).pct, 0) / total)
+        : 0;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statCompleted').textContent = completed;
+      document.getElementById('statInProgress').textContent = inProgress;
+      document.getElementById('statPercent').textContent = avgPct + '%';
+    }
+
+    // ── Add / Edit goal modal ─────────────────────────
+    document.getElementById('addGoalBtn').addEventListener('click', () => {
+      const user = getUser();
+      if (!user) { window.location.href = 'login.html'; return; }
+
+      // Double-check plan access even if button is somehow visible
+      if (!canUseGoals) {
+        showToast('Upgrade to Starter or above to add goals.', 'error');
+        setTimeout(() => navigateTo('pricing.html'), 1500);
+        return;
+      }
+
+      editingGoalId = null;
+      document.getElementById('goalModalTitle').textContent = 'New Goal';
+      document.getElementById('goalTitle').value = '';
+      document.getElementById('goalCategory').value = 'strength';
+      document.getElementById('goalUnit').value = '';
+      document.getElementById('goalCurrent').value = '0';
+      document.getElementById('goalTarget').value = '';
+      document.getElementById('goalDeadline').value = '';
+      document.getElementById('goalNotes').value = '';
+      clearFieldErrors(document.getElementById('goalModalOverlay'));
+      document.getElementById('goalModalOverlay').classList.add('open');
+    });
+
+    function openEditGoal(id) {
+      const goal = goals.find(g => String(g.id) === String(id));
+      if (!goal) return;
+      editingGoalId = id;
+      document.getElementById('goalModalTitle').textContent = 'Edit Goal';
+      document.getElementById('goalTitle').value = goal.title;
+      document.getElementById('goalCategory').value = goal.category;
+      document.getElementById('goalUnit').value = goal.unit;
+      document.getElementById('goalCurrent').value = goal.current;
+      document.getElementById('goalTarget').value = goal.target;
+      document.getElementById('goalDeadline').value = goal.deadline || '';
+      document.getElementById('goalNotes').value = goal.notes || '';
+      document.getElementById('goalModalOverlay').classList.add('open');
+    }
+
+    document.getElementById('goalModalClose').addEventListener('click', () => {
+      document.getElementById('goalModalOverlay').classList.remove('open');
+    });
+
+    document.getElementById('goalSaveBtn').addEventListener('click', async () => {
+      if (!canUseGoals) return;
+
+      const title = document.getElementById('goalTitle').value.trim();
+      const category = document.getElementById('goalCategory').value;
+      const unit = document.getElementById('goalUnit').value.trim();
+      const current_value = parseFloat(document.getElementById('goalCurrent').value) || 0;
+      const target = parseFloat(document.getElementById('goalTarget').value);
+      const deadline = document.getElementById('goalDeadline').value;
+      const notes = document.getElementById('goalNotes').value.trim();
+
+      const modal = document.getElementById('goalModalOverlay');
+      clearFieldErrors(modal);
+      let firstBad = null;
+      const bad = (id, msg) => { const el = document.getElementById(id); setFieldError(el, msg); firstBad = firstBad || el; };
+      if (!title) bad('goalTitle', 'Enter a goal title.');
+      if (!unit) bad('goalUnit', 'Enter a unit, for example kg, km or sessions.');
+      if (!target || target <= 0) bad('goalTarget', 'Enter a target value greater than 0.');
+      if (firstBad) { firstBad.focus(); announce('Please correct the highlighted fields.', true); return; }
+
+      const saveBtn = document.getElementById('goalSaveBtn');
+      const originalText = saveBtn.textContent;
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
+      try {
+        if (editingGoalId) {
+          const res = await fetch(`../backend/api/goals.php?id=${editingGoalId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, category, unit, current_value, target, deadline, notes })
+          });
+          const data = await res.json();
+          if (data.error) throw new Error(data.error);
+          showToast('Goal updated!', 'success');
+        } else {
+          const res = await fetch('../backend/api/goals.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, category, unit, current_value, target, deadline, notes, icon: '🎯' })
+          });
+          const data = await res.json();
+          if (data.error) throw new Error(data.error);
+          showToast('Goal added!', 'success');
+        }
+
+        await loadGoals();
+        renderGoals();
+        document.getElementById('goalModalOverlay').classList.remove('open');
+      } catch (err) {
+        showToast(err.message || 'Error saving goal.', 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = originalText;
+      }
+    });
+
+    // ── Update progress modal ─────────────────────────
+    function openUpdateProgress(id) {
+      const goal = goals.find(g => String(g.id) === String(id));
+      if (!goal) return;
+      updatingGoalId = id;
+      
+      const p = calcGoalProgress(goal);
+
+      document.getElementById('progressModalTitle').textContent = goal.title;
+      document.getElementById('progressModalSub').textContent = `Current: ${p.cur} ${goal.unit} → Target: ${p.tgt} ${goal.unit}`;
+      document.getElementById('progressValue').value = p.cur;
+      document.getElementById('progressPreviewVal').textContent = `${p.cur} / ${p.tgt} ${goal.unit}`;
+
+      const color = CAT_COLORS_G[goal.category] || '#bcff00';
+      document.getElementById('progressPreviewBar').style.width = p.pct + '%';
+      document.getElementById('progressPreviewBar').style.background = color;
+      document.getElementById('progressPreviewPct').textContent = p.pct + '%';
+      document.getElementById('progressPreviewPct').style.color = 'var(--ceiling-white)';
+
+      document.getElementById('progressModalOverlay').classList.add('open');
+    }
+
+    document.getElementById('progressValue').addEventListener('input', () => {
+      const goal = goals.find(g => String(g.id) === String(updatingGoalId));
+      if (!goal) return;
+      const val = parseFloat(document.getElementById('progressValue').value) || 0;
+      
+      const p = calcGoalProgress(goal, val);
+      const color = CAT_COLORS_G[goal.category] || '#bcff00';
+      
+      document.getElementById('progressPreviewBar').style.width = p.pct + '%';
+      document.getElementById('progressPreviewBar').style.background = color;
+      document.getElementById('progressPreviewPct').textContent = p.pct + '%';
+      document.getElementById('progressPreviewPct').style.color = 'var(--ceiling-white)';
+      document.getElementById('progressPreviewVal').textContent = `${p.cur} / ${p.tgt} ${goal.unit}`;
+    });
+
+    document.getElementById('progressModalClose').addEventListener('click', () => {
+      document.getElementById('progressModalOverlay').classList.remove('open');
+    });
+
+    document.getElementById('progressSaveBtn').addEventListener('click', async () => {
+      const val = parseFloat(document.getElementById('progressValue').value);
+      const pv = document.getElementById('progressValue');
+      setFieldError(pv, '');
+      if (isNaN(val) || val < 0) { setFieldError(pv, 'Enter a number of 0 or more.'); pv.focus(); return; }
+
+      const idx = goals.findIndex(g => g.id === updatingGoalId);
+      if (idx === -1) return;
+
+      const saveBtn = document.getElementById('progressSaveBtn');
+      const originalText = saveBtn.textContent;
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
+      try {
+        const res = await fetch(`../backend/api/goals.php?id=${updatingGoalId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ current_value: val })
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+
+        await loadGoals();
+        renderGoals();
+        document.getElementById('progressModalOverlay').classList.remove('open');
+
+        if (val >= goals[idx].target) {
+          showToast('Goal achieved! Congratulations!', 'success');
+        } else {
+          showToast('Progress updated!', 'success');
+        }
+      } catch (err) {
+        showToast(err.message || 'Error updating progress.', 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = originalText;
+      }
+    });
+
+    // ── Delete goal ───────────────────────────────────
+    let pendingDeleteId = null;
+
+    function deleteGoal(id) {
+      pendingDeleteId = id;
+      const goal = goals.find(g => String(g.id) === String(id));
+      document.getElementById('deleteGoalName').textContent = goal ? goal.title : 'this goal';
+      document.getElementById('deleteConfirmOverlay').classList.add('open');
+    }
+
+    document.getElementById('deleteConfirmCancel').addEventListener('click', () => {
+      document.getElementById('deleteConfirmOverlay').classList.remove('open');
+      pendingDeleteId = null;
+    });
+
+    document.getElementById('deleteConfirmYes').addEventListener('click', async () => {
+      if (!pendingDeleteId) return;
+      const btn = document.getElementById('deleteConfirmYes');
+      btn.disabled = true;
+      btn.textContent = 'Deleting...';
+
+      try {
+        const res = await fetch(`../backend/api/goals.php?id=${pendingDeleteId}`, {
+          method: 'DELETE',
+          credentials: 'include'
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+
+        await loadGoals();
+        renderGoals();
+        showToast('Goal deleted.', 'info');
+      } catch (err) {
+        showToast(err.message || 'Error deleting goal.', 'error');
+      } finally {
+        document.getElementById('deleteConfirmOverlay').classList.remove('open');
+        pendingDeleteId = null;
+        btn.disabled = false;
+        btn.textContent = 'Yes, Delete';
+      }
+    });
+
+    // ── Templates ─────────────────────────────────────
+    function renderTemplates() {
+      const container = document.getElementById('goalTemplates');
+      container.innerHTML = GOAL_TEMPLATES.map((t, i) => `
+        <button type="button" class="goal-template-btn" data-tpl="${i}">
+          <span aria-hidden="true">${t.icon}</span> ${escapeHtml(t.title)}
+        </button>
+      `).join('');
+      container.querySelectorAll('[data-tpl]').forEach(b => b.addEventListener('click', () => {
+        const t = GOAL_TEMPLATES[+b.dataset.tpl];
+        applyTemplate(t.title, t.category, t.unit, t.target);
+        announce(`Template "${t.title}" filled in.`);
+      }));
+    }
+
+    function applyTemplate(title, category, unit, target) {
+      document.getElementById('goalTitle').value = title;
+      document.getElementById('goalCategory').value = category;
+      document.getElementById('goalUnit').value = unit;
+      document.getElementById('goalTarget').value = target;
+    }
+
+    // ── Category filter ───────────────────────────────
+    document.querySelectorAll('#goalCatFilters .ex-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#goalCatFilters .ex-filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        activeCatFilter = btn.dataset.cat;
+        // Route to correct render depending on access
+        if (!canUseGoals) {
+          renderGuestGoals();
+        } else {
+          renderGoals();
+        }
+      });
+    });
+
+    // ── Helpers ───────────────────────────────────────
+    function getCatIcon(cat) {
+      const icons = { strength:'💪', cardio:'🏃', weight:'⚖️', habit:'📅', nutrition:'🥗', flexibility:'🧘' };
+      return icons[cat] || '🎯';
+    }
+
+    function getDaysLeft(deadline) {
+      const today = new Date();
+      const d = new Date(deadline);
+      const diff = Math.ceil((d - today) / (1000 * 60 * 60 * 24));
+      return diff;
+    }
+
+    init();
+  </script>
+
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="ft-footer-inner">
+        <div class="ft-footer-brand-col">
+          <div class="ft-footer-logo">Fit<span>Track</span></div>
+          <p class="ft-footer-tagline">Your personal fitness companion. Track goals, monitor progress, and unlock your peak performance.</p>
+        </div>
+        <div class="ft-footer-nav-cols">
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Product</div>
+            <a class="ft-footer-link" href="exercises.html">Exercises</a>
+            <a class="ft-footer-link" href="goals.html">Goals</a>
+            <a class="ft-footer-link" href="bmi.html">BMI Calculator</a>
+            <a class="ft-footer-link" href="ai.html">AI Trainer</a>
+            <a class="ft-footer-link" href="progress.html">Progress</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Plans</div>
+            <a class="ft-footer-link" href="pricing.html">Pricing</a>
+            <a class="ft-footer-link" href="signup.html">Get Started</a>
+            <a class="ft-footer-link" href="login.html">Log In</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Company</div>
+            <a class="ft-footer-link" href="about.html">About Us</a>
+            <a class="ft-footer-link" href="contact.html">Contact Us</a>
+            <a class="ft-footer-link" href="settings.html">Settings</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Legal</div>
+            <a class="ft-footer-link" href="privacy.html">Privacy Policy</a>
+            <a class="ft-footer-link" href="terms.html">Terms &amp; Conditions</a>
+            <a class="ft-footer-link" href="cookies.html">Cookie Notice</a>
+            <a class="ft-footer-link" href="credits.html">Credits</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-footer-bottom">
+        <span class="ft-footer-copy">&copy; 2026 FitTrack &middot; a school project &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>

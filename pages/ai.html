@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Trainer — FitTrack</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+  <style>
+    .ai-msg-bar-wrap {
+      background: rgba(150, 153, 140, 0.2);
+      border-radius: 4px;
+      height: 7px;
+      overflow: hidden;
+      position: relative;
+    }
+    .ai-msg-bar {
+      height: 100%;
+      background: var(--pear);
+      border-radius: 4px;
+      transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease !important;
+      box-shadow: 0 0 8px rgba(188, 255, 0, 0.35);
+    }
+    .ai-msg-bar.bar-pulse {
+      box-shadow: 0 0 16px var(--pear), 0 0 6px #ffffff !important;
+      filter: brightness(1.35) !important;
+    }
+    .ai-msg-count .remaining-count-val {
+      font-weight: 700;
+      color: var(--ceiling-white);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="ft-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand ft-brand" href="index.html">Fit<span>Track</span><span
+          class="ft-brand-dot ms-1"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="exercises.html">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+          <li class="nav-item" id="bmiNavItem"><a class="nav-link" href="bmi.html">BMI</a></li>
+          <li class="nav-item"><a class="nav-link active" href="ai.html">AI Trainer</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="nav-auth-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── BLOCKED: Guest ── -->
+  <div class="ai-blocked" id="aiBlockedGuest" style="display:none;">
+    <div class="ai-blocked-icon" aria-hidden="true">🤖</div>
+    <h2 class="ai-blocked-title">AI Trainer</h2>
+    <p class="ai-blocked-desc">Create a free account and subscribe to a plan to access the AI Trainer.</p>
+    <div class="ai-blocked-actions">
+      <a href="signup.html" class="btn-pear ai-blocked-btn">Create Account</a>
+      <a href="login.html" class="btn-outline-pear ai-blocked-btn">Log In</a>
+    </div>
+  </div>
+
+  <!-- ── BLOCKED: Free plan ── -->
+  <div class="ai-blocked" id="aiBlockedFree" style="display:none;">
+    <div class="ai-blocked-icon" aria-hidden="true">🔒</div>
+    <h2 class="ai-blocked-title">Starter Plan Required</h2>
+    <p class="ai-blocked-desc">Your free plan does not include AI Trainer access. Upgrade to Starter from <strong
+        style="color:var(--pear);">€14.99/month</strong> to unlock the AI Trainer.</p>
+    <div class="ai-plan-preview-row">
+      <div class="ai-plan-preview-card" style="border-color:rgba(0,212,255,0.3);">
+        <div style="color:var(--info);font-family:'Bebas Neue',sans-serif;font-size:1.2rem;margin-bottom:0.25rem;">Starter
+        </div>
+        <div style="color:var(--ceiling-white);font-size:1.8rem;font-family:'Bebas Neue',sans-serif;line-height:1;">
+          €14.99<span style="font-size:0.8rem;color:var(--laurel);font-family:'DM Sans',sans-serif;">/mo</span></div>
+        <div style="font-size:0.75rem;color:var(--laurel);margin-top:0.4rem;">15 AI messages · Explain exercises</div>
+      </div>
+      <div class="ai-plan-preview-card" style="border-color:rgba(188,255,0,0.35);">
+        <div style="color:var(--pear);font-family:'Bebas Neue',sans-serif;font-size:1.2rem;margin-bottom:0.25rem;">Pro
+        </div>
+        <div style="color:var(--ceiling-white);font-size:1.8rem;font-family:'Bebas Neue',sans-serif;line-height:1;">
+          €29.99<span style="font-size:0.8rem;color:var(--laurel);font-family:'DM Sans',sans-serif;">/mo</span></div>
+        <div style="font-size:0.75rem;color:var(--laurel);margin-top:0.4rem;">50 messages · Suggest goals</div>
+      </div>
+      <div class="ai-plan-preview-card" style="border-color:rgba(255,153,0,0.3);">
+        <div style="color:var(--warning);font-family:'Bebas Neue',sans-serif;font-size:1.2rem;margin-bottom:0.25rem;">Elite
+        </div>
+        <div style="color:var(--ceiling-white);font-size:1.8rem;font-family:'Bebas Neue',sans-serif;line-height:1;">
+          €49.99<span style="font-size:0.8rem;color:var(--laurel);font-family:'DM Sans',sans-serif;">/mo</span></div>
+        <div style="font-size:0.75rem;color:var(--laurel);margin-top:0.4rem;">Unlimited · Full auto-planning</div>
+      </div>
+    </div>
+    <a href="pricing.html" class="btn-pear ai-blocked-btn">View Plans</a>
+  </div>
+
+  <!-- ── ACTIVE: Chat (starter / pro / elite) ── -->
+  <div class="ai-page" id="aiActivePage" style="display:none;">
+    <div class="container">
+      <h1 class="visually-hidden">AI Trainer</h1>
+      <aside class="ft-notice" aria-label="Health notice"><span class="ft-notice-icon" aria-hidden="true">⚠️</span><p class="mb-0"><strong>Health notice:</strong> The AI Trainer's answers are generated automatically and can be wrong. They are general information, not medical advice. Talk to a doctor before you start a new training programme, especially if you have a health condition, an injury or are pregnant. Stop straight away if you feel pain, dizziness or shortness of breath.</p></aside>
+      <div class="ai-layout">
+
+        <!-- Sidebar -->
+        <div class="ai-sidebar">
+          <div class="ai-sidebar-header">
+            <div class="section-label">AI Trainer</div>
+            <h2 class="ai-sidebar-title">Fit Track <span style="color:var(--pear)">AI</span></h2>
+            <p class="ai-sidebar-sub">Your personal AI fitness coach.</p>
+          </div>
+
+          <!-- Message counter -->
+          <div class="ai-messages-remaining" id="aiMessagesRemaining" style="display:none;">
+            <h2 class="ai-cap-title">Messages This Month</h2>
+            <div class="ai-msg-bar-wrap" aria-hidden="true">
+              <div class="ai-msg-bar" id="aiMsgBar"></div>
+            </div>
+            <div class="ai-msg-count" id="aiMsgCount"></div>
+          </div>
+
+          <!-- Capabilities -->
+          <div class="ai-capabilities">
+            <h2 class="ai-cap-title">What I can do</h2>
+            <ul class="ai-cap-list">
+              <li class="ai-cap-item" id="capExplain">🏋️ Explain exercises &amp; form</li>
+              <li class="ai-cap-item" id="capSuggest">💪 Suggest exercises by muscle</li>
+              <li class="ai-cap-item" id="capStats">⚖️ Look at your body stats</li>
+              <li class="ai-cap-item" id="capGoals">🎯 Help set goals</li>
+              <li class="ai-cap-item" id="capPlan">📅 Create workout plans</li>
+              <li class="ai-cap-item" id="capAutoSave">📋 Save exercises &amp; goals for you</li>
+            </ul>
+          </div>
+
+          <!-- Quick prompts -->
+          <div class="ai-quick-prompts">
+            <h2 class="ai-cap-title">Quick Start</h2>
+            <div id="quickPromptsInner"></div>
+          </div>
+
+          <!-- Profile -->
+          <div class="ai-user-stats" id="aiUserStats" style="display:none;">
+            <h2 class="ai-cap-title">Your Profile</h2>
+            <div class="ai-profile-stat" id="aiProfileName"></div>
+            <div class="ai-profile-stat" id="aiProfilePlan"></div>
+            <div class="ai-profile-stat" id="aiProfileGoals"></div>
+            <div class="ai-profile-stat" id="aiProfileExercises"></div>
+          </div>
+        </div>
+
+        <!-- Chat -->
+        <div class="ai-chat-container">
+          <h2 class="visually-hidden">Chat</h2>
+          <div class="ai-messages" id="aiMessages" role="log" aria-live="off" aria-label="Chat messages" tabindex="0">
+            <div class="ai-msg ai-msg-bot">
+              <div class="ai-msg-avatar" aria-hidden="true">🤖</div>
+              <div class="ai-msg-content">
+                <div class="ai-msg-bubble" id="welcomeMsg"><span class="visually-hidden">FitTrack AI: </span>
+                  <p>Hey! Loading your profile...</p>
+                </div>
+                <div class="ai-msg-time">Just now</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-typing" id="aiTyping" style="display:none;">
+            <div class="ai-msg-avatar" aria-hidden="true">🤖</div>
+            <div class="ai-typing-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="visually-hidden">FitTrack AI is writing an answer…</span>
+          </div>
+
+          <div class="ai-action-cards" id="aiActionCards" style="display:none;" role="region" aria-label="Suggestions you can save"></div>
+
+          <div class="ai-input-area">
+            <div class="ai-input-wrap">
+              <label for="aiInput" class="visually-hidden">Your message to the AI Trainer</label>
+              <textarea id="aiInput" class="ai-input" placeholder="Ask me anything about fitness..."
+                rows="1" aria-describedby="aiInputNote"></textarea>
+              <button type="button" class="ai-send-btn" id="aiSendBtn" onclick="sendMessage()" aria-label="Send message"><span aria-hidden="true">➤</span></button>
+            </div>
+            <div class="ai-input-note" id="aiInputNote">Enter sends, Shift+Enter adds a new line. Your messages and body metrics are sent to NVIDIA to create the answer (<a href="privacy.html#ai-trainer">details</a>). AI can make mistakes and is not medical advice.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- AI consent: shown before the first message is sent -->
+  <div class="ft-dialog-overlay" id="aiConsentOverlay">
+    <div class="ft-dialog" role="dialog" aria-modal="true" aria-labelledby="aiConsentTitle" aria-describedby="aiConsentIntro">
+      <h2 id="aiConsentTitle">Before you use the AI Trainer</h2>
+      <p id="aiConsentIntro">The AI Trainer is run by <strong>NVIDIA</strong> (NVIDIA NIM API). To answer you, FitTrack sends this to NVIDIA's servers, which can be outside Kosovo and the EU (for example in the USA):</p>
+      <ul>
+        <li>your messages in this chat (the whole conversation so far);</li>
+        <li>your body metrics, if you entered them: weight, height, BMI, gender, body fat, activity level and fitness goal. This is <strong>health data</strong>;</li>
+        <li>your age in years, your plan, your goals and the names of your saved exercises.</li>
+      </ul>
+      <p>Your name, email address and date of birth are <strong>not</strong> sent. FitTrack does not save the chat: it is gone when you leave the page. NVIDIA handles the data under its own terms.</p>
+      <p>AI answers can be wrong and are not medical advice. Talk to a doctor before you start a new programme and stop if you feel pain.</p>
+      <p>You can withdraw your consent at any time in <a href="settings.html?tab=privacy">Settings → Privacy &amp; Data</a>. More in the <a href="privacy.html#ai-trainer">Privacy Policy</a>.</p>
+      <p class="ft-dialog-error" id="aiConsentError" role="alert"></p>
+      <div class="ft-dialog-actions">
+        <button type="button" class="ft-btn-secondary" id="aiConsentNo" data-dialog-close>Not now</button>
+        <button type="button" class="btn-pear" id="aiConsentYes">I agree</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/exercises-db.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script>
+    // The API key is now securely managed by the local server.py proxy.
+    // If you need to change it, please edit server.py directly.
+    localStorage.removeItem('ft_ai_key');
+
+    const conversationHistory = [];
+    let userProfile = null;
+    let currentPlan = 'free';
+
+    const PLAN_RULES = {
+      starter: {
+        msgLimit: 15,
+        canCreatePlans: false,
+        canSuggestGoals: false,
+        canAutoSave: false,
+        systemNote: 'You can ONLY explain how exercises are performed and answer general fitness questions. You CANNOT create workout plans, automatically set goals, or save anything. If asked, politely tell the user they need to upgrade to Pro or Elite.',
+        quickPrompts: [
+          { label: '🏋️ How do I deadlift?', text: 'How do I perform a deadlift with proper form?' },
+          { label: '💪 Best chest exercises?', text: 'What are the best chest exercises and how do I perform them?' },
+          { label: '🧘 How to improve flexibility?', text: 'How can I improve my flexibility?' },
+          { label: '❓ What is progressive overload?', text: 'Can you explain progressive overload?' },
+        ],
+        capLocked: ['capPlan', 'capAutoSave', 'capGoals'],
+        capLockedLabels: {
+          capGoals: '🎯 Set goals (Pro+)',
+          capPlan: '📅 Create plans (Pro+)',
+          capAutoSave: '📋 Auto-save (Elite)',
+        }
+      },
+      pro: {
+        msgLimit: 50,
+        canCreatePlans: false,
+        canSuggestGoals: true,
+        canAutoSave: false,
+        systemNote: 'You can explain exercises, suggest workout structures, and suggest goals that the user can manually save. You CANNOT automatically create full plans or auto-save anything. When suggesting exercises use [SAVE_EXERCISES: [ids]] so the user can save them with one click. When suggesting goals, tell the user to add them on the Goals page.',
+        quickPrompts: [
+          { label: '📅 Suggest a weekly plan', text: 'Suggest a weekly workout structure I can follow.' },
+          { label: '🎯 What goals should I set?', text: 'What fitness goals should I set based on my profile?' },
+          { label: '💪 Best arm exercises', text: 'Suggest the best exercises for building bigger arms.' },
+          { label: '⚖️ Weight loss approach', text: 'I want to lose weight — what should my approach be?' },
+        ],
+        capLocked: ['capPlan', 'capAutoSave'],
+        capLockedLabels: {
+          capPlan: '📅 Auto-create plans (Elite)',
+          capAutoSave: '📋 Auto-save (Elite)',
+        }
+      },
+      elite: {
+        msgLimit: 999999,
+        canCreatePlans: true,
+        canSuggestGoals: true,
+        canAutoSave: true,
+        systemNote: 'You have FULL capabilities. You can create complete workout plans, automatically set goals using [SAVE_GOALS: [...]], and save exercises using [SAVE_EXERCISES: [ids]]. Be proactive, comprehensive, and always use these features when appropriate.',
+        quickPrompts: [
+          { label: '📅 Create my full weekly plan', text: 'Create me a complete weekly workout plan tailored to my goals and fitness level.' },
+          { label: '🎯 Set goals for me', text: 'Analyse my profile and automatically set appropriate fitness goals for me.' },
+          { label: '⚖️ Full weight loss program', text: 'Create a complete weight loss program with goals and exercises.' },
+          { label: '🌱 Full beginner program', text: 'Create a full beginner gym program with goals and exercise list.' },
+        ],
+        capLocked: [],
+        capLockedLabels: {}
+      }
+    };
+
+    function updateAIMessageCounter(used, limit, pulse = false) {
+      if (currentPlan === 'elite') return;
+      const barEl = document.getElementById('aiMsgBar');
+      const countEl = document.getElementById('aiMsgCount');
+      const wrapEl = document.getElementById('aiMessagesRemaining');
+      if (!barEl || !countEl || !wrapEl) return;
+
+      wrapEl.style.display = 'block';
+      const safeLimit = Math.max(1, limit || 50);
+      const safeUsed = Math.max(0, used || 0);
+      const remaining = Math.max(0, safeLimit - safeUsed);
+      const pct = Math.min(100, Math.round((safeUsed / safeLimit) * 100));
+
+      barEl.style.width = pct + '%';
+      barEl.style.background = pct >= 80 ? 'var(--danger)' : 'var(--pear)';
+
+      if (pulse) {
+        barEl.classList.remove('bar-pulse');
+        void barEl.offsetWidth; // Force CSS reflow to retrigger animation
+        barEl.classList.add('bar-pulse');
+        setTimeout(() => barEl.classList.remove('bar-pulse'), 600);
+      }
+
+      countEl.innerHTML = `<span class="remaining-count-val">${remaining}</span> of ${safeLimit} remaining`;
+    }
+
+    function init() {
+      const user = getUser();
+      const sub = isAdmin() ? { plan: 'elite' } : getUserSubscription();
+      currentPlan = sub?.plan || 'free';
+
+      // Check expiry warning (5 days)
+      checkExpiryWarning(sub);
+
+      // Route to correct screen
+      document.getElementById('aiActivePage').style.display = 'block';
+
+      if (!user) {
+        applyLockedBlur('#aiActivePage .container', 'LOG IN TO USE AI TRAINER', 'Create a free account and subscribe to unlock the AI Trainer.', 'Log In', 'login.html');
+        return;
+      }
+
+      if (currentPlan === 'free') {
+        applyLockedBlur('#aiActivePage .container', 'UPGRADE TO USE AI TRAINER', 'Your free plan does not include AI Trainer access. Upgrade to Starter from €14.99/month to unlock the AI Trainer.', 'View Plans', 'pricing.html');
+        return;
+      }
+
+      userProfile = user;
+      const rules = PLAN_RULES[currentPlan];
+
+      // Quick prompts — constructed cleanly via DOM elements to prevent any escaping/quote issues
+      const qpContainer = document.getElementById('quickPromptsInner');
+      if (qpContainer) {
+        qpContainer.innerHTML = '';
+        rules.quickPrompts.forEach(p => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ai-quick-btn';
+          btn.textContent = p.label;
+          btn.onclick = (e) => {
+            e.preventDefault();
+            sendQuickPrompt(p.text);
+          };
+          qpContainer.appendChild(btn);
+        });
+      }
+
+      // Dim locked capabilities
+      rules.capLocked.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add('ai-cap-locked');
+          el.textContent = '🔒 ' + (rules.capLockedLabels[id] || el.textContent).replace(/^\S+\s/, '');
+        }
+      });
+
+      // Render profile stats helper
+      function renderProfilePanel() {
+        const u = userProfile || user;
+        const planColors = PLAN_COLOR_VARS;
+        const statsEl = document.getElementById('aiUserStats');
+        if (statsEl) statsEl.style.display = 'block';
+
+        let ageSnippet = '';
+        if (u.dob) {
+          const b = new Date(u.dob);
+          const now = new Date();
+          let a = now.getFullYear() - b.getFullYear();
+          const m = now.getMonth() - b.getMonth();
+          if (m < 0 || (m === 0 && now.getDate() < b.getDate())) a--;
+          if (!isNaN(a) && a > 0) ageSnippet = ` (${a} yrs)`;
+        }
+
+        document.getElementById('aiProfileName').textContent = `👤 ${u.firstname} ${u.lastname}${ageSnippet}`;
+        document.getElementById('aiProfilePlan').innerHTML = `💎 Plan: <span style="color:${planColors[currentPlan]};font-weight:700;">${currentPlan.toUpperCase()}</span>`;
+        document.getElementById('aiProfileGoals').textContent = `🎯 ${(u.goals || []).length} goals set`;
+        document.getElementById('aiProfileExercises').textContent = `💪 ${(u.exercises || []).length} exercises saved`;
+
+        // Add or update metrics stat in profile sidebar
+        let metricsStatEl = document.getElementById('aiProfileMetrics');
+        if (!metricsStatEl) {
+          metricsStatEl = document.createElement('div');
+          metricsStatEl.className = 'ai-profile-stat';
+          metricsStatEl.id = 'aiProfileMetrics';
+          statsEl.appendChild(metricsStatEl);
+        }
+        if (u.metrics && (u.metrics.weight || u.metrics.height)) {
+          const w = u.metrics.weight ? `${u.metrics.weight}${u.metrics.weightUnit || 'kg'}` : '';
+          const h = u.metrics.height ? `${u.metrics.height}${u.metrics.heightUnit || 'cm'}` : '';
+          const g = u.metrics.goal ? ` · ${u.metrics.goal.replace(/_/g, ' ')}` : '';
+          metricsStatEl.textContent = `📏 ${[w, h].filter(Boolean).join(' · ')}${g}`;
+          metricsStatEl.style.display = 'block';
+        } else {
+          metricsStatEl.style.display = 'none';
+        }
+      }
+
+      renderProfilePanel();
+
+      // Message counter & live DB fetch
+      if (currentPlan !== 'elite') {
+        const limit = sub.aiMessagesLimit || rules.msgLimit;
+        const used = sub.aiMessagesUsed || 0;
+        updateAIMessageCounter(used, limit, false);
+      }
+
+      // Fetch fresh profile, metrics, goals, and exercises from DB
+      fetch('../backend/api/auth.php?action=me', { credentials: 'include' })
+        .then(r => r.json())
+        .then(data => {
+          if (data.user) {
+            userProfile = { ...userProfile, ...data.user };
+            const curr = getUser();
+            if (curr) {
+              const merged = { ...curr, ...data.user };
+              localStorage.setItem('ft_user', JSON.stringify(merged));
+            }
+
+            if (data.user.subscription && currentPlan !== 'elite') {
+              const liveSub = data.user.subscription;
+              const liveLimit = liveSub.aiMessagesLimit || rules.msgLimit;
+              const liveUsed = liveSub.aiMessagesUsed || 0;
+              updateAIMessageCounter(liveUsed, liveLimit, false);
+            }
+
+            renderProfilePanel();
+          }
+        })
+        .catch(() => {});
+
+      // Also fetch live goals & exercises to enrich user profile
+      Promise.all([
+        fetch('../backend/api/goals.php', { credentials: 'include' }).then(r => r.json()).catch(() => ({ goals: [] })),
+        fetch('../backend/api/exercises.php', { credentials: 'include' }).then(r => r.json()).catch(() => ({ exercises: [] }))
+      ]).then(([goalsData, exData]) => {
+        if (goalsData && Array.isArray(goalsData.goals)) {
+          userProfile.goals = goalsData.goals;
+        }
+        if (exData && Array.isArray(exData.exercises)) {
+          userProfile.exercises = exData.exercises.map(e => e.exercise_id || e.id);
+        }
+        renderProfilePanel();
+      });
+
+      // Welcome message
+      const remaining = currentPlan !== 'elite'
+        ? `You have <strong style="color:var(--pear);">${Math.max(0, (sub.aiMessagesLimit || rules.msgLimit) - (sub.aiMessagesUsed || 0))} messages</strong> remaining this month.`
+        : 'You have <strong style="color:var(--warning);">unlimited messages</strong> on Elite.';
+
+      const planWelcomes = {
+        starter: `Hey ${escapeHtml(user.firstname)}! I'm your FitTrack AI on the <strong style="color:var(--info);">Starter plan</strong>. I can explain exercises and answer general fitness questions. ${remaining}`,
+        pro: `Hey ${escapeHtml(user.firstname)}! I'm your FitTrack AI on the <strong style="color:var(--pear);">Pro plan</strong>. I can suggest exercises, workout structures and help you set goals. ${remaining}`,
+        elite: `Hey ${escapeHtml(user.firstname)}! I'm your FitTrack AI on the <strong style="color:var(--warning);">Elite plan</strong>. I have full capabilities — I can create complete plans, set goals and save exercises automatically. Let's go! 💪`,
+      };
+      document.getElementById('welcomeMsg').innerHTML = `<span class="visually-hidden">FitTrack AI: </span><p>${planWelcomes[currentPlan]}</p>`;
+    }
+
+    function checkExpiryWarning(sub) {
+      if (!sub || sub.plan === 'free' || !sub.expiresAt) return;
+      const daysLeft = Math.ceil((new Date(sub.expiresAt) - new Date()) / (1000 * 60 * 60 * 24));
+      if (daysLeft > 0 && daysLeft <= 5) {
+        setTimeout(() => {
+          showToast(`Your ${sub.plan.toUpperCase()} plan expires in ${daysLeft} day${daysLeft === 1 ? '' : 's'}. Renew in Settings.`, 'error');
+        }, 1500);
+      }
+    }
+
+    function buildSystemPrompt() {
+      const rules = PLAN_RULES[currentPlan] || PLAN_RULES.starter;
+      const u = userProfile || getUser() || {};
+      let profileInfo = 'USER: Not logged in.';
+
+      let ageStr = 'Unknown';
+      if (u.dob) {
+        const birth = new Date(u.dob);
+        const now = new Date();
+        let ageYears = now.getFullYear() - birth.getFullYear();
+        const m = now.getMonth() - birth.getMonth();
+        if (m < 0 || (m === 0 && now.getDate() < birth.getDate())) ageYears--;
+        if (!isNaN(ageYears) && ageYears > 0) ageStr = `${ageYears} years old`;
+      }
+
+      let hasMetrics = false;
+      let metricsDetails = '- Body Metrics: None recorded in settings yet.';
+      if (u.metrics && (u.metrics.weight || u.metrics.height)) {
+        hasMetrics = true;
+        const w = u.metrics.weight ? `${u.metrics.weight} ${u.metrics.weightUnit || 'kg'}` : 'Not set';
+        const h = u.metrics.height ? `${u.metrics.height} ${u.metrics.heightUnit || 'cm'}` : 'Not set';
+        const g = u.metrics.gender ? u.metrics.gender : 'Not set';
+        const act = u.metrics.activity ? u.metrics.activity : 'Not set';
+        const goal = u.metrics.goal ? u.metrics.goal.replace(/_/g, ' ') : 'Not set';
+        const bf = u.metrics.bodyfat ? `${u.metrics.bodyfat}%` : 'Not set';
+
+        let bmiText = '';
+        if (u.metrics.weight && u.metrics.height) {
+          const wKg = u.metrics.weightUnit === 'lbs' ? u.metrics.weight * 0.453592 : u.metrics.weight;
+          const hM = u.metrics.heightUnit === 'ft' ? u.metrics.height * 0.3048 : (u.metrics.height / 100);
+          if (hM > 0) {
+            const bmiVal = (wKg / (hM * hM)).toFixed(1);
+            bmiText = ` (BMI: ${bmiVal})`;
+          }
+        }
+
+        metricsDetails = `- Weight: ${w}
+- Height: ${h}${bmiText}
+- Gender: ${g}
+- Primary Fitness Goal: ${goal}
+- Activity Level: ${act}
+- Body Fat: ${bf}`;
+      }
+
+      if (u && u.firstname) {
+        const goals = (u.goals || []).map(g => `${g.title} (${g.current_value || g.current || 0}/${g.target} ${g.unit || ''})`).join(', ') || 'none set';
+        const savedNames = (u.exercises || []).map(id => {
+          const ex = EXERCISES_DB.find(e => e.id === id);
+          return ex ? ex.name : null;
+        }).filter(Boolean).join(', ') || 'none saved';
+
+        // Data minimisation: no name, email, date of birth or country is sent to the AI provider
+        profileInfo = `USER PROFILE (RECORDED SETTINGS):
+- Age: ${ageStr}
+- Plan: ${currentPlan.toUpperCase()}
+${metricsDetails}
+- Current Goals: ${goals}
+- Saved Exercises: ${savedNames}`;
+      }
+
+      const exerciseList = EXERCISES_DB.map(e => `${e.id}: ${e.name} (${e.cat}, ${e.difficulty})`).join('\n');
+
+      return `You are FitTrack AI, a fitness assistant built into the FitTrack fitness app (a school project). Be encouraging, professional, motivating and concise.
+
+${profileInfo}
+
+PLAN RESTRICTIONS:
+${rules.systemNote}
+
+AVAILABLE EXERCISES IN THE APP (use these IDs):
+${exerciseList}
+
+OUTPUT COMMANDS (use when appropriate based on your plan):
+- To suggest exercises for saving: [SAVE_EXERCISES: [1,2,3]]
+- To auto-create goals (Elite only): [SAVE_GOALS: [{"title":"...","category":"strength","unit":"kg","current":0,"target":100}]]
+
+CRITICAL RULES FOR USER'S BODY STATS & METRICS:
+${hasMetrics ? `
+- THE USER HAS ALREADY PROVIDED THEIR STATS IN SETTINGS (Weight: ${u.metrics.weight}${u.metrics.weightUnit || 'kg'}, Height: ${u.metrics.height}${u.metrics.heightUnit || 'cm'}, Age: ${ageStr}, Goal: ${u.metrics.goal || 'lose weight'}, Activity: ${u.metrics.activity || 'moderate'}).
+- DO NOT ASK the user for their weight, height, age, gender, or primary goal! You ALREADY have them right here.
+- Directly use these exact measurements in all your recommendations, calorie burn advice, and exercise selection.
+- Acknowledge their stats naturally in your responses (e.g. "Looking at your profile stats (74 kg, 172 cm, goal: lose weight)...").
+` : `
+- If the user has not recorded their body metrics in their profile, you may ask for their height and weight when they ask for a personalized plan.
+`}
+
+CRITICAL RULES FOR EXERCISE RECOMMENDATIONS:
+- When the user asks for a workout, weight loss, muscle building, or any fitness plan, you MUST pick ONLY 3 to 8 specific exercises that best match their goal. NEVER suggest all exercises. NEVER list more than 8.
+- Be selective and strategic: choose exercises that complement each other for the user's stated goal (e.g. weight loss = compound movements + HIIT; arm building = bicep + tricep isolation).
+- When using [SAVE_EXERCISES: [ids]], include ONLY the 3-8 most relevant exercise IDs. Do NOT dump the full list.
+- Explain WHY you chose each exercise in 1 sentence.
+
+GENERAL RULES:
+- Only reference exercises from the app database above
+- You are not a doctor. Do not diagnose. If the user mentions pain, injury, illness, pregnancy, an eating disorder or a medical condition, tell them to see a doctor first.
+- Never recommend extreme diets or very fast weight loss.
+- Keep responses structured with bullet points where helpful`;
+    }
+
+    async function sendMessage() {
+      if (document.getElementById('aiSendBtn').disabled) {
+        showToast('Please wait for the AI to finish responding...', 'info');
+        return;
+      }
+
+      const input = document.getElementById('aiInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      // Hard block if no access
+      const user = getUser();
+      if (!user || currentPlan === 'free') {
+        showToast('Please upgrade to use the AI Trainer.', 'error');
+        return;
+      }
+
+      // Consent first: nothing is sent to NVIDIA before the user agreed
+      if (!user.aiConsentAt) {
+        openAIConsent();
+        return;
+      }
+
+      // Check message limit
+      if (currentPlan !== 'elite') {
+        const remaining = getAIMessagesRemaining();
+        if (remaining <= 0) {
+          appendMessage('bot', `You've used all your AI messages for this month. <a href="pricing.html" style="color:var(--pear);">Upgrade your plan</a> to get more.`);
+          return;
+        }
+      }
+
+      input.value = '';
+      input.style.height = 'auto';
+      appendMessage('user', msg);
+      conversationHistory.push({ role: 'user', content: msg });
+
+      // ── REAL-TIME LIVE UPDATE AS SOON AS USER SENDS MESSAGE ──
+      let previousUsed = 0;
+      let currentLimit = 50;
+      if (currentPlan !== 'elite') {
+        const sub = getUserSubscription();
+        currentLimit = sub?.aiMessagesLimit || PLAN_RULES[currentPlan].msgLimit;
+        previousUsed = sub?.aiMessagesUsed || 0;
+        const optimisticUsed = previousUsed + 1;
+
+        // Immediately move bar and update counter live in real time!
+        updateAIMessageCounter(optimisticUsed, currentLimit, true);
+
+        // Update local session optimistically
+        if (user && user.subscription) {
+          user.subscription.aiMessagesUsed = optimisticUsed;
+          localStorage.setItem('ft_user', JSON.stringify(user));
+        }
+      }
+
+      showTyping(true);
+      document.getElementById('aiSendBtn').disabled = true;
+
+      try {
+        const response = await fetch('../backend/api/ai.php', {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            model: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
+            user_id: user?.id,
+            max_tokens: 1024,
+            temperature: 0.6,
+            top_p: 0.7,
+            messages: [
+              { role: 'system', content: buildSystemPrompt() },
+              ...conversationHistory
+            ]
+          })
+        });
+
+        const data = await response.json();
+        if (data.needs_consent) {
+          // Consent was withdrawn (e.g. in another tab): undo and ask again
+          showTyping(false);
+          conversationHistory.pop();
+          document.getElementById('aiMessages').lastElementChild?.remove();
+          input.value = msg;
+          const cu = getUser();
+          if (cu) { cu.aiConsentAt = null; saveUser(cu); }
+          if (currentPlan !== 'elite') updateAIMessageCounter(previousUsed, currentLimit, false);
+          openAIConsent();
+          return;
+        }
+        if (!response.ok || data.error) {
+          const errMsg = data.error?.message || data.error || `Server returned ${response.status}`;
+          throw new Error(errMsg);
+        }
+
+        const reply = data.choices[0].message.content;
+        conversationHistory.push({ role: 'assistant', content: reply });
+
+        showTyping(false);
+
+        // Sync confirmed server usage
+        if (currentPlan !== 'elite' && data.ai_usage) {
+          updateAIMessageCounter(data.ai_usage.used, data.ai_usage.limit, false);
+          const u = getUser();
+          if (u && u.subscription) {
+            u.subscription.aiMessagesUsed = data.ai_usage.used;
+            u.subscription.aiMessagesLimit = data.ai_usage.limit;
+            localStorage.setItem('ft_user', JSON.stringify(u));
+          }
+
+          const rem = data.ai_usage.remaining;
+          if (rem === 0) {
+            showToast('You have used all your AI messages this month.', 'error');
+          } else if (rem === 1) {
+            showToast('Only 1 message remaining this month.', 'error');
+          } else if (rem <= 5) {
+            showToast(`Only ${rem} messages remaining this month.`, 'info');
+          } else if (rem <= 10) {
+            showToast(`${rem} messages remaining this month.`, 'info');
+          }
+        }
+
+        const cleanReply = parseAIResponse(reply);
+        await appendMessage('bot', cleanReply, true);
+
+      } catch (err) {
+        showTyping(false);
+        // If request failed, revert live counter back to previous state
+        if (currentPlan !== 'elite') {
+          updateAIMessageCounter(previousUsed, currentLimit, false);
+          if (user && user.subscription) {
+            user.subscription.aiMessagesUsed = previousUsed;
+            localStorage.setItem('ft_user', JSON.stringify(user));
+          }
+        }
+        appendMessage('bot', `Sorry, I ran into an error: ${err.message}`);
+        announce(`Error: ${err.message}`, true);
+        console.error(err);
+      } finally {
+        document.getElementById('aiSendBtn').disabled = false;
+        if (!document.getElementById('aiConsentOverlay').classList.contains('open')) document.getElementById('aiInput').focus();
+      }
+    }
+
+    // ── AI consent dialog ───────────────────────────────
+    function openAIConsent() {
+      document.getElementById('aiConsentError').textContent = '';
+      document.getElementById('aiConsentOverlay').classList.add('open');
+    }
+    document.getElementById('aiConsentNo').addEventListener('click', () => {
+      document.getElementById('aiConsentOverlay').classList.remove('open');
+      announce('Nothing was sent. You can still read the page, but the AI Trainer needs your consent to answer.');
+    });
+    document.getElementById('aiConsentYes').addEventListener('click', async () => {
+      const btn = document.getElementById('aiConsentYes');
+      const errEl = document.getElementById('aiConsentError');
+      btn.disabled = true;
+      errEl.textContent = '';
+      try {
+        const res = await fetch('../backend/api/auth.php?action=ai_consent', {
+          method: 'POST', credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ consent: true })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Could not save your choice.');
+        const cu = getUser();
+        saveUser({ ...cu, ...data.user });
+        if (userProfile) userProfile.aiConsentAt = data.user.aiConsentAt;
+        document.getElementById('aiConsentOverlay').classList.remove('open');
+        showToast('Thanks. Your consent was saved with today\'s date.', 'success');
+        if (document.getElementById('aiInput').value.trim()) sendMessage();
+        else document.getElementById('aiInput').focus();
+      } catch (err) {
+        errEl.textContent = 'Error: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function parseAIResponse(reply, isHistory = false) {
+      let clean = reply;
+      const actionCards = [];
+
+      const exMatch = reply.match(/\[SAVE_EXERCISES:\s*(\[[\d,\s]+\])\]/);
+      if (exMatch) {
+        try {
+          const ids = JSON.parse(exMatch[1]);
+          const exercises = ids.map(id => EXERCISES_DB.find(e => e.id === id)).filter(Boolean);
+          if (exercises.length > 0) actionCards.push({ type: 'exercises', data: exercises, label: `Save ${exercises.length} exercise${exercises.length > 1 ? 's' : ''} to your profile` });
+        } catch (e) { }
+        clean = clean.replace(/\[SAVE_EXERCISES:[\s\S]*?\]/, '').trim();
+      }
+
+      const goalMatch = reply.match(/\[SAVE_GOALS:\s*(\[[\s\S]*?\])\]/);
+      if (goalMatch) {
+        try {
+          const goals = JSON.parse(goalMatch[1]);
+          if (goals.length > 0) actionCards.push({ type: 'goals', data: goals, label: `Set ${goals.length} goal${goals.length > 1 ? 's' : ''} for you` });
+        } catch (e) { }
+        clean = clean.replace(/\[SAVE_GOALS:[\s\S]*?\]/, '').trim();
+      }
+
+      if (actionCards.length > 0 && !isHistory) showActionCards(actionCards);
+      return clean;
+    }
+
+    let actionCardData = [];
+    function showActionCards(cards) {
+      const container = document.getElementById('aiActionCards');
+      actionCardData = cards;
+      container.style.display = 'block';
+      container.innerHTML = cards.map((card, idx) => `
+        <div class="ai-action-card">
+          <div class="ai-action-card-icon" aria-hidden="true">${card.type === 'exercises' ? '💪' : '🎯'}</div>
+          <div class="ai-action-card-info">
+            <div class="ai-action-card-title">${escapeHtml(card.label)}</div>
+            <div class="ai-action-card-items">
+              ${card.type === 'exercises'
+          ? card.data.map(e => `<span class="ai-action-tag">${escapeHtml(e.name)}</span>`).join('')
+          : card.data.map(g => `<span class="ai-action-tag">${escapeHtml(g.title)}</span>`).join('')}
+            </div>
+          </div>
+          <button type="button" class="btn-pear" style="padding:0.5rem 1rem;font-size:0.78rem;white-space:nowrap;" data-card="${idx}">
+            Save to Profile<span class="visually-hidden">: ${escapeHtml(card.label)}</span>
+          </button>
+        </div>
+      `).join('');
+      container.querySelectorAll('[data-card]').forEach(b => b.addEventListener('click', () => {
+        const i = +b.dataset.card;
+        saveAIRecommendation(i, actionCardData[i]);
+      }));
+      container.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+      announce('The AI suggested items you can save. They are listed below the chat.');
+    }
+
+    async function saveAIRecommendation(idx, card) {
+      const user = getUser();
+      if (!user) { showToast('Please log in to save.', 'error'); return; }
+
+      const container = document.getElementById('aiActionCards');
+      const cardEls = container.querySelectorAll('.ai-action-card');
+      // Disable button immediately to prevent double-clicks
+      if (cardEls[idx]) {
+        cardEls[idx].querySelector('button').disabled = true;
+        cardEls[idx].querySelector('button').textContent = 'Saving...';
+      }
+
+      try {
+        if (card.type === 'exercises') {
+          let added = 0;
+          for (const ex of card.data) {
+            const res = await fetch('../backend/api/exercises.php', {
+              method: 'POST',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ exercise_id: ex.id, is_custom: false })
+            });
+            const data = await res.json();
+            if (!data.error) added++;
+          }
+          showToast(`${added} exercise${added !== 1 ? 's' : ''} saved!`, 'success');
+          document.getElementById('aiProfileExercises').textContent = `💪 +${added} exercises`;
+        }
+
+        if (card.type === 'goals') {
+          let added = 0;
+          for (const goal of card.data) {
+            const parsedCurrent = parseFloat(goal.current);
+            const validCurrent = isNaN(parsedCurrent) ? 0 : parsedCurrent;
+            const res = await fetch('../backend/api/goals.php', {
+              method: 'POST',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                title: goal.title, category: goal.category, unit: goal.unit,
+                current_value: validCurrent, target: goal.target,
+                notes: 'Set by AI Trainer', icon: '🎯'
+              })
+            });
+            const data = await res.json();
+            if (!data.error) added++;
+          }
+          showToast(`${added} goal${added !== 1 ? 's' : ''} added!`, 'success');
+          document.getElementById('aiProfileGoals').textContent = `🎯 +${added} goals`;
+        }
+      } catch (err) {
+        showToast('Network error saving recommendation.', 'error');
+        // Re-enable button on error
+        if (cardEls[idx]) {
+          cardEls[idx].querySelector('button').disabled = false;
+          cardEls[idx].querySelector('button').textContent = 'Save to Profile';
+        }
+        return;
+      }
+
+      // Animate the card out and then remove / collapse the container
+      if (cardEls[idx]) {
+        cardEls[idx].style.transition = 'opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease';
+        cardEls[idx].style.opacity = '0';
+        cardEls[idx].style.transform = 'translateY(-10px)';
+        cardEls[idx].style.maxHeight = '0';
+        cardEls[idx].style.overflow = 'hidden';
+        cardEls[idx].style.marginBottom = '0';
+        cardEls[idx].style.padding = '0';
+        setTimeout(() => {
+          cardEls[idx].remove();
+          // If no more action cards, hide the container entirely
+          if (container.querySelectorAll('.ai-action-card').length === 0) {
+            container.style.display = 'none';
+            container.innerHTML = '';
+          }
+        }, 450);
+      }
+    }
+
+    async function typeWriterHTML(element, html, speed = 3) {
+      if (prefersReducedMotion()) { element.innerHTML = html; return; }
+      let i = 0;
+      let isTag = false;
+      let currentHTML = '';
+
+      return new Promise(resolve => {
+        function type() {
+          if (i >= html.length) {
+            element.innerHTML = html;
+            resolve();
+            return;
+          }
+
+          let char = html[i];
+          if (char === '<') isTag = true;
+
+          if (isTag) {
+            currentHTML += char;
+            if (char === '>') isTag = false;
+            i++;
+            type();
+          } else {
+            // Type up to 2 characters at a time to bypass browser minimum timeout limits
+            let charsToType = 2;
+            while (charsToType > 0 && i < html.length && html[i] !== '<') {
+              currentHTML += html[i];
+              i++;
+              charsToType--;
+            }
+            element.innerHTML = currentHTML + '<span class="typing-cursor"></span>';
+            const messages = document.getElementById('aiMessages');
+            messages.scrollTop = messages.scrollHeight;
+            setTimeout(type, speed);
+          }
+        }
+        type();
+      });
+    }
+
+    async function appendMessage(role, text, animate = false) {
+      const messages = document.getElementById('aiMessages');
+      const div = document.createElement('div');
+      div.className = `ai-msg ai-msg-${role}`;
+      const time = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+      if (role === 'bot') {
+        const formatted = formatMessage(text);
+        if (animate) {
+          div.innerHTML = `
+            <div class="ai-msg-avatar" aria-hidden="true">🤖</div>
+            <div class="ai-msg-content">
+              <div class="ai-msg-bubble"><span class="typing-cursor"></span></div>
+              <div class="ai-msg-time">${time}</div>
+            </div>`;
+          messages.appendChild(div);
+          messages.scrollTop = messages.scrollHeight;
+          const bubble = div.querySelector('.ai-msg-bubble');
+          await typeWriterHTML(bubble, formatted);
+          bubble.insertAdjacentHTML('afterbegin', '<span class="visually-hidden">FitTrack AI: </span>');
+          announce('FitTrack AI: ' + bubble.textContent.replace(/^FitTrack AI: /, ''));
+        } else {
+          div.innerHTML = `
+            <div class="ai-msg-avatar" aria-hidden="true">🤖</div>
+            <div class="ai-msg-content">
+              <div class="ai-msg-bubble"><span class="visually-hidden">FitTrack AI: </span>${formatted}</div>
+              <div class="ai-msg-time">${time}</div>
+            </div>`;
+          messages.appendChild(div);
+          messages.scrollTop = messages.scrollHeight;
+          announce('FitTrack AI: ' + div.querySelector('.ai-msg-bubble').textContent.replace(/^FitTrack AI: /, ''));
+        }
+      } else {
+        div.innerHTML = `
+          <div class="ai-msg-content">
+            <div class="ai-msg-bubble ai-msg-bubble-user"><span class="visually-hidden">You: </span>${escapeHtml(text)}</div>
+            <div class="ai-msg-time" style="text-align:right;">${time}</div>
+          </div>
+          <div class="ai-msg-avatar ai-msg-avatar-user" aria-hidden="true">${userProfile ? escapeHtml((userProfile.firstname || '?')[0] + (userProfile.lastname || '')[0]) : '👤'}</div>`;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+      }
+    }
+
+    function formatMessage(text) {
+      return text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/^### (.+)$/gm, '<h4 style="font-family:\'Bebas Neue\',sans-serif;font-size:1.1rem;color:var(--pear);margin:0.75rem 0 0.25rem;">$1</h4>')
+        .replace(/^## (.+)$/gm, '<h3 style="font-family:\'Bebas Neue\',sans-serif;font-size:1.3rem;color:var(--pear);margin:0.75rem 0 0.25rem;">$1</h3>')
+        .replace(/^# (.+)$/gm, '<h2 style="font-family:\'Bebas Neue\',sans-serif;font-size:1.5rem;color:var(--pear);margin:0.75rem 0 0.25rem;">$1</h2>')
+        .replace(/^- (.+)$/gm, '<li style="margin-bottom:0.2rem;">$1</li>')
+        .replace(/(<li.*<\/li>\n?)+/g, '<ul style="padding-left:1.25rem;margin:0.5rem 0;">$&</ul>')
+        .replace(/^\d+\. (.+)$/gm, '<li style="margin-bottom:0.2rem;">$1</li>')
+        .replace(/\n\n/g, '</p><p style="margin-top:0.5rem;">')
+        .replace(/\n/g, '<br>');
+    }
+
+    function showTyping(show) {
+      document.getElementById('aiTyping').style.display = show ? 'flex' : 'none';
+      if (show) document.getElementById('aiMessages').scrollTop = document.getElementById('aiMessages').scrollHeight;
+    }
+
+    function sendQuickPrompt(text) {
+      if (document.getElementById('aiSendBtn').disabled) {
+        showToast('Please wait for the AI to finish responding...', 'info');
+        return;
+      }
+      const input = document.getElementById('aiInput');
+      if (!input) return;
+      input.value = text;
+      input.style.height = 'auto';
+      input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+      sendMessage();
+    }
+
+    document.getElementById('aiInput').addEventListener('input', function () {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+    });
+
+    document.getElementById('aiInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    init();
+  </script>
+
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="ft-footer-inner">
+        <div class="ft-footer-brand-col">
+          <div class="ft-footer-logo">Fit<span>Track</span></div>
+          <p class="ft-footer-tagline">Your personal fitness companion. Track goals, monitor progress, and unlock your
+            peak performance.</p>
+        </div>
+        <div class="ft-footer-nav-cols">
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Product</div>
+            <a class="ft-footer-link" href="exercises.html">Exercises</a>
+            <a class="ft-footer-link" href="goals.html">Goals</a>
+            <a class="ft-footer-link" href="bmi.html">BMI Calculator</a>
+            <a class="ft-footer-link" href="ai.html">AI Trainer</a>
+            <a class="ft-footer-link" href="progress.html">Progress</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Plans</div>
+            <a class="ft-footer-link" href="pricing.html">Pricing</a>
+            <a class="ft-footer-link" href="signup.html">Get Started</a>
+            <a class="ft-footer-link" href="login.html">Log In</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Company</div>
+            <a class="ft-footer-link" href="about.html">About Us</a>
+            <a class="ft-footer-link" href="contact.html">Contact Us</a>
+            <a class="ft-footer-link" href="settings.html">Settings</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Legal</div>
+            <a class="ft-footer-link" href="privacy.html">Privacy Policy</a>
+            <a class="ft-footer-link" href="terms.html">Terms &amp; Conditions</a>
+            <a class="ft-footer-link" href="cookies.html">Cookie Notice</a>
+            <a class="ft-footer-link" href="credits.html">Credits</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-footer-bottom">
+        <span class="ft-footer-copy">&copy; 2026 FitTrack &middot; a school project &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+
+</html>

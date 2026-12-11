@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — FitTrack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="ft-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="exercises.html">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+          <li class="nav-item" id="bmiNavItem"><a class="nav-link" href="bmi.html">BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="ai.html">AI Trainer</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="nav-auth-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="settings-page">
+    <div class="container">
+
+      <div class="settings-header">
+        <div>
+          <div class="section-label">Account</div>
+          <h1 class="settings-title">Settings</h1>
+          <p class="settings-sub">Manage your account, subscription, payment methods and your data.</p>
+        </div>
+        <div class="settings-avatar" id="settingsAvatar" aria-hidden="true"></div>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-lg-3">
+          <div class="settings-nav" role="tablist" aria-label="Settings sections" aria-orientation="vertical">
+            <button type="button" class="settings-nav-item active" data-tab="profile"><span aria-hidden="true">👤</span> Profile</button>
+            <button type="button" class="settings-nav-item" data-tab="security"><span aria-hidden="true">🔒</span> Security</button>
+            <button type="button" class="settings-nav-item" data-tab="subscription"><span aria-hidden="true">💎</span> Subscription</button>
+            <button type="button" class="settings-nav-item" data-tab="payments"><span aria-hidden="true">💳</span> Payment Methods</button>
+            <button type="button" class="settings-nav-item" data-tab="metrics"><span aria-hidden="true">📏</span> Body Metrics</button>
+            <button type="button" class="settings-nav-item" data-tab="privacy"><span aria-hidden="true">🛡</span> Privacy &amp; Data</button>
+            <button type="button" class="settings-nav-item" data-tab="account"><span aria-hidden="true">⚙</span> Account</button>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+
+          <!-- ── PROFILE TAB ── -->
+          <div class="settings-tab active" id="tab-profile">
+
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div>
+                  <div class="settings-card-title">Full Name</div>
+                  <div class="settings-card-sub">Your first and last name on FitTrack.</div>
+                </div>
+                <button type="button" class="settings-edit-btn" id="nameEditBtn">Edit</button>
+              </div>
+              <div class="settings-display" id="nameDisplay">
+                <span class="settings-value" id="nameValue">—</span>
+              </div>
+              <div class="settings-form hidden" id="nameForm">
+                <div class="row g-2">
+                  <div class="col-6">
+                    <label class="form-label-custom" for="edit-firstname">First Name</label>
+                    <input type="text" id="edit-firstname" class="form-control-custom" placeholder="First name" />
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom" for="edit-lastname">Last Name</label>
+                    <input type="text" id="edit-lastname" class="form-control-custom" placeholder="Last name" />
+                  </div>
+                </div>
+                <div class="settings-form-actions">
+                  <button type="button" class="btn-pear" id="nameSaveBtn" style="padding:0.5rem 1.2rem;font-size:0.82rem;">Save Changes</button>
+                  <button type="button" class="settings-cancel-btn" id="nameCancelBtn">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div>
+                  <div class="settings-card-title">Email Address</div>
+                  <div class="settings-card-sub">Your login email. Changing it needs your current password.</div>
+                </div>
+                <button type="button" class="settings-edit-btn" id="emailEditBtn">Edit</button>
+              </div>
+              <div class="settings-display" id="emailDisplay">
+                <span class="settings-value" id="emailValue">—</span>
+              </div>
+              <div class="settings-form hidden" id="emailForm">
+                <label class="form-label-custom" for="edit-email">New Email Address</label>
+                <input type="email" id="edit-email" class="form-control-custom" placeholder="new@example.com" />
+                <div class="settings-form-actions">
+                  <button type="button" class="btn-pear" id="emailSaveBtn" style="padding:0.5rem 1.2rem;font-size:0.82rem;">Save Changes</button>
+                  <button type="button" class="settings-cancel-btn" id="emailCancelBtn">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div>
+                  <div class="settings-card-title">Country</div>
+                  <div class="settings-card-sub">Your country of residence.</div>
+                </div>
+                <button type="button" class="settings-edit-btn" id="countryEditBtn">Edit</button>
+              </div>
+              <div class="settings-display" id="countryDisplay">
+                <span class="settings-value" id="countryValue">—</span>
+              </div>
+              <div class="settings-form hidden" id="countryForm">
+                <label class="form-label-custom" for="edit-country">Country</label>
+                <select id="edit-country" class="select-custom">
+                  <option value="" disabled selected>Select country</option>
+                  <option>Albania</option><option>Australia</option><option>Austria</option>
+                  <option>Belgium</option><option>Bosnia and Herzegovina</option><option>Brazil</option>
+                  <option>Canada</option><option>Croatia</option><option>Czech Republic</option>
+                  <option>Denmark</option><option>Finland</option><option>France</option>
+                  <option>Germany</option><option>Greece</option><option>Hungary</option>
+                  <option>Italy</option><option>Kosovo</option><option>Macedonia</option>
+                  <option>Montenegro</option><option>Netherlands</option><option>New Zealand</option>
+                  <option>Norway</option><option>Poland</option><option>Portugal</option>
+                  <option>Romania</option><option>Serbia</option><option>Slovenia</option>
+                  <option>Spain</option><option>Sweden</option><option>Switzerland</option>
+                  <option>Turkey</option><option>United Kingdom</option><option>United States</option>
+                  <option>Other</option>
+                </select>
+                <div class="settings-form-actions">
+                  <button type="button" class="btn-pear" id="countrySaveBtn" style="padding:0.5rem 1.2rem;font-size:0.82rem;">Save Changes</button>
+                  <button type="button" class="settings-cancel-btn" id="countryCancelBtn">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div>
+                  <div class="settings-card-title">Date of Birth</div>
+                  <div class="settings-card-sub">Used to check the minimum age (16) and to tell the AI Trainer your age.</div>
+                </div>
+                <button type="button" class="settings-edit-btn" id="dobEditBtn">Edit</button>
+              </div>
+              <div class="settings-display" id="dobDisplay">
+                <span class="settings-value" id="dobValue">—</span>
+              </div>
+              <div class="settings-form hidden" id="dobForm">
+                <label class="form-label-custom" for="edit-dob">Date of Birth</label>
+                <input type="date" id="edit-dob" class="form-control-custom" aria-describedby="edit-dob-help" />
+                <div class="admin-field-hint" id="edit-dob-help">You must be at least 16 years old.</div>
+                <div class="settings-form-actions">
+                  <button type="button" class="btn-pear" id="dobSaveBtn" style="padding:0.5rem 1.2rem;font-size:0.82rem;">Save Changes</button>
+                  <button type="button" class="settings-cancel-btn" id="dobCancelBtn">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ── SECURITY TAB ── -->
+          <div class="settings-tab" id="tab-security">
+
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div>
+                  <div class="settings-card-title">Password</div>
+                  <div class="settings-card-sub">Change your account password.</div>
+                </div>
+                <button type="button" class="settings-edit-btn" id="passEditBtn">Change</button>
+              </div>
+              <div class="settings-display" id="passDisplay">
+                <span class="settings-value">••••••••</span>
+              </div>
+              <div class="settings-form hidden" id="passForm">
+                <div class="form-group-custom">
+                  <label class="form-label-custom" for="edit-current-pass">Current Password</label>
+                  <div style="position:relative;">
+                    <input type="password" id="edit-current-pass" class="form-control-custom" placeholder="Enter current password" />
+                    <button type="button" class="password-toggle">👁</button>
+                  </div>
+                </div>
+                <div class="form-group-custom">
+                  <label class="form-label-custom" for="edit-new-pass">New Password</label>
+                  <div style="position:relative;">
+                    <input type="password" id="edit-new-pass" class="form-control-custom" placeholder="Create new password" />
+                    <button type="button" class="password-toggle">👁</button>
+                  </div>
+                  <div class="strength-bar"><div class="strength-fill"></div></div>
+                  <div class="strength-label"></div>
+                </div>
+                <div class="form-group-custom">
+                  <label class="form-label-custom" for="edit-confirm-pass">Confirm New Password</label>
+                  <div style="position:relative;">
+                    <input type="password" id="edit-confirm-pass" class="form-control-custom" placeholder="Repeat new password" />
+                    <button type="button" class="password-toggle">👁</button>
+                  </div>
+                </div>
+                <div class="settings-form-actions">
+                  <button type="button" class="btn-pear" id="passSaveBtn" style="padding:0.5rem 1.2rem;font-size:0.82rem;">Update Password</button>
+                  <button type="button" class="settings-cancel-btn" id="passCancelBtn">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ── SUBSCRIPTION TAB ── -->
+          <div class="settings-tab" id="tab-subscription">
+
+            <div class="settings-card" id="subCurrentCard">
+              <div class="settings-card-title" style="margin-bottom:0.5rem;">Current Plan</div>
+              <div id="subPlanDisplay"></div>
+            </div>
+
+            <div class="settings-card" id="subRenewCard" style="display:none;">
+              <div class="settings-card-title" style="margin-bottom:0.5rem;">Renew Subscription</div>
+              <p style="font-size:0.85rem;color:var(--laurel);margin-bottom:1rem;">Your subscription has expired. Renew below to restore access.</p>
+              <a href="pricing.html" class="btn-pear" style="padding:0.65rem 1.5rem;font-size:0.85rem;display:inline-block;text-decoration:none;">View Plans &amp; Renew</a>
+            </div>
+
+            <div class="settings-card" id="subCancelCard" style="display:none;">
+              <div class="settings-card-title" style="margin-bottom:0.25rem;color:var(--danger);">Cancel Subscription</div>
+              <div class="settings-card-sub" style="margin-bottom:1rem;">Canceling stops the automatic renewal. You keep your plan until its expiry date, then you move to the Free plan. Payments are not refunded.</div>
+              <button type="button" class="settings-danger-btn" id="cancelSubBtn">Cancel Subscription</button>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-card-title" style="margin-bottom:0.5rem;">Upgrade Plan</div>
+              <div class="settings-card-sub" style="margin-bottom:1rem;">Get more features with a higher tier plan.</div>
+              <a href="pricing.html" class="btn-outline-pear" style="padding:0.65rem 1.5rem;font-size:0.85rem;display:inline-block;text-decoration:none;">View All Plans</a>
+            </div>
+
+          </div>
+
+          <!-- ── PAYMENT METHODS TAB ── -->
+          <div class="settings-tab" id="tab-payments">
+
+            <div class="settings-card">
+              <h2 class="settings-card-title" style="margin-bottom:0.5rem;">Saved Cards</h2>
+              <p class="settings-card-sub" style="margin-bottom:1rem;">FitTrack is a school project: payments are simulated. Saved cards are kept <strong>only in this browser</strong>, and only the card brand, the last 4 digits and the expiry date. The full number and the CVV are never stored or sent.</p>
+              <div id="savedCardsSettingsList"></div>
+              <button type="button" class="btn-pear" id="addNewCardBtn" style="padding:0.6rem 1.4rem;font-size:0.82rem;margin-top:0.75rem;">+ Add New Card</button>
+            </div>
+
+            <div class="settings-card" id="addCardForm" style="display:none;">
+              <h2 class="settings-card-title" style="margin-bottom:1rem;">Add New Card</h2>
+              <div class="form-group-custom">
+                <label class="form-label-custom" for="newCardNumber">Card number</label>
+                <input type="text" id="newCardNumber" class="form-control-custom" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" autocomplete="off" aria-describedby="newCardHelp" />
+                <div class="admin-field-hint" id="newCardHelp">Only the brand and the last 4 digits are kept. The number itself is not saved.</div>
+              </div>
+              <div class="form-group-custom" style="max-width:220px;">
+                <label class="form-label-custom" for="newCardExpiry">Expiry date (MM/YY)</label>
+                <input type="text" id="newCardExpiry" class="form-control-custom" placeholder="MM/YY" maxlength="5" inputmode="numeric" autocomplete="off" />
+              </div>
+              <div class="settings-form-actions">
+                <button type="button" class="btn-pear" id="saveNewCardBtn" style="padding:0.5rem 1.2rem;font-size:0.82rem;">Save Card</button>
+                <button type="button" class="settings-cancel-btn" id="cancelNewCardBtn">Cancel</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ── BODY METRICS TAB ── -->
+          <div class="settings-tab" id="tab-metrics">
+
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div>
+                  <div class="settings-card-title">Body Metrics</div>
+                  <div class="settings-card-sub">Used for the BMI calculator, progress tracking and, if you agreed, AI Trainer advice.</div>
+                </div>
+                <button type="button" class="settings-edit-btn" id="metricsEditBtn">Edit</button>
+              </div>
+
+              <p class="ft-notice ft-notice-info" style="margin:0.75rem 0 0;">
+                <span class="ft-notice-icon" aria-hidden="true">🛡</span>
+                <span>Body metrics are <strong>health data</strong>. Entering them is optional. They are stored with your account and only sent to NVIDIA if you agreed to the AI Trainer notice. You can delete them at any time below. See the <a href="privacy.html#health-data">Privacy Policy</a>.</span>
+              </p>
+
+              <!-- ── Display Mode ── -->
+              <div id="metricsDisplay">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem 2rem;margin-top:0.8rem;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.82rem;padding:0.45rem 0;border-bottom:1px solid rgba(150,153,140,0.08);">
+                    <span style="color:var(--laurel);">Weight</span>
+                    <span class="settings-value" id="metricsWeightVal">—</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.82rem;padding:0.45rem 0;border-bottom:1px solid rgba(150,153,140,0.08);">
+                    <span style="color:var(--laurel);">Height</span>
+                    <span class="settings-value" id="metricsHeightVal">—</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.82rem;padding:0.45rem 0;border-bottom:1px solid rgba(150,153,140,0.08);">
+                    <span style="color:var(--laurel);">Gender</span>
+                    <span class="settings-value" id="metricsGenderVal">—</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.82rem;padding:0.45rem 0;border-bottom:1px solid rgba(150,153,140,0.08);">
+                    <span style="color:var(--laurel);">Body Fat</span>
+                    <span class="settings-value" id="metricsBfVal">—</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.82rem;padding:0.45rem 0;border-bottom:1px solid rgba(150,153,140,0.08);">
+                    <span style="color:var(--laurel);">Activity Level</span>
+                    <span class="settings-value" id="metricsActivityVal">—</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.82rem;padding:0.45rem 0;border-bottom:1px solid rgba(150,153,140,0.08);">
+                    <span style="color:var(--laurel);">Fitness Goal</span>
+                    <span class="settings-value" id="metricsGoalVal">—</span>
+                  </div>
+                </div>
+                <div style="margin-top:0.8rem;font-size:0.7rem;color:var(--laurel);opacity:0.7;" id="metricsUpdatedAt"></div>
+              </div>
+
+              <!-- ── Edit Mode ── -->
+              <div class="settings-form hidden" id="metricsForm">
+                <div class="row g-3" style="margin-top:0.5rem;">
+                  <div class="col-6">
+                    <label class="form-label-custom" for="metrics-weight">Weight</label>
+                    <div style="display:flex;gap:0.5rem;">
+                      <input type="number" id="metrics-weight" class="form-control-custom" placeholder="e.g. 75" min="30" max="300" step="0.1" style="flex:1;" />
+                      <select id="metrics-weight-unit" class="select-custom" style="width:72px;" aria-label="Weight unit">
+                        <option value="kg">kg</option>
+                        <option value="lbs">lbs</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom" for="metrics-height">Height</label>
+                    <div style="display:flex;gap:0.5rem;">
+                      <input type="number" id="metrics-height" class="form-control-custom" placeholder="e.g. 175" min="50" max="300" step="0.1" style="flex:1;" />
+                      <select id="metrics-height-unit" class="select-custom" style="width:72px;" aria-label="Height unit">
+                        <option value="cm">cm</option>
+                        <option value="ft">ft</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom" for="metrics-gender">Gender</label>
+                    <select id="metrics-gender" class="select-custom">
+                      <option value="">Prefer not to say</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom" for="metrics-bodyfat">Body Fat % <span style="color:var(--laurel);font-size:0.7rem;">(optional)</span></label>
+                    <input type="number" id="metrics-bodyfat" class="form-control-custom" placeholder="e.g. 18" min="3" max="60" step="0.1" />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label-custom" for="metrics-activity">Activity Level</label>
+                    <select id="metrics-activity" class="select-custom">
+                      <option value="">Select activity level</option>
+                      <option value="sedentary">Sedentary (little or no exercise)</option>
+                      <option value="light">Lightly active (1–3 days/week)</option>
+                      <option value="moderate">Moderately active (3–5 days/week)</option>
+                      <option value="active">Very active (6–7 days/week)</option>
+                      <option value="extreme">Extremely active (athlete / physical job)</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label-custom" for="metrics-goal">Fitness Goal</label>
+                    <select id="metrics-goal" class="select-custom">
+                      <option value="">Select a goal</option>
+                      <option value="lose_weight">Lose weight</option>
+                      <option value="build_muscle">Build muscle</option>
+                      <option value="maintain">Maintain weight</option>
+                      <option value="improve_fitness">Improve general fitness</option>
+                      <option value="sport_performance">Sport performance</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="margin-top:1.25rem;display:flex;align-items:center;gap:0.75rem;">
+                  <button type="button" class="btn-pear" id="metricsSaveBtn" style="padding:0.5rem 1.2rem;font-size:0.82rem;">Save Changes</button>
+                  <button type="button" class="settings-cancel-btn" id="metricsCancelBtn">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h2 class="settings-card-title" style="margin-bottom:0.25rem;">Delete my body metrics</h2>
+              <div class="settings-card-sub" style="margin-bottom:1rem;">Removes your weight, height, gender, body fat, activity level, fitness goal and goal weight from your account. Your weight log on the Progress page can be deleted there.</div>
+              <button type="button" class="settings-danger-btn" id="deleteMetricsBtn">Delete body metrics</button>
+            </div>
+
+          </div>
+
+          <!-- ── PRIVACY & DATA TAB ── -->
+          <div class="settings-tab" id="tab-privacy">
+
+            <div class="settings-card">
+              <h2 class="settings-card-title" style="margin-bottom:0.25rem;">Download my data</h2>
+              <div class="settings-card-sub" style="margin-bottom:1rem;">A JSON file with everything FitTrack stores about you: account, body metrics, weight log, goals, saved exercises, AI chats, payments and consent dates (plus the cards saved in this browser).</div>
+              <button type="button" class="btn-pear" id="downloadDataBtn" style="padding:0.6rem 1.4rem;font-size:0.82rem;">Download my data (JSON)</button>
+            </div>
+
+            <div class="settings-card">
+              <h2 class="settings-card-title" style="margin-bottom:0.25rem;">AI Trainer consent</h2>
+              <div class="settings-card-sub" style="margin-bottom:0.75rem;">The AI Trainer sends your messages, your age and your body metrics to NVIDIA (NVIDIA NIM) to generate answers. Nothing is sent without your consent.</div>
+              <p class="settings-value" id="aiConsentStatus" role="status" style="margin-bottom:1rem;">—</p>
+              <button type="button" class="settings-danger-btn" id="aiConsentWithdrawBtn" style="display:none;">Withdraw consent</button>
+              <a href="ai.html" class="btn-outline-pear" id="aiConsentGiveLink" style="display:none;padding:0.55rem 1.2rem;font-size:0.82rem;text-decoration:none;">Go to the AI Trainer to give consent</a>
+            </div>
+
+            <div class="settings-card">
+              <h2 class="settings-card-title" style="margin-bottom:0.25rem;">Cookies &amp; browser storage</h2>
+              <div class="settings-card-sub" style="margin-bottom:1rem;">Choose whether your theme preference is remembered. Everything else FitTrack stores in your browser is necessary for the site to work.</div>
+              <button type="button" class="btn-outline-pear" style="padding:0.55rem 1.2rem;font-size:0.82rem;" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button>
+            </div>
+
+            <div class="settings-card">
+              <h2 class="settings-card-title" style="margin-bottom:0.25rem;">Your rights</h2>
+              <div class="settings-card-sub" style="margin-bottom:0;">You can see, correct, download and delete your data here in Settings. For anything else, see the <a href="privacy.html" style="color:var(--pear);text-decoration:underline;">Privacy Policy</a> or <a href="contact.html" style="color:var(--pear);text-decoration:underline;">contact us</a>.</div>
+            </div>
+
+          </div>
+
+          <!-- ── ACCOUNT TAB ── -->
+          <div class="settings-tab" id="tab-account">
+
+            <div class="settings-card">
+              <div class="settings-card-title">Joined FitTrack</div>
+              <div class="settings-value" id="joinedValue" style="margin-top:0.5rem;">—</div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-card-title" style="margin-bottom:0.25rem;">Log Out</div>
+              <div class="settings-card-sub" style="margin-bottom:1rem;">Sign out of your current session.</div>
+              <button type="button" class="settings-danger-btn" onclick="logout()" style="background:rgba(150,153,140,0.15);color:var(--celeste);border-color:rgba(150,153,140,0.2);">Log Out</button>
+            </div>
+
+            <div class="settings-card" style="border-color:var(--danger);">
+              <div class="settings-card-title" style="color:var(--danger);">Danger Zone</div>
+              <div class="settings-card-sub" style="margin-bottom:1rem;">Permanently delete your account and all your data: profile, body metrics, goals, weight log, saved exercises and AI chats. Payment records are kept only for revenue statistics, without your name or any link to you. This cannot be undone.</div>
+              <button type="button" class="settings-danger-btn" id="deleteAccountBtn">Delete Account</button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password confirm modal -->
+  <div class="admin-overlay" id="confirmOverlay">
+    <div class="admin-modal-box" id="confirmModal">
+      <div class="admin-modal-header">
+        <div class="admin-modal-icon" aria-hidden="true">🔒</div>
+        <div>
+          <h2 class="admin-modal-title">Confirm Password</h2>
+          <div class="admin-modal-sub" id="confirmDesc">Enter your password to continue.</div>
+        </div>
+        <button type="button" class="admin-modal-close" id="confirmClose">✕</button>
+      </div>
+      <div class="form-group-custom" style="margin-bottom:1rem;">
+        <label class="form-label-custom" for="confirm-password-input">Your Password</label>
+        <div style="position:relative;">
+          <input type="password" id="confirm-password-input" class="form-control-custom" placeholder="Enter your password" />
+          <button type="button" class="password-toggle" id="confirmPassToggle">👁</button>
+        </div>
+        <div id="confirm-error" class="admin-error-msg" role="alert">Error: incorrect password.</div>
+      </div>
+      <button type="button" class="admin-modal-confirm" id="confirmSubmitBtn">Confirm</button>
+      <button type="button" class="admin-modal-cancel" id="confirmCancelBtn">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Delete account modal -->
+  <div class="admin-overlay" id="deleteOverlay">
+    <div class="admin-modal-box" id="deleteModal">
+      <div class="admin-modal-header">
+        <div class="admin-modal-icon" aria-hidden="true">⚠️</div>
+        <div>
+          <h2 class="admin-modal-title">Delete Account</h2>
+          <div class="admin-modal-sub">This will permanently erase all your data.</div>
+        </div>
+        <button type="button" class="admin-modal-close" id="deleteClose">✕</button>
+      </div>
+      <div class="admin-modal-warning"><span aria-hidden="true">⚠</span> This action <strong>cannot be undone</strong>. Your profile, body metrics, goals, weight log, saved exercises and AI chats are deleted. Your subscription is canceled and will not renew; payments already made are not refunded (they stay in the statistics without any link to you).</div>
+      <div class="form-group-custom" style="margin-bottom:1rem;">
+        <label class="form-label-custom" for="delete-password-input">Enter Password to Confirm</label>
+        <div style="position:relative;">
+          <input type="password" id="delete-password-input" class="form-control-custom" placeholder="Enter your password" />
+          <button type="button" class="password-toggle" id="deletePassToggle">👁</button>
+        </div>
+        <div id="delete-error" class="admin-error-msg" role="alert">Error: incorrect password.</div>
+      </div>
+      <button type="button" class="admin-modal-confirm" id="deleteConfirmBtn">Delete My Account</button>
+      <button type="button" class="admin-modal-cancel" id="deleteCancelBtn">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Cancel subscription confirm modal -->
+  <div class="admin-overlay" id="cancelSubOverlay">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <div class="admin-modal-icon" aria-hidden="true">💎</div>
+        <div>
+          <h2 class="admin-modal-title">Cancel Subscription</h2>
+          <div class="admin-modal-sub">Auto-renew will be turned off.</div>
+        </div>
+        <button type="button" class="admin-modal-close" id="cancelSubClose">✕</button>
+      </div>
+      <div class="admin-modal-warning" id="cancelSubText">Your plan will not renew. You keep all paid features until the end of the period you already paid for, then your account moves to the Free plan. Payments are not refunded.</div>
+      <button type="button" class="admin-modal-confirm" id="cancelSubConfirmBtn" style="background:var(--danger-strong);color:#fff;">Yes, Cancel My Plan</button>
+      <button type="button" class="admin-modal-cancel" id="cancelSubCancelBtn">Keep My Plan</button>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script>
+
+    // ── Redirect if not logged in ─────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!isLoggedIn()) navigateTo('login.html');
+    });
+
+    const user = getUser();
+    if (!user) { window.location.href = 'login.html'; }
+
+    const fullUser = user;
+
+    let pendingAction = null;
+
+    // ── Avatar ────────────────────────────────────────
+    document.getElementById('settingsAvatar').textContent = user.firstname[0] + user.lastname[0];
+
+    // ── Tabs (ARIA tabs: arrow keys move between them) ──
+    const tabButtons = [...document.querySelectorAll('.settings-nav-item')];
+    tabButtons.forEach(btn => {
+      const panel = document.getElementById('tab-' + btn.dataset.tab);
+      btn.id = 'tabbtn-' + btn.dataset.tab;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-controls', panel.id);
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', btn.id);
+      panel.setAttribute('tabindex', '0');
+    });
+    function selectTab(name, focus = false) {
+      tabButtons.forEach(b => {
+        const on = b.dataset.tab === name;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+        b.setAttribute('tabindex', on ? '0' : '-1');
+        document.getElementById('tab-' + b.dataset.tab).classList.toggle('active', on);
+        if (on && focus) b.focus();
+      });
+    }
+    tabButtons.forEach((btn, i) => {
+      btn.addEventListener('click', () => selectTab(btn.dataset.tab));
+      btn.addEventListener('keydown', e => {
+        const k = e.key;
+        let j = null;
+        if (k === 'ArrowDown' || k === 'ArrowRight') j = (i + 1) % tabButtons.length;
+        else if (k === 'ArrowUp' || k === 'ArrowLeft') j = (i - 1 + tabButtons.length) % tabButtons.length;
+        else if (k === 'Home') j = 0;
+        else if (k === 'End') j = tabButtons.length - 1;
+        if (j !== null) { e.preventDefault(); selectTab(tabButtons[j].dataset.tab, true); }
+      });
+    });
+    selectTab('profile');
+
+    function toggleForm(formId, displayId, show) {
+      document.getElementById(formId).classList.toggle('hidden', !show);
+      document.getElementById(displayId).classList.toggle('hidden', show);
+    }
+
+    // ── Populate profile fields ───────────────────────
+    document.getElementById('nameValue').textContent    = `${fullUser.firstname} ${fullUser.lastname}`;
+    document.getElementById('emailValue').textContent   = fullUser.email || '—';
+    document.getElementById('countryValue').textContent = fullUser.country || '—';
+    document.getElementById('dobValue').textContent     = fullUser.dob
+      ? new Date(fullUser.dob).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })
+      : '—';
+    document.getElementById('joinedValue').textContent  = fullUser.joinedAt
+      ? new Date(fullUser.joinedAt).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })
+      : '—';
+
+    // ── Subscription tab ──────────────────────────────
+    // Prices must match backend/subscription.php (yearly = 10 × monthly)
+    const PLAN_PRICES = { starter: { monthly: 14.99, yearly: 149.90 }, pro: { monthly: 29.99, yearly: 299.90 }, elite: { monthly: 49.99, yearly: 499.90 } };
+    const fmtDate = d => new Date(String(d).replace(' ', 'T')).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    const subRow = (label, value, color = 'var(--celeste)') => `
+      <div style="display:flex;justify-content:space-between;gap:1rem;font-size:0.82rem;padding:0.35rem 0;border-bottom:1px solid rgba(150,153,140,0.08);">
+        <span style="color:var(--laurel);">${label}</span>
+        <span style="color:${color};text-align:right;">${value}</span>
+      </div>`;
+
+    function initSubscriptionTab() {
+      const u    = getUser() || {};
+      const sub  = u.subscription || { plan: 'free' };
+      const plan = sub.plan || 'free';
+      const planColors = PLAN_COLOR_VARS;
+      const planIcons  = { free:'🆓', starter:'🚀', pro:'⚡', elite:'👑' };
+      const isCanceled = u.subscriptionCanceled === true || u.subscriptionCanceled === 1;
+      const price = sub.billing && PLAN_PRICES[plan] ? PLAN_PRICES[plan][sub.billing] : null;
+
+      let priceText = 'No active subscription';
+      if (u.is_admin) priceText = 'Included while you are an admin';
+      else if (plan !== 'free' && price) priceText = `€${price.toFixed(2)} / ${sub.billing === 'yearly' ? 'year' : '30 days'}`;
+      else if (plan !== 'free') priceText = 'Given by an admin (free of charge)';
+
+      let subHtml = `
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
+          <div style="font-size:2rem;" aria-hidden="true">${planIcons[plan]}</div>
+          <div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:${planColors[plan]};line-height:1;">${plan.toUpperCase()}</div>
+            <div style="font-size:0.8rem;color:var(--laurel);">${priceText}</div>
+          </div>
+        </div>`;
+
+      document.getElementById('subRenewCard').style.display = 'none';
+      document.getElementById('subCancelCard').style.display = 'none';
+
+      if (!u.is_admin && plan !== 'free' && sub.expiresAt) {
+        const expiry   = new Date(String(sub.expiresAt).replace(' ', 'T'));
+        const daysLeft = Math.max(0, Math.ceil((expiry - new Date()) / 86400000));
+        const warn     = daysLeft <= 5 ? 'var(--danger)' : 'var(--celeste)';
+
+        if (price && !isCanceled) {
+          subHtml += subRow('Status', '🔁 Auto-renew on', 'var(--pear)');
+          subHtml += subRow('Next payment', `${fmtDate(sub.expiresAt)} · €${price.toFixed(2)}`, warn);
+          document.getElementById('subCancelCard').style.display = 'block';
+        } else if (price && isCanceled) {
+          subHtml += subRow('Status', 'Canceled — will not renew', 'var(--warning)');
+          subHtml += subRow('Plan ends', `${fmtDate(sub.expiresAt)} (${daysLeft} days left), then Free`, warn);
+          subHtml += `<button type="button" class="btn-outline-pear" id="resumeSubBtn" style="margin-top:1rem;padding:0.5rem 1.1rem;font-size:0.82rem;">Resume auto-renew</button>`;
+        } else {
+          subHtml += subRow('Status', 'Does not renew');
+          subHtml += subRow('Plan ends', `${fmtDate(sub.expiresAt)} (${daysLeft} days left), then Free`, warn);
+        }
+        if (sub.aiMessagesLimit && sub.aiMessagesLimit < 999999) {
+          subHtml += subRow('AI Messages', `${sub.aiMessagesUsed || 0} / ${sub.aiMessagesLimit} used`);
+        }
+      }
+
+      document.getElementById('subPlanDisplay').innerHTML = subHtml;
+      const resumeBtn = document.getElementById('resumeSubBtn');
+      if (resumeBtn) resumeBtn.addEventListener('click', () => changeSubscription('resume'));
+    }
+
+    async function changeSubscription(action) {
+      try {
+        const res = await fetch(`../backend/api/subscribe.php?action=${action}`, { method: 'POST', credentials: 'include' });
+        const data = await res.json();
+        if (data.error) { showToast(data.error, 'error'); return; }
+        if (data.user) saveUser(data.user);
+        showToast(action === 'cancel'
+          ? 'Subscription canceled. You keep your plan until the end of the paid period.'
+          : 'Auto-renew is on again.', 'success');
+        initSubscriptionTab();
+      } catch (err) {
+        showToast('Network error. Please try again.', 'error');
+      }
+    }
+
+    initSubscriptionTab();
+    // Get the latest state from the server (renewals / expiry happen there), then redraw
+    refreshCurrentUser().then(u => { if (u) initSubscriptionTab(); });
+
+    // Cancel subscription
+    document.getElementById('cancelSubBtn').addEventListener('click', () => {
+      document.getElementById('cancelSubOverlay').classList.add('open');
+    });
+    document.getElementById('cancelSubClose').addEventListener('click', () => {
+      document.getElementById('cancelSubOverlay').classList.remove('open');
+    });
+    document.getElementById('cancelSubCancelBtn').addEventListener('click', () => {
+      document.getElementById('cancelSubOverlay').classList.remove('open');
+    });
+    document.getElementById('cancelSubConfirmBtn').addEventListener('click', async () => {
+      document.getElementById('cancelSubOverlay').classList.remove('open');
+      await changeSubscription('cancel');
+    });
+
+    // ── Payment methods tab (brand, last 4, expiry — this browser only) ──
+    function renderSavedCards() {
+      const cards = FTCards.list(user.id);
+      const list  = document.getElementById('savedCardsSettingsList');
+      if (cards.length === 0) {
+        list.innerHTML = `<p style="color:var(--laurel);font-size:0.85rem;margin-bottom:0;">No saved cards.</p>`;
+        return;
+      }
+      list.innerHTML = `<ul class="list-unstyled mb-0">` + cards.map((card, i) => `
+        <li class="settings-card-row">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <span style="font-size:1.4rem;" aria-hidden="true">💳</span>
+            <div>
+              <div style="font-family:'Space Mono',monospace;font-size:0.82rem;color:var(--ceiling-white);letter-spacing:0.04em;">${escapeHtml(card.brand)} ending in ${escapeHtml(card.last4)}</div>
+              <div style="font-size:0.75rem;color:var(--laurel);">Expires ${escapeHtml(card.expiry)}</div>
+            </div>
+          </div>
+          <button type="button" class="settings-danger-btn" style="padding:0.3rem 0.85rem;font-size:0.75rem;" data-remove-card="${i}" aria-label="Remove ${escapeHtml(card.brand)} ending in ${escapeHtml(card.last4)}">Remove</button>
+        </li>`).join('') + `</ul>`;
+      list.querySelectorAll('[data-remove-card]').forEach(btn => btn.addEventListener('click', () => {
+        FTCards.remove(user.id, +btn.dataset.removeCard);
+        showToast('Card removed.', 'info');
+        renderSavedCards();
+        document.getElementById('addNewCardBtn').focus();
+      }));
+    }
+    renderSavedCards();
+
+    document.getElementById('addNewCardBtn').addEventListener('click', () => {
+      document.getElementById('addCardForm').style.display = 'block';
+      document.getElementById('addNewCardBtn').style.display = 'none';
+      document.getElementById('newCardNumber').focus();
+    });
+    function closeNewCardForm() {
+      document.getElementById('addCardForm').style.display = 'none';
+      document.getElementById('addNewCardBtn').style.display = 'inline-flex';
+      document.getElementById('newCardNumber').value = '';
+      document.getElementById('newCardExpiry').value = '';
+      clearFieldErrors(document.getElementById('addCardForm'));
+      document.getElementById('addNewCardBtn').focus();
+    }
+    document.getElementById('cancelNewCardBtn').addEventListener('click', closeNewCardForm);
+
+    document.getElementById('newCardNumber').addEventListener('input', function() {
+      const val = this.value.replace(/\D/g,'').substring(0,16);
+      this.value = val.replace(/(.{4})/g,'$1 ').trim();
+    });
+    document.getElementById('newCardExpiry').addEventListener('input', function() {
+      let val = this.value.replace(/\D/g,'').substring(0,4);
+      if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+      this.value = val;
+    });
+
+    document.getElementById('saveNewCardBtn').addEventListener('click', () => {
+      const numEl = document.getElementById('newCardNumber');
+      const expEl = document.getElementById('newCardExpiry');
+      const number = numEl.value.replace(/\s/g,'');
+      const expiry = expEl.value.trim();
+      clearFieldErrors(document.getElementById('addCardForm'));
+      if (!/^\d{12,16}$/.test(number)) { setFieldError(numEl, 'Please enter a valid card number (12 to 16 digits).'); showToast('Please enter a valid card number.', 'error'); numEl.focus(); return; }
+      const m = expiry.match(/^(\d{2})\/(\d{2})$/);
+      const now = new Date();
+      if (!m || +m[1] < 1 || +m[1] > 12 || new Date(2000 + +m[2], +m[1] - 1, 1) < new Date(now.getFullYear(), now.getMonth(), 1)) {
+        setFieldError(expEl, 'Please enter a valid expiry date (MM/YY) that is not in the past.');
+        showToast('Please enter a valid expiry date.', 'error'); expEl.focus(); return;
+      }
+      const card = FTCards.add(user.id, { brand: FTCards.brandOf(number), last4: number.slice(-4), expiry });
+      numEl.value = ''; // the full number is dropped right away
+      showToast(`${card.brand} ending in ${card.last4} saved in this browser.`, 'success');
+      closeNewCardForm();
+      renderSavedCards();
+    });
+
+    // ── Name ──────────────────────────────────────────
+    document.getElementById('nameEditBtn').addEventListener('click', () => {
+      document.getElementById('edit-firstname').value = fullUser.firstname || '';
+      document.getElementById('edit-lastname').value  = fullUser.lastname  || '';
+      toggleForm('nameForm','nameDisplay',true);
+      document.getElementById('edit-firstname').focus();
+    });
+    document.getElementById('nameCancelBtn').addEventListener('click', () => toggleForm('nameForm','nameDisplay',false));
+    document.getElementById('nameSaveBtn').addEventListener('click', () => {
+      const fnEl = document.getElementById('edit-firstname'), lnEl = document.getElementById('edit-lastname');
+      const fn = fnEl.value.trim(), ln = lnEl.value.trim();
+      clearFieldErrors(document.getElementById('nameForm'));
+      if (!fn || !ln) {
+        if (!fn) setFieldError(fnEl, 'Please enter your first name.');
+        if (!ln) setFieldError(lnEl, 'Please enter your last name.');
+        showToast('Please enter your full name.', 'error'); (fn ? lnEl : fnEl).focus(); return;
+      }
+      pendingAction = async (password) => {
+        const ok = await saveUserField({ firstname: fn, lastname: ln, current_password: password });
+        if (!ok) return false;
+        document.getElementById('nameValue').textContent = `${fn} ${ln}`;
+        toggleForm('nameForm','nameDisplay',false);
+        return true;
+      };
+      openConfirm('Confirm your password to update your name.');
+    });
+
+    // ── Email ─────────────────────────────────────────
+    document.getElementById('emailEditBtn').addEventListener('click', () => {
+      document.getElementById('edit-email').value = fullUser.email || '';
+      toggleForm('emailForm','emailDisplay',true);
+      document.getElementById('edit-email').focus();
+    });
+    document.getElementById('emailCancelBtn').addEventListener('click', () => toggleForm('emailForm','emailDisplay',false));
+    document.getElementById('emailSaveBtn').addEventListener('click', () => {
+      const emEl = document.getElementById('edit-email');
+      const email = emEl.value.trim();
+      clearFieldErrors(document.getElementById('emailForm'));
+      if (!email || !emEl.checkValidity()) { setFieldError(emEl, 'Please enter a valid email address.'); showToast('Please enter a valid email address.', 'error'); emEl.focus(); return; }
+      pendingAction = async (password) => {
+        const ok = await saveUserField({ email, current_password: password }, { email: emEl });
+        if (!ok) return false;
+        document.getElementById('emailValue').textContent = email;
+        toggleForm('emailForm','emailDisplay',false);
+        return true;
+      };
+      openConfirm('Confirm your password to change your email.');
+    });
+
+    // ── Country ───────────────────────────────────────
+    document.getElementById('countryEditBtn').addEventListener('click', () => {
+      document.getElementById('edit-country').value = fullUser.country || '';
+      toggleForm('countryForm','countryDisplay',true);
+      document.getElementById('edit-country').focus();
+    });
+    document.getElementById('countryCancelBtn').addEventListener('click', () => toggleForm('countryForm','countryDisplay',false));
+    document.getElementById('countrySaveBtn').addEventListener('click', async () => {
+      const el = document.getElementById('edit-country');
+      const country = el.value;
+      if (!country) { setFieldError(el, 'Please select a country.'); showToast('Please select a country.', 'error'); el.focus(); return; }
+      if (!(await saveUserField({ country }))) return;
+      document.getElementById('countryValue').textContent = country;
+      toggleForm('countryForm','countryDisplay',false);
+    });
+
+    // ── DOB (minimum age 16, checked on the server too) ──
+    const dobInput = document.getElementById('edit-dob');
+    (function setDobMax() {
+      const d = new Date(); d.setFullYear(d.getFullYear() - 16);
+      dobInput.max = d.toISOString().slice(0, 10);
+    })();
+    document.getElementById('dobEditBtn').addEventListener('click', () => {
+      dobInput.value = fullUser.dob || '';
+      toggleForm('dobForm','dobDisplay',true);
+      dobInput.focus();
+    });
+    document.getElementById('dobCancelBtn').addEventListener('click', () => toggleForm('dobForm','dobDisplay',false));
+    document.getElementById('dobSaveBtn').addEventListener('click', async () => {
+      const dob = dobInput.value;
+      clearFieldErrors(document.getElementById('dobForm'));
+      if (!dob) { setFieldError(dobInput, 'Please select a date.'); showToast('Please select a date.', 'error'); dobInput.focus(); return; }
+      if (dob > dobInput.max) { setFieldError(dobInput, 'You must be at least 16 years old.'); showToast('You must be at least 16 years old.', 'error'); dobInput.focus(); return; }
+      if (!(await saveUserField({ dob }, { dob: dobInput }))) return;
+      document.getElementById('dobValue').textContent = new Date(dob).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+      toggleForm('dobForm','dobDisplay',false);
+    });
+
+    // ── Password (checked on the server) ──────────────
+    document.getElementById('passEditBtn').addEventListener('click', () => { toggleForm('passForm','passDisplay',true); document.getElementById('edit-current-pass').focus(); });
+    document.getElementById('passCancelBtn').addEventListener('click', () => toggleForm('passForm','passDisplay',false));
+
+    const newPassInput = document.getElementById('edit-new-pass');
+    newPassInput.addEventListener('input', () => updateStrengthUI(newPassInput.value));
+
+    document.getElementById('passSaveBtn').addEventListener('click', async () => {
+      const $ = id => document.getElementById(id);
+      const current = $('edit-current-pass').value;
+      const newPass = $('edit-new-pass').value;
+      const confirm = $('edit-confirm-pass').value;
+      clearFieldErrors($('passForm'));
+
+      if (!current) { setFieldError($('edit-current-pass'), 'Please enter your current password.'); showToast('Please enter your current password.', 'error'); $('edit-current-pass').focus(); return; }
+      if (newPass.length < 8 || checkPasswordStrength(newPass).score < 2) { setFieldError($('edit-new-pass'), 'Use at least 8 characters with letters and numbers.'); showToast('The new password is too weak.', 'error'); $('edit-new-pass').focus(); return; }
+      if (newPass !== confirm) { setFieldError($('edit-confirm-pass'), 'The new passwords do not match.'); showToast('The new passwords do not match.', 'error'); $('edit-confirm-pass').focus(); return; }
+
+      const ok = await saveUserField({ current_password: current, new_password: newPass },
+                                     { current_password: $('edit-current-pass'), new_password: $('edit-new-pass') });
+      if (!ok) return;
+      ['edit-current-pass','edit-new-pass','edit-confirm-pass'].forEach(id => { $(id).value = ''; });
+      toggleForm('passForm','passDisplay',false);
+    });
+
+    // ── Save user fields on the server ────────────────
+    // Returns true when saved. fieldEls maps the server's "field" names to inputs for error messages.
+    async function saveUserField(fields, fieldEls = {}) {
+      try {
+        const res = await fetch('../backend/api/auth.php?action=update', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(fields)
+        });
+        const data = await res.json();
+        if (data.error) {
+          if (data.field && fieldEls[data.field]) { setFieldError(fieldEls[data.field], data.error); fieldEls[data.field].focus(); }
+          showToast(data.error, 'error');
+          return false;
+        }
+        if (data.user) { saveUser(data.user); Object.assign(fullUser, data.user); }
+        showToast('Saved.', 'success');
+        return true;
+      } catch (err) {
+        showToast('Network error. Nothing was changed.', 'error');
+        return false;
+      }
+    }
+
+    // ── Password confirm modal (the server checks the password) ──
+    const confirmOverlay = document.getElementById('confirmOverlay');
+
+    function openConfirm(desc) {
+      document.getElementById('confirmDesc').textContent = desc;
+      const input = document.getElementById('confirm-password-input');
+      input.value = '';
+      input.removeAttribute('aria-invalid');
+      document.getElementById('confirm-error').style.display = 'none';
+      confirmOverlay.classList.add('open');
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeConfirm() {
+      confirmOverlay.classList.remove('open');
+      pendingAction = null;
+    }
+
+    document.getElementById('confirmClose').addEventListener('click', closeConfirm);
+    document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+    confirmOverlay.addEventListener('click', e => { if (e.target === confirmOverlay) closeConfirm(); });
+
+    document.getElementById('confirmSubmitBtn').addEventListener('click', async () => {
+      const input = document.getElementById('confirm-password-input');
+      const entered = input.value;
+      const errEl = document.getElementById('confirm-error');
+      if (!entered) { errEl.textContent = 'Error: please enter your password.'; errEl.style.display = 'block'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+      if (!pendingAction) { closeConfirm(); return; }
+      const btn = document.getElementById('confirmSubmitBtn');
+      btn.disabled = true;
+      const ok = await pendingAction(entered);
+      btn.disabled = false;
+      if (ok) { confirmOverlay.classList.remove('open'); pendingAction = null; return; }
+      errEl.textContent = 'Error: the change was not saved. Check your password and try again.';
+      errEl.style.display = 'block';
+      input.value = '';
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+    });
+
+    document.getElementById('confirm-password-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('confirmSubmitBtn').click();
+    });
+
+    // ── Delete account ────────────────────────────────
+    const deleteOverlay = document.getElementById('deleteOverlay');
+
+    // The admin master account can never be deleted (the server refuses it too)
+    if (user.is_master) {
+      const delBtn = document.getElementById('deleteAccountBtn');
+      delBtn.disabled = true;
+      delBtn.title = 'The admin master account cannot be deleted.';
+      delBtn.insertAdjacentHTML('afterend', '<div class="admin-field-hint">🔒 The admin master account cannot be deleted.</div>');
+    }
+
+    document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+      if (user.is_master) return;
+      document.getElementById('delete-password-input').value = '';
+      document.getElementById('delete-error').style.display = 'none';
+      deleteOverlay.classList.add('open');
+      setTimeout(() => document.getElementById('delete-password-input').focus(), 300);
+    });
+
+    document.getElementById('deleteClose').addEventListener('click', () => deleteOverlay.classList.remove('open'));
+    document.getElementById('deleteCancelBtn').addEventListener('click', () => deleteOverlay.classList.remove('open'));
+    deleteOverlay.addEventListener('click', e => { if (e.target === deleteOverlay) deleteOverlay.classList.remove('open'); });
+
+
+    document.getElementById('deleteConfirmBtn').addEventListener('click', async () => {
+      const entered = document.getElementById('delete-password-input').value;
+      const errEl   = document.getElementById('delete-error');
+      const btn     = document.getElementById('deleteConfirmBtn');
+      const shake = (msg) => {
+        errEl.textContent = 'Error: ' + msg;
+        document.getElementById('delete-password-input').setAttribute('aria-invalid', 'true');
+        document.getElementById('delete-password-input').focus();
+        errEl.style.display = 'block';
+        document.getElementById('delete-password-input').value = '';
+        const modal = document.getElementById('deleteModal');
+        modal.style.animation = 'none';
+        modal.offsetHeight;
+        modal.style.animation = 'adminShake 0.4s ease';
+      };
+      if (!entered) { shake('Enter your password.'); return; }
+
+      btn.disabled = true; btn.textContent = 'Deleting...';
+      try {
+        const res = await fetch('../backend/api/auth.php?action=delete_account', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: entered })
+        });
+        const data = await res.json();
+        if (data.error) { shake(data.error); return; }
+
+        // Account and subscription are gone on the server — forget it on this device too
+        FTCards.clear(user.id);
+        ['ft_user', 'ft_admin', 'ft_remember_me', 'ft_progress_' + user.id, 'ft_goal_weight_' + user.id, 'ft_nudge_metrics_dismissed']
+          .forEach(k => localStorage.removeItem(k));
+        sessionStorage.clear();
+        deleteOverlay.classList.remove('open');
+        showToast('Account deleted. Your subscription has been canceled.', 'success');
+        setTimeout(() => navigateTo('index.html'), 2500);
+      } catch (err) {
+        shake('Network error. Please try again.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Delete My Account';
+      }
+    });
+
+    // ── Body Metrics Tab ──────────────────────────────
+    const activityLabels = { sedentary: 'Sedentary', light: 'Lightly active', moderate: 'Moderately active', active: 'Very active', extreme: 'Extremely active' };
+    const goalLabels = { lose_weight: 'Lose weight', build_muscle: 'Build muscle', maintain: 'Maintain weight', improve_fitness: 'Improve general fitness', sport_performance: 'Sport performance' };
+    const genderLabels = { male: 'Male', female: 'Female', other: 'Other' };
+
+    function populateMetricsDisplay(m) {
+      if (!m || !m.weight) {
+        document.getElementById('metricsWeightVal').textContent = '—';
+        document.getElementById('metricsHeightVal').textContent = '—';
+        document.getElementById('metricsGenderVal').textContent = '—';
+        document.getElementById('metricsBfVal').textContent = '—';
+        document.getElementById('metricsActivityVal').textContent = '—';
+        document.getElementById('metricsGoalVal').textContent = '—';
+        document.getElementById('metricsUpdatedAt').textContent = '';
+        return;
+      }
+      document.getElementById('metricsWeightVal').textContent = `${m.weight} ${m.weightUnit || 'kg'}`;
+      document.getElementById('metricsHeightVal').textContent = `${m.height} ${m.heightUnit || 'cm'}`;
+      document.getElementById('metricsGenderVal').textContent = genderLabels[m.gender] || 'Not set';
+      document.getElementById('metricsBfVal').textContent = m.bodyfat ? `${m.bodyfat}%` : 'Not set';
+      document.getElementById('metricsActivityVal').textContent = activityLabels[m.activity] || 'Not set';
+      document.getElementById('metricsGoalVal').textContent = goalLabels[m.goal] || 'Not set';
+      if (m.updatedAt) {
+        document.getElementById('metricsUpdatedAt').textContent = `Last updated: ${new Date(m.updatedAt).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' })}`;
+      }
+    }
+
+    function populateMetricsForm(m) {
+      if (!m) return;
+      if (m.weight)     document.getElementById('metrics-weight').value = m.weight;
+      if (m.weightUnit) document.getElementById('metrics-weight-unit').value = m.weightUnit;
+      if (m.height)     document.getElementById('metrics-height').value = m.height;
+      if (m.heightUnit) document.getElementById('metrics-height-unit').value = m.heightUnit;
+      if (m.gender)     document.getElementById('metrics-gender').value = m.gender;
+      if (m.activity)   document.getElementById('metrics-activity').value = m.activity;
+      if (m.goal)       document.getElementById('metrics-goal').value = m.goal;
+      if (m.bodyfat)    document.getElementById('metrics-bodyfat').value = m.bodyfat;
+    }
+
+    let currentMetrics = fullUser.metrics || null;
+
+    async function loadMetricsFromDB() {
+      try {
+        const res = await fetch('../backend/api/auth.php?action=get_metrics', { credentials: 'include' });
+        const data = await res.json();
+        currentMetrics = data.metrics || null;
+        populateMetricsDisplay(currentMetrics);
+      } catch (e) {
+        console.error('Failed to load metrics', e);
+        populateMetricsDisplay(currentMetrics);
+      }
+    }
+
+    // Edit button
+    document.getElementById('metricsEditBtn').addEventListener('click', () => {
+      populateMetricsForm(currentMetrics);
+      toggleForm('metricsForm', 'metricsDisplay', true);
+    });
+
+    // Cancel button
+    document.getElementById('metricsCancelBtn').addEventListener('click', () => {
+      toggleForm('metricsForm', 'metricsDisplay', false);
+    });
+
+    // Save button
+    document.getElementById('metricsSaveBtn').addEventListener('click', async () => {
+      const w = parseFloat(document.getElementById('metrics-weight').value);
+      const h = parseFloat(document.getElementById('metrics-height').value);
+      if (!w || !h) { showToast('Please enter at least weight and height.', 'error'); return; }
+
+      const metrics = {
+        weight:     w,
+        weightUnit: document.getElementById('metrics-weight-unit').value,
+        height:     h,
+        heightUnit: document.getElementById('metrics-height-unit').value,
+        gender:     document.getElementById('metrics-gender').value,
+        activity:   document.getElementById('metrics-activity').value,
+        goal:       document.getElementById('metrics-goal').value,
+        bodyfat:    parseFloat(document.getElementById('metrics-bodyfat').value) || null,
+      };
+
+      try {
+        const res = await fetch('../backend/api/auth.php?action=save_metrics', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(metrics)
+        });
+        const data = await res.json();
+        if (data.error) {
+          showToast(data.error, 'error');
+        } else {
+          currentMetrics = data.metrics;
+          // Update the user object in localStorage too
+          const u = getUser();
+          if (u) { u.metrics = data.metrics; saveUser(u); }
+          populateMetricsDisplay(currentMetrics);
+          toggleForm('metricsForm', 'metricsDisplay', false);
+          showToast('Body metrics saved!', 'success');
+        }
+      } catch (e) {
+        showToast('Error saving metrics.', 'error');
+      }
+    });
+
+    // ── Delete body metrics (health data) ─────────────
+    document.getElementById('deleteMetricsBtn').addEventListener('click', async () => {
+      if (!window.confirm('Delete all your body metrics and your goal weight? This cannot be undone.')) return;
+      try {
+        const res = await fetch('../backend/api/auth.php?action=delete_metrics', { method: 'POST', credentials: 'include' });
+        const data = await res.json();
+        if (data.error) { showToast(data.error, 'error'); return; }
+        currentMetrics = null;
+        const u = getUser();
+        if (u) { u.metrics = null; u.goalWeight = null; saveUser(u); }
+        ['metrics-weight','metrics-height','metrics-bodyfat','metrics-gender','metrics-activity','metrics-goal']
+          .forEach(id => { document.getElementById(id).value = ''; });
+        populateMetricsDisplay(null);
+        showToast('Your body metrics were deleted.', 'success');
+      } catch (e) {
+        showToast('Network error. Nothing was deleted.', 'error');
+      }
+    });
+
+    // ── Privacy & Data tab ────────────────────────────
+    document.getElementById('downloadDataBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('downloadDataBtn');
+      btn.disabled = true;
+      try {
+        const res = await fetch('../backend/api/auth.php?action=export', { credentials: 'include' });
+        const data = await res.json();
+        if (data.error || !data.export) { showToast(data.error || 'Could not export your data.', 'error'); return; }
+        const out = data.export;
+        out.saved_cards_in_this_browser = FTCards.list(user.id);
+        const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `fittrack-my-data-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        showToast('Your data file was downloaded.', 'success');
+      } catch (e) {
+        showToast('Network error. Please try again.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function renderAiConsent() {
+      const u = getUser() || {};
+      const status = document.getElementById('aiConsentStatus');
+      const withdraw = document.getElementById('aiConsentWithdrawBtn');
+      const give = document.getElementById('aiConsentGiveLink');
+      if (u.aiConsentAt) {
+        status.textContent = `You agreed on ${new Date(String(u.aiConsentAt).replace(' ', 'T')).toLocaleString('en-GB')}. Messages are sent to NVIDIA only when you use the AI Trainer.`;
+        withdraw.style.display = 'inline-block'; give.style.display = 'none';
+      } else {
+        status.textContent = 'You have not given consent. The AI Trainer sends nothing.';
+        withdraw.style.display = 'none'; give.style.display = 'inline-block';
+      }
+    }
+    document.getElementById('aiConsentWithdrawBtn').addEventListener('click', async () => {
+      try {
+        const res = await fetch('../backend/api/auth.php?action=ai_consent', {
+          method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ consent: false })
+        });
+        const data = await res.json();
+        if (data.error) { showToast(data.error, 'error'); return; }
+        if (data.user) saveUser(data.user);
+        renderAiConsent();
+        showToast('Consent withdrawn. The AI Trainer will not send anything until you agree again.', 'success');
+        document.getElementById('aiConsentGiveLink').focus();
+      } catch (e) {
+        showToast('Network error. Please try again.', 'error');
+      }
+    });
+    renderAiConsent();
+    refreshCurrentUser().then(u => { if (u) renderAiConsent(); });
+
+    // Initial load
+    loadMetricsFromDB();
+
+    const tabParam = new URLSearchParams(location.search).get('tab');
+    if (tabParam && document.getElementById('tab-' + tabParam)) selectTab(tabParam);
+
+  </script>
+
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="ft-footer-inner">
+        <div class="ft-footer-brand-col">
+          <div class="ft-footer-logo">Fit<span>Track</span></div>
+          <p class="ft-footer-tagline">Your personal fitness companion. Track goals, monitor progress, and unlock your peak performance.</p>
+        </div>
+        <div class="ft-footer-nav-cols">
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Product</div>
+            <a class="ft-footer-link" href="exercises.html">Exercises</a>
+            <a class="ft-footer-link" href="goals.html">Goals</a>
+            <a class="ft-footer-link" href="bmi.html">BMI Calculator</a>
+            <a class="ft-footer-link" href="ai.html">AI Trainer</a>
+            <a class="ft-footer-link" href="progress.html">Progress</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Plans</div>
+            <a class="ft-footer-link" href="pricing.html">Pricing</a>
+            <a class="ft-footer-link" href="signup.html">Get Started</a>
+            <a class="ft-footer-link" href="login.html">Log In</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Company</div>
+            <a class="ft-footer-link" href="about.html">About Us</a>
+            <a class="ft-footer-link" href="contact.html">Contact Us</a>
+            <a class="ft-footer-link" href="settings.html">Settings</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Legal</div>
+            <a class="ft-footer-link" href="privacy.html">Privacy Policy</a>
+            <a class="ft-footer-link" href="terms.html">Terms &amp; Conditions</a>
+            <a class="ft-footer-link" href="cookies.html">Cookie Notice</a>
+            <a class="ft-footer-link" href="credits.html">Credits</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-footer-bottom">
+        <span class="ft-footer-copy">&copy; 2026 FitTrack &middot; a school project &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>

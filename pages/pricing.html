@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plans — FitTrack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="ft-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="exercises.html">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+          <li class="nav-item" id="bmiNavItem"><a class="nav-link" href="bmi.html">BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="ai.html">AI Trainer</a></li>
+          <li class="nav-item"><a class="nav-link active" href="pricing.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="nav-auth-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="pricing-page">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="pricing-header">
+        <div class="section-label">Pricing</div>
+        <h1 class="pricing-title">Choose Your Plan</h1>
+        <p class="pricing-sub">Start free, upgrade when you're ready. Cancel any time: your plan then stops renewing at the end of the paid period. No refunds.</p>
+
+        <div class="ft-notice ft-notice-info" role="note" style="max-width:720px;margin:1.25rem auto 0;text-align:left;">
+          <span class="ft-notice-icon" aria-hidden="true">🎓</span>
+          <div><strong>School project, no real payments.</strong> FitTrack is a school project. No money is ever charged, and the checkout only simulates a payment. Card numbers and CVV codes are never sent or stored. See the <a href="terms.html">Terms &amp; Conditions</a>.</div>
+        </div>
+
+        <!-- Billing toggle -->
+        <div class="billing-toggle">
+          <span class="billing-label" id="labelMonthly" aria-hidden="true">Monthly</span>
+          <button type="button" class="billing-switch" id="billingSwitch" role="switch" aria-checked="false" aria-label="Yearly billing (2 months free)" onclick="toggleBilling()">
+            <span class="billing-switch-thumb" id="billingThumb"></span>
+          </button>
+          <span class="billing-label" id="labelYearly" aria-hidden="true">
+            Yearly
+            <span class="billing-save-badge">2 months free</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Current plan banner -->
+      <div class="current-plan-banner" id="currentPlanBanner" style="display:none;" role="status">
+        <span id="currentPlanText"></span>
+        <span class="current-plan-expiry" id="currentPlanExpiry"></span>
+      </div>
+
+      <!-- Plans grid -->
+      <div class="row g-4 justify-content-center" id="plansGrid">
+
+        <!-- FREE -->
+        <div class="col-lg-3 col-md-6">
+          <div class="plan-card" id="planFree">
+            <div class="plan-tier-label">Free</div>
+            <div class="plan-price-wrap">
+              <div class="plan-price">€0</div>
+              <div class="plan-period">forever</div>
+            </div>
+            <p class="plan-desc">Get started with the basics. No credit card needed.</p>
+            <div class="plan-divider"></div>
+            <ul class="plan-features">
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>1 exercise per muscle group</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>Beginner level only</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>Browse exercise library</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>Guest access</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>Progress page: weight log &amp; charts</li>
+              <li class="plan-feature no"><span class="visually-hidden">Not included: </span>Goal tracking</li>
+              <li class="plan-feature no"><span class="visually-hidden">Not included: </span>AI Trainer access</li>
+              <li class="plan-feature no"><span class="visually-hidden">Not included: </span>Save exercises</li>
+              <li class="plan-feature no"><span class="visually-hidden">Not included: </span>BMI Calculator</li>
+            </ul>
+            <button type="button" class="plan-btn plan-btn-free" id="btnFree" onclick="selectPlan('free', 0)">Current Plan</button>
+          </div>
+        </div>
+
+        <!-- STARTER 14.99 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="plan-card" id="planStarter">
+            <div class="plan-tier-label" style="color:var(--info);">Starter</div>
+            <div class="plan-price-wrap">
+              <div class="plan-price" id="priceStarter">€14.99</div>
+              <div class="plan-period" id="periodStarter">/month</div>
+            </div>
+            <p class="plan-desc">For those getting serious about their training.</p>
+            <div class="plan-divider"></div>
+            <ul class="plan-features">
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>Everything in Free</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>Full goal tracking page</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>Save up to 20 exercises</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>AI Trainer — 15 messages/month</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>AI explains exercises only</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>Beginner + Intermediate exercises</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>BMI Calculator</li>
+              <li class="plan-feature no"><span class="visually-hidden">Not included: </span>AI creates workouts</li>
+              <li class="plan-feature no"><span class="visually-hidden">Not included: </span>Unlimited exercises</li>
+            </ul>
+            <button type="button" class="plan-btn plan-btn-starter" id="btnStarter" onclick="selectPlan('starter', 14.99)">Get Starter</button>
+          </div>
+        </div>
+
+        <!-- PRO 29.99 — POPULAR -->
+        <div class="col-lg-3 col-md-6">
+          <div class="plan-card plan-card-popular" id="planPro">
+            <div class="plan-popular-badge">Recommended</div>
+            <div class="plan-tier-label" style="color:var(--pear);">Pro</div>
+            <div class="plan-price-wrap">
+              <div class="plan-price" id="pricePro">€29.99</div>
+              <div class="plan-period" id="periodPro">/month</div>
+            </div>
+            <p class="plan-desc">All exercises, all difficulty levels and more AI messages.</p>
+            <div class="plan-divider"></div>
+            <ul class="plan-features">
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>Everything in Starter</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>All exercises unlocked</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>AI Trainer — 50 messages/month</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>AI suggests goals (manual save)</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>All difficulty levels</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>Unlimited saved exercises</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>BMI Calculator</li>
+              <li class="plan-feature no"><span class="visually-hidden">Not included: </span>AI auto-creates workouts</li>
+            </ul>
+            <button type="button" class="plan-btn plan-btn-pro" id="btnPro" onclick="selectPlan('pro', 29.99)">Get Pro</button>
+          </div>
+        </div>
+
+        <!-- ELITE 49.99 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="plan-card plan-card-elite" id="planElite">
+            <div class="plan-tier-label" style="color:var(--warning);">Elite</div>
+            <div class="plan-price-wrap">
+              <div class="plan-price" id="priceElite">€49.99</div>
+              <div class="plan-period" id="periodElite">/month</div>
+            </div>
+            <p class="plan-desc">Every feature, with unlimited AI messages.</p>
+            <div class="plan-divider"></div>
+            <ul class="plan-features">
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>Everything in Pro</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>Unlimited AI messages</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>AI auto-creates workout plans</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>AI auto-sets goals for you</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>AI saves exercises automatically</li>
+              <li class="plan-feature yes"><span class="visually-hidden">Included: </span>BMI Calculator</li>
+            </ul>
+            <button type="button" class="plan-btn plan-btn-elite" id="btnElite" onclick="selectPlan('elite', 49.99)">Get Elite</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FAQ -->
+      <div class="pricing-faq">
+        <h2 class="pricing-faq-title">Frequently Asked Questions</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="faq-item">
+              <h3 class="faq-q">Can I cancel anytime?</h3>
+              <p class="faq-a">Yes. Cancel any time in Settings → Subscription. Canceling stops the automatic renewal: your plan stays active until its expiry date and then moves to Free. Payments are not refunded.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="faq-item">
+              <h3 class="faq-q">How does the yearly discount work?</h3>
+              <p class="faq-a">Switch to yearly billing and get 2 months completely free — you only pay for 10 months instead of 12.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="faq-item">
+              <h3 class="faq-q">Is my payment information safe?</h3>
+              <p class="faq-a">FitTrack is a school project, so no real payment is ever made. The card number and CVV you type are only checked in your browser. They are never sent to our server and never stored. If you tick "Save card", only the card brand, the last 4 digits and the expiry date are kept, and only in your browser.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="faq-item">
+              <h3 class="faq-q">What happens when my AI messages run out?</h3>
+              <p class="faq-a">Your message count resets at the start of each billing cycle. You can upgrade anytime to get more messages.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="payment-overlay" id="paymentOverlay">
+    <div class="payment-modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentPlanName" aria-describedby="paymentDemoNote">
+      <button type="button" class="payment-close" id="paymentClose" aria-label="Close checkout">✕</button>
+
+      <div class="payment-header">
+        <div class="payment-plan-icon" id="paymentPlanIcon" aria-hidden="true">⚡</div>
+        <div>
+          <h2 class="payment-plan-name" id="paymentPlanName">Pro Plan</h2>
+          <div class="payment-plan-price" id="paymentPlanPrice">€29.99/month</div>
+        </div>
+      </div>
+
+      <p class="ft-notice ft-notice-info" id="paymentDemoNote" style="margin:0.75rem 0;">
+        <span class="ft-notice-icon" aria-hidden="true">🎓</span>
+        <span><strong>School project: no real payment.</strong> Nothing is charged. Your card number and CVV are only checked here and are never sent or stored.</span>
+      </p>
+
+      <div class="payment-divider"></div>
+
+      <!-- Saved cards -->
+      <div id="savedCardsSection" style="display:none;">
+        <div class="payment-section-label" id="savedCardsLabel">Saved cards</div>
+        <div id="savedCardsList" role="group" aria-labelledby="savedCardsLabel"></div>
+        <div class="payment-or"><span>or use a new card</span></div>
+      </div>
+
+      <!-- Card form -->
+      <form id="paymentForm" novalidate>
+        <div class="payment-section-label">Card details</div>
+
+        <div class="form-group-custom">
+          <label class="form-label-custom" for="cardName">Cardholder name</label>
+          <input type="text" id="cardName" class="form-control-custom" autocomplete="off" required />
+        </div>
+
+        <div class="form-group-custom">
+          <label class="form-label-custom" for="cardNumber">Card number</label>
+          <div class="card-number-wrap">
+            <input type="text" id="cardNumber" class="form-control-custom" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" autocomplete="off" required aria-describedby="cardTypeIcon" />
+            <div class="card-type-icon" id="cardTypeIcon" aria-live="polite"><span aria-hidden="true">💳</span></div>
+          </div>
+        </div>
+
+        <div class="row g-2">
+          <div class="col-6">
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="cardExpiry">Expiry date (MM/YY)</label>
+              <input type="text" id="cardExpiry" class="form-control-custom" placeholder="MM/YY" maxlength="5" inputmode="numeric" autocomplete="off" required />
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="cardCvv">CVV</label>
+              <input type="password" id="cardCvv" class="form-control-custom" placeholder="123" maxlength="4" inputmode="numeric" autocomplete="off" required />
+            </div>
+          </div>
+        </div>
+
+        <label class="custom-check payment-save-check" for="saveCardCheck">
+          <input type="checkbox" id="saveCardCheck" />
+          Save this card in this browser (only the brand, last 4 digits and expiry date)
+        </label>
+
+        <div class="payment-terms-box">
+          <label class="custom-check payment-terms-check" for="acceptImmediateStart">
+            <input type="checkbox" id="acceptImmediateStart" required aria-describedby="acceptImmediateStartHelp" />
+            <span>I agree that my subscription <strong>starts immediately</strong> and that I <strong>lose the right to cancel for a refund</strong>. It renews automatically until I cancel; canceling stops the renewal at the expiry date. See the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions<span class="visually-hidden"> (opens in a new tab)</span></a>.</span>
+          </label>
+          <div class="payment-terms-help" id="acceptImmediateStartHelp">Required. All payments are final (no refunds).</div>
+        </div>
+
+        <button type="submit" class="payment-pay-btn" id="paymentPayBtn" disabled aria-describedby="acceptImmediateStartHelp">
+          <span id="payBtnText">Complete Payment</span>
+        </button>
+      </form>
+
+      <div class="payment-secure-note"><span aria-hidden="true">🔒</span> Simulated payment: no real charges are made</div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+      <div class="success-icon-wrap" aria-hidden="true">
+        <div class="success-checkmark">✓</div>
+      </div>
+      <h2 class="success-title" id="successTitle">Welcome to <span id="successPlanName">Pro</span>!</h2>
+      <p class="success-msg">Your subscription is now active (simulated, nothing was charged).</p>
+      <div class="success-details" id="successDetails"></div>
+      <a href="index.html" class="btn-pear success-cta">Start Training</a>
+      <button type="button" class="ft-btn-secondary mt-2" id="successClose" data-dialog-close>Close</button>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script>
+
+    const PLANS = {
+      free:    { name:'Free',    price:0,     color:'var(--plan-free)',    icon:'🆓' },
+      starter: { name:'Starter', price:14.99, color:'var(--plan-starter)', icon:'🚀' },
+      pro:     { name:'Pro',     price:29.99, color:'var(--plan-pro)',     icon:'⚡' },
+      elite:   { name:'Elite',   price:49.99, color:'var(--plan-elite)',   icon:'👑' },
+    };
+
+    let isYearly = false;
+    let selectedPlan = null;
+    let selectedPrice = 0;
+    let usingSavedCard = null; // { brand, last4, expiry } when a saved card was picked
+
+    // ── Billing toggle ────────────────────────────────
+    function toggleBilling() {
+      isYearly = !isYearly;
+      const sw = document.getElementById('billingSwitch');
+      sw.setAttribute('aria-checked', String(isYearly));
+      document.getElementById('billingThumb').style.transform = isYearly ? 'translateX(22px)' : 'translateX(0)';
+      document.getElementById('labelMonthly').style.color = isYearly ? 'var(--laurel)' : 'var(--pear)';
+      document.getElementById('labelYearly').style.color = isYearly ? 'var(--pear)' : 'var(--laurel)';
+
+      ['Starter','Pro','Elite'].forEach(p => {
+        const monthly = PLANS[p.toLowerCase()].price;
+        const yearly = (monthly * 10 / 12).toFixed(2);
+        document.getElementById('price' + p).textContent = `€${isYearly ? yearly : monthly.toFixed(2)}`;
+        document.getElementById('period' + p).textContent = isYearly ? `/month, billed yearly (€${(monthly * 10).toFixed(2)})` : '/month';
+      });
+      announce(isYearly ? 'Yearly billing selected. Prices updated.' : 'Monthly billing selected. Prices updated.');
+    }
+
+    // ── Init page: current plan ───────────────────────
+    function initPricing() {
+      const user = getUser();
+      if (!user) return;
+      const sub = isAdmin() ? { plan: 'elite' } : getUserSubscription();
+      if (!sub) return;
+
+      const banner = document.getElementById('currentPlanBanner');
+      banner.style.display = 'flex';
+      document.getElementById('currentPlanText').textContent = `Current plan: ${sub.plan.toUpperCase()}`;
+      const expEl = document.getElementById('currentPlanExpiry');
+      if (sub.expiresAt) {
+        const expiry = new Date(String(sub.expiresAt).replace(' ', 'T'));
+        const days = Math.max(0, Math.ceil((expiry - new Date()) / 86400000));
+        const date = expiry.toLocaleDateString('en-GB');
+        expEl.textContent = sub.autoRenew ? `Renews on ${date} (in ${days} days)` : `Active until ${date}, does not renew`;
+      }
+
+      const btnMap = { free:'btnFree', starter:'btnStarter', pro:'btnPro', elite:'btnElite' };
+      const btn = document.getElementById(btnMap[sub.plan]);
+      if (btn) {
+        btn.textContent = 'Current Plan';
+        btn.disabled = true;
+      }
+    }
+
+    // ── Select plan ───────────────────────────────────
+    function selectPlan(plan, price) {
+      const user = getUser();
+      if (!user) { navigateTo('login.html'); return; }
+      if (plan === 'free') { showToast('You are already on the Free plan.', 'info'); return; }
+
+      selectedPlan = plan;
+      selectedPrice = isYearly ? parseFloat((price * 10 / 12).toFixed(2)) : price;
+      const billingText = isYearly ? `€${(price * 10).toFixed(2)}/year` : `€${price.toFixed(2)}/month`;
+
+      document.getElementById('paymentPlanIcon').textContent = PLANS[plan].icon;
+      document.getElementById('paymentPlanName').textContent = PLANS[plan].name + ' Plan';
+      document.getElementById('paymentPlanPrice').textContent = billingText + ' (simulated)';
+      document.getElementById('payBtnText').textContent = `Pay ${billingText} (simulated)`;
+
+      resetPaymentForm();
+      loadSavedCards(user);
+      document.getElementById('cardName').value = `${user.firstname} ${user.lastname}`;
+      document.getElementById('paymentOverlay').classList.add('open');
+    }
+
+    // ── Saved cards (brand, last 4, expiry — browser only) ──
+    function loadSavedCards(user) {
+      const cards = FTCards.list(user.id);
+      const section = document.getElementById('savedCardsSection');
+      const list = document.getElementById('savedCardsList');
+      if (cards.length === 0) { section.style.display = 'none'; list.innerHTML = ''; return; }
+      section.style.display = 'block';
+      list.innerHTML = cards.map((card, i) => `
+        <button type="button" class="saved-card-item" aria-pressed="false" data-card-index="${i}">
+          <span class="saved-card-icon" aria-hidden="true">💳</span>
+          <span class="saved-card-info">
+            <span class="saved-card-number">${escapeHtml(card.brand)} ending in ${escapeHtml(card.last4)}</span>
+            <span class="saved-card-expiry">Expires ${escapeHtml(card.expiry)}</span>
+          </span>
+        </button>
+      `).join('');
+      list.querySelectorAll('.saved-card-item').forEach(btn => btn.addEventListener('click', () => useSavedCard(+btn.dataset.cardIndex)));
+    }
+
+    function useSavedCard(idx) {
+      const user = getUser();
+      const card = FTCards.list(user.id)[idx];
+      if (!card) return;
+      usingSavedCard = card;
+      document.querySelectorAll('#savedCardsList .saved-card-item').forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+      const num = document.getElementById('cardNumber');
+      num.value = `•••• •••• •••• ${card.last4}`;
+      num.readOnly = true;
+      document.getElementById('cardExpiry').value = card.expiry;
+      document.getElementById('cardCvv').value = '';
+      document.getElementById('saveCardCheck').checked = false;
+      document.getElementById('cardCvv').focus();
+      showToast(`${card.brand} ending in ${card.last4} selected. Enter the CVV to confirm.`, 'info');
+    }
+
+    function resetPaymentForm() {
+      usingSavedCard = null;
+      const num = document.getElementById('cardNumber');
+      num.readOnly = false;
+      ['cardNumber', 'cardExpiry', 'cardCvv'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('saveCardCheck').checked = false;
+      document.getElementById('acceptImmediateStart').checked = false;
+      document.getElementById('paymentPayBtn').disabled = true;
+      document.getElementById('cardTypeIcon').innerHTML = '<span aria-hidden="true">💳</span>';
+      clearFieldErrors(document.getElementById('paymentForm'));
+    }
+
+    // ── Card input formatting ─────────────────────────
+    document.getElementById('cardNumber').addEventListener('input', function() {
+      if (this.readOnly) return;
+      const val = this.value.replace(/\D/g, '').substring(0, 16);
+      this.value = val.replace(/(.{4})/g, '$1 ').trim();
+      const brand = FTCards.brandOf(val);
+      document.getElementById('cardTypeIcon').innerHTML = `<span aria-hidden="true">💳</span><span class="visually-hidden">${val.length >= 2 && brand !== 'Card' ? 'Card type: ' + brand : ''}</span>`;
+    });
+    document.getElementById('cardExpiry').addEventListener('input', function() {
+      let val = this.value.replace(/\D/g, '').substring(0, 4);
+      if (val.length >= 2) val = val.substring(0, 2) + '/' + val.substring(2);
+      this.value = val;
+    });
+    document.getElementById('cardCvv').addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '').substring(0, 4);
+    });
+
+    // Pay button only works after the immediate-start / no-refund agreement
+    document.getElementById('acceptImmediateStart').addEventListener('change', function() {
+      document.getElementById('paymentPayBtn').disabled = !this.checked;
+      if (this.checked) setFieldError(this, '');
+    });
+
+    // ── Process payment (simulated) ───────────────────
+    document.getElementById('paymentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      clearFieldErrors(form);
+      const $ = id => document.getElementById(id);
+      const name = $('cardName').value.trim();
+      const number = usingSavedCard ? '' : $('cardNumber').value.replace(/\s/g, '');
+      const expiry = $('cardExpiry').value.trim();
+      const cvv = $('cardCvv').value.trim();
+      const errors = [];
+
+      if (!name) errors.push(['cardName', 'Please enter the cardholder name.']);
+      if (!usingSavedCard && !/^\d{12,16}$/.test(number)) errors.push(['cardNumber', 'Please enter a valid card number (12 to 16 digits).']);
+      if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+        errors.push(['cardExpiry', 'Please enter the expiry date as MM/YY.']);
+      } else {
+        const [m, y] = expiry.split('/').map(Number);
+        const now = new Date();
+        if (m < 1 || m > 12) errors.push(['cardExpiry', 'The month must be between 01 and 12.']);
+        else if (new Date(2000 + y, m - 1, 1) < new Date(now.getFullYear(), now.getMonth(), 1)) errors.push(['cardExpiry', 'This card has expired.']);
+      }
+      if (!/^\d{3,4}$/.test(cvv)) errors.push(['cardCvv', 'Please enter the 3 or 4 digit CVV.']);
+      if (!$('acceptImmediateStart').checked) errors.push(['acceptImmediateStart', 'Please confirm the immediate start and that there are no refunds.']);
+
+      if (errors.length) {
+        errors.forEach(([id, msg]) => setFieldError($(id), msg));
+        showToast(errors.length === 1 ? errors[0][1] : `Please fix ${errors.length} fields: ${errors.map(e => e[1]).join(' ')}`, 'error');
+        $(errors[0][0]).focus();
+        return;
+      }
+
+      const btn = $('paymentPayBtn');
+      btn.disabled = true;
+      $('payBtnText').textContent = 'Processing…';
+      announce('Processing the simulated payment…');
+      // Only what is needed for a saved card is kept; the full number and CVV are dropped here
+      const cardToSave = $('saveCardCheck').checked && !usingSavedCard
+        ? { brand: FTCards.brandOf(number), last4: number.slice(-4), expiry } : null;
+      $('cardNumber').value = ''; $('cardCvv').value = '';
+      setTimeout(() => processSubscription(cardToSave), prefersReducedMotion() ? 200 : 1200);
+    });
+
+    function processSubscription(cardToSave) {
+      const user = getUser();
+      if (!user) { showToast('You must be logged in to subscribe.', 'error'); return; }
+
+      // Only the plan, the billing cycle and the agreement are sent — never card data
+      fetch('../backend/api/subscribe.php', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          plan: selectedPlan,
+          billing: isYearly ? 'yearly' : 'monthly',
+          accept_immediate_start: document.getElementById('acceptImmediateStart').checked === true
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) {
+          if (data.error.includes('Not authenticated')) {
+            showToast('Your session has expired. Please log in again.', 'error');
+            logout();
+            return;
+          }
+          showToast(data.error, 'error');
+          resetPayButton();
+          return;
+        }
+
+        if (cardToSave) FTCards.add(user.id, cardToSave);
+        if (data.user) saveUser(data.user);
+        document.getElementById('paymentOverlay').classList.remove('open');
+        showSuccess(data.user?.subscription || data.subscription);
+      })
+      .catch(err => {
+        console.error('Subscribe error:', err);
+        showToast('Network error. The simulated payment was not completed.', 'error');
+        resetPayButton();
+      });
+    }
+
+    function resetPayButton() {
+      const btn = document.getElementById('paymentPayBtn');
+      btn.disabled = !document.getElementById('acceptImmediateStart').checked;
+      document.getElementById('payBtnText').textContent = 'Complete Payment (simulated)';
+    }
+
+    // ── Success + confetti ────────────────────────────
+    function showSuccess(sub) {
+      const plan = PLANS[selectedPlan];
+      document.getElementById('successPlanName').textContent = plan.name;
+      const renew = sub && sub.expiresAt ? new Date(String(sub.expiresAt).replace(' ', 'T')).toLocaleDateString('en-GB') : '—';
+      document.getElementById('successDetails').innerHTML = `
+        <div class="success-detail-row"><span>Plan</span><span style="color:${plan.color}">${plan.name}</span></div>
+        <div class="success-detail-row"><span>Billing</span><span>${isYearly ? `€${(plan.price * 10).toFixed(2)}/year` : `€${plan.price.toFixed(2)}/month`} (simulated)</span></div>
+        <div class="success-detail-row"><span>Renews automatically on</span><span>${renew}</span></div>
+      `;
+      document.getElementById('successOverlay').classList.add('open');
+      if (!prefersReducedMotion()) launchConfetti();
+      resetPayButton();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      const pieces = [];
+      const colors = ['#bcff00', '#00d4ff', '#ff9900', '#ff6688', '#cc88ff', '#00ff88'];
+      for (let i = 0; i < 120; i++) {
+        pieces.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 4, h: Math.random() * 6 + 3, color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360, rotSpeed: (Math.random() - 0.5) * 6, speed: Math.random() * 4 + 2, drift: (Math.random() - 0.5) * 2 });
+      }
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+          p.y += p.speed; p.x += p.drift; p.rotation += p.rotSpeed;
+          if (p.y > canvas.height) { p.y = -10; p.x = Math.random() * canvas.width; }
+        });
+        frame++;
+        if (frame < 180) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // ── Close dialogs (Esc is handled by main.js) ─────
+    function closePayment() {
+      document.getElementById('paymentOverlay').classList.remove('open');
+      resetPaymentForm();
+      resetPayButton();
+    }
+    document.getElementById('paymentClose').addEventListener('click', closePayment);
+    document.getElementById('paymentOverlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closePayment();
+    });
+    function closeSuccess() {
+      document.getElementById('successOverlay').classList.remove('open');
+      location.reload();
+    }
+    document.getElementById('successClose').addEventListener('click', closeSuccess);
+    document.getElementById('successOverlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeSuccess();
+    });
+
+    initPricing();
+  </script>
+
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="ft-footer-inner">
+        <div class="ft-footer-brand-col">
+          <div class="ft-footer-logo">Fit<span>Track</span></div>
+          <p class="ft-footer-tagline">Your personal fitness companion. Track goals, monitor progress, and unlock your peak performance.</p>
+        </div>
+        <div class="ft-footer-nav-cols">
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Product</div>
+            <a class="ft-footer-link" href="exercises.html">Exercises</a>
+            <a class="ft-footer-link" href="goals.html">Goals</a>
+            <a class="ft-footer-link" href="bmi.html">BMI Calculator</a>
+            <a class="ft-footer-link" href="ai.html">AI Trainer</a>
+            <a class="ft-footer-link" href="progress.html">Progress</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Plans</div>
+            <a class="ft-footer-link" href="pricing.html">Pricing</a>
+            <a class="ft-footer-link" href="signup.html">Get Started</a>
+            <a class="ft-footer-link" href="login.html">Log In</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Company</div>
+            <a class="ft-footer-link" href="about.html">About Us</a>
+            <a class="ft-footer-link" href="contact.html">Contact Us</a>
+            <a class="ft-footer-link" href="settings.html">Settings</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Legal</div>
+            <a class="ft-footer-link" href="privacy.html">Privacy Policy</a>
+            <a class="ft-footer-link" href="terms.html">Terms &amp; Conditions</a>
+            <a class="ft-footer-link" href="cookies.html">Cookie Notice</a>
+            <a class="ft-footer-link" href="credits.html">Credits</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-footer-bottom">
+        <span class="ft-footer-copy">&copy; 2026 FitTrack &middot; a school project &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>

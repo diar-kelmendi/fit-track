@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI Calculator — FitTrack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="ft-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="exercises.html">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+          <li class="nav-item"><a class="nav-link active" href="bmi.html">BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="ai.html">AI Trainer</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="nav-auth-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="bmi-page">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="bmi-header reveal">
+        <div class="section-label">Health Tools</div>
+        <h1 class="bmi-header-title">BMI <span>Calculator</span></h1>
+        <p class="bmi-header-sub">Calculate your Body Mass Index (BMI) from your height and weight.</p>
+        <aside class="ft-notice" aria-label="Health notice"><span class="ft-notice-icon" aria-hidden="true">⚠️</span><p class="mb-0"><strong>Health notice:</strong> FitTrack gives general information only, not medical advice. Talk to a doctor before you start a new training programme, especially if you have a health condition, an injury or are pregnant. Stop straight away if you feel pain, dizziness or shortness of breath.</p></aside>
+      </div>
+
+      <!-- Main layout -->
+      <div class="bmi-access-wrap">
+        <!-- Upgrade overlay (shown for free/guest) -->
+        <div class="bmi-upgrade-overlay" id="bmiUpgradeOverlay" style="display:none;">
+          <div class="bmi-upgrade-icon" id="bmiOverlayIcon" aria-hidden="true">🔒</div>
+          <div class="bmi-upgrade-title" id="bmiOverlayTitle">Starter Plan Required</div>
+          <p class="bmi-upgrade-desc" id="bmiOverlayDesc">The BMI Calculator is available on Starter, Pro and Elite plans. Upgrade from <strong style="color:var(--pear);">€14.99/month</strong> to unlock it.</p>
+          <div class="d-flex gap-2 flex-wrap justify-content-center" id="bmiOverlayActions">
+            <a href="pricing.html" class="btn-pear" style="padding:0.65rem 1.4rem;font-size:0.85rem;">View Plans</a>
+          </div>
+        </div>
+      <div class="bmi-layout" id="bmiLayout">
+
+        <!-- Left: Calculator -->
+        <div>
+          <div class="bmi-calc-card reveal">
+            <h2 class="bmi-card-title"><span aria-hidden="true">⚖️</span> Your Measurements</h2>
+
+            <!-- Unit toggle -->
+            <div class="bmi-unit-toggle" role="group" aria-label="Units">
+              <button type="button" class="bmi-unit-btn active" id="btnMetric" aria-pressed="true" onclick="setUnit('metric')">Metric (kg / cm)</button>
+              <button type="button" class="bmi-unit-btn" id="btnImperial" aria-pressed="false" onclick="setUnit('imperial')">Imperial (lbs / ft)</button>
+            </div>
+
+            <!-- Weight -->
+            <div class="bmi-input-group">
+              <label class="bmi-label" id="weightLabel" for="weightInput">Weight</label>
+              <div class="bmi-input-wrap">
+                <input type="number" class="bmi-input" id="weightInput" placeholder="70" min="1" max="500" step="0.1" inputmode="decimal" aria-describedby="weightUnit" oninput="syncSlider('weight')">
+                <span class="bmi-input-unit" id="weightUnit">kg</span>
+              </div>
+              <div class="bmi-slider-wrap">
+                <input type="range" class="bmi-slider" id="weightSlider" min="30" max="200" value="70" aria-label="Weight slider" oninput="syncInput('weight')">
+                <div class="bmi-slider-labels">
+                  <span id="weightMin">30 kg</span>
+                  <span id="weightMax">200 kg</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Height -->
+            <div class="bmi-input-group">
+              <label class="bmi-label" id="heightLabel" for="heightCmInput">Height</label>
+              <!-- Metric -->
+              <div id="heightMetricWrap">
+                <div class="bmi-input-wrap">
+                  <input type="number" class="bmi-input" id="heightCmInput" placeholder="175" min="50" max="280" inputmode="decimal" aria-describedby="heightCmUnit" oninput="syncSlider('height')">
+                  <span class="bmi-input-unit" id="heightCmUnit">cm</span>
+                </div>
+                <div class="bmi-slider-wrap">
+                  <input type="range" class="bmi-slider" id="heightCmSlider" min="100" max="230" value="175" aria-label="Height slider in centimetres" oninput="syncInput('height')">
+                  <div class="bmi-slider-labels">
+                    <span>100 cm</span>
+                    <span>230 cm</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Imperial -->
+              <div id="heightImperialWrap" style="display:none;">
+                <div class="bmi-input-row">
+                  <div class="bmi-input-wrap">
+                    <input type="number" class="bmi-input" id="heightFtInput" placeholder="5" min="1" max="9" aria-label="Height, feet">
+                    <span class="bmi-input-unit">ft</span>
+                  </div>
+                  <div class="bmi-input-wrap">
+                    <input type="number" class="bmi-input" id="heightInInput" placeholder="9" min="0" max="11" aria-label="Height, inches">
+                    <span class="bmi-input-unit">in</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Age (optional, only used to show the under-18 note) -->
+            <div class="bmi-input-group">
+              <label class="bmi-label" for="ageInput">Age <span style="text-transform:none;letter-spacing:0;">(optional)</span></label>
+              <div class="bmi-input-wrap">
+                <input type="number" class="bmi-input" id="ageInput" placeholder="25" min="1" max="120" aria-describedby="ageHint">
+                <span class="bmi-input-unit">yrs</span>
+              </div>
+              <p class="bmi-field-hint" id="ageHint">Not used in the calculation. Only used to tell you if adult BMI categories do not apply to you.</p>
+            </div>
+
+            <button type="button" class="bmi-calc-btn" onclick="calculateBMI()">
+              Calculate BMI <span aria-hidden="true">➤</span>
+            </button>
+          </div>
+
+          <!-- BMI Reference table -->
+          <div class="bmi-info-card mt-3 reveal reveal-delay-1">
+            <div class="bmi-info-header">
+              <div class="section-label">Reference</div>
+              <h2 class="bmi-info-header-title" id="bmiTableTitle">BMI Classification (adults)</h2>
+            </div>
+            <table class="bmi-table" id="bmiTable" aria-labelledby="bmiTableTitle">
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">BMI Range</th>
+                  <th scope="col">Risk Level</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr id="rowUnder">
+                  <td><span class="bmi-dot" style="background:var(--bmi-under);" aria-hidden="true"></span>Underweight</td>
+                  <td>&lt; 18.5</td>
+                  <td style="color:var(--bmi-under);">Moderate</td>
+                </tr>
+                <tr id="rowNormal">
+                  <td><span class="bmi-dot" style="background:var(--bmi-normal);" aria-hidden="true"></span>Normal Weight</td>
+                  <td>18.5 – 24.9</td>
+                  <td style="color:var(--bmi-normal);">Low</td>
+                </tr>
+                <tr id="rowOver">
+                  <td><span class="bmi-dot" style="background:var(--bmi-over);" aria-hidden="true"></span>Overweight</td>
+                  <td>25.0 – 29.9</td>
+                  <td style="color:var(--bmi-over);">Increased</td>
+                </tr>
+                <tr id="rowObeseI">
+                  <td><span class="bmi-dot" style="background:var(--bmi-obese1);" aria-hidden="true"></span>Obese Class I</td>
+                  <td>30.0 – 34.9</td>
+                  <td style="color:var(--bmi-obese1);">High</td>
+                </tr>
+                <tr id="rowObeseII">
+                  <td><span class="bmi-dot" style="background:var(--bmi-obese2);" aria-hidden="true"></span>Obese Class II+</td>
+                  <td>&ge; 35.0</td>
+                  <td style="color:var(--bmi-obese2);">Very High</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Result -->
+        <div class="bmi-result-card reveal reveal-delay-2">
+          <!-- Empty state -->
+          <div class="bmi-result-placeholder" id="bmiPlaceholder">
+            <div class="bmi-placeholder-icon" aria-hidden="true">📊</div>
+            <h2 class="bmi-placeholder-title">Your Result Awaits</h2>
+            <p class="bmi-placeholder-sub">Enter your measurements on the left and hit <strong style="color:var(--pear);">Calculate BMI</strong> to see your result.</p>
+          </div>
+
+          <!-- Result content (hidden until calculated) -->
+          <div id="bmiResultContent" style="display:none;" tabindex="-1" aria-labelledby="bmiResultHeading">
+
+            <!-- Score dial -->
+            <div class="bmi-score-section">
+              <h2 class="section-label" id="bmiResultHeading">Your BMI Score</h2>
+              <div class="bmi-dial-wrap">
+                <svg class="bmi-dial-svg" viewBox="0 0 200 110" aria-hidden="true" focusable="false">
+                  <!-- Coloured arc segments -->
+                  <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(150,153,140,0.1)" stroke-width="14" stroke-linecap="round"/>
+                  <!-- Zone colours as individual arcs -->
+                  <path id="dialUnder"  d="M 20 100 A 80 80 0 0 1 57 34"   fill="none" stroke="#4fc3f7" stroke-width="14" stroke-linecap="butt" opacity="0.25"/>
+                  <path id="dialNormal" d="M 57 34  A 80 80 0 0 1 121 19"  fill="none" stroke="#bcff00" stroke-width="14" stroke-linecap="butt" opacity="0.25"/>
+                  <path id="dialOver"   d="M 121 19 A 80 80 0 0 1 152 28"  fill="none" stroke="#ffb74d" stroke-width="14" stroke-linecap="butt" opacity="0.25"/>
+                  <path id="dialO1"     d="M 152 28 A 80 80 0 0 1 172 55"  fill="none" stroke="#ff7043" stroke-width="14" stroke-linecap="butt" opacity="0.25"/>
+                  <path id="dialO2"     d="M 172 55 A 80 80 0 0 1 180 100" fill="none" stroke="#d32f2f" stroke-width="14" stroke-linecap="round" opacity="0.25"/>
+                  <!-- Active needle dot -->
+                  <circle id="dialNeedle" cx="100" cy="100" r="7" fill="var(--pear)" stroke="var(--rich-black)" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <div class="bmi-score-number" id="bmiScoreNumber">—</div>
+              <div class="bmi-score-label" id="bmiScoreLabel">BMI Index</div>
+              <div class="bmi-score-category" id="bmiScoreCategory">—</div>
+            </div>
+
+            <!-- Scale bar -->
+            <div class="bmi-scale-wrap" aria-hidden="true">
+              <div class="bmi-scale-title">BMI Scale</div>
+              <div class="bmi-scale-bar-wrap">
+                <div class="bmi-scale-bar" id="bmiScaleBar">
+                  <div class="bmi-scale-marker" id="bmiScaleMarker"></div>
+                </div>
+              </div>
+              <div class="bmi-scale-labels">
+                <span class="bmi-scale-zone bmi-zone-under">Under-<br>weight</span>
+                <span class="bmi-scale-zone bmi-zone-normal">Normal<br>Weight</span>
+                <span class="bmi-scale-zone bmi-zone-over">Over-<br>weight</span>
+                <span class="bmi-scale-zone bmi-zone-obese1">Obese<br>I</span>
+                <span class="bmi-scale-zone bmi-zone-obese2">Obese<br>II+</span>
+              </div>
+            </div>
+
+            <!-- Stats grid -->
+            <div class="bmi-stats-grid">
+              <div class="bmi-stat-box">
+                <div class="bmi-stat-label">Healthy Range</div>
+                <div class="bmi-stat-value" id="statHealthyRange">—</div>
+                <div class="bmi-stat-sub" id="statHealthyRangeSub">—</div>
+              </div>
+              <div class="bmi-stat-box">
+                <div class="bmi-stat-label">Middle of Range</div>
+                <div class="bmi-stat-value" id="statIdealWeight">—</div>
+                <div class="bmi-stat-sub" id="statIdealWeightSub">—</div>
+              </div>
+              <div class="bmi-stat-box">
+                <div class="bmi-stat-label" id="statWeightDiffLabel">Difference</div>
+                <div class="bmi-stat-value" id="statWeightDiff">—</div>
+                <div class="bmi-stat-sub" id="statWeightDiffSub">to reach ideal</div>
+              </div>
+              <div class="bmi-stat-box">
+                <div class="bmi-stat-label">BMI Prime</div>
+                <div class="bmi-stat-value" id="statBmiPrime">—</div>
+                <div class="bmi-stat-sub">ratio to upper normal</div>
+              </div>
+            </div>
+
+            <!-- Advice -->
+            <div class="bmi-advice-card" id="bmiAdvice">
+              <h3 class="bmi-advice-title" id="adviceTitle">General Tips</h3>
+              <p class="bmi-advice-text" id="adviceText">—</p>
+              <p class="bmi-advice-text" id="adviceAgeNote" style="display:none;"></p>
+              <div class="bmi-advice-tags" id="adviceTags"></div>
+            </div>
+
+            <!-- Disclaimer -->
+            <p class="bmi-disclaimer">
+              <strong>BMI is only a rough estimate.</strong> It uses height and weight alone and does not account for muscle mass, age or sex, so it can be misleading, for example for athletes, older adults and teenagers. It is not a diagnosis. Ask a doctor if you are worried about your weight or health.
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script>
+    // ── Access gate ───────────────────────────────────────
+    (function gateBMI() {
+      if (!isLoggedIn()) {
+        applyLockedBlur('.bmi-layout', 'LOG IN TO USE CALCULATOR', 'Create a free account or log in to calculate your personalized BMI.', 'Log In', 'login.html');
+        return;
+      }
+      if (!hasAccess('starter')) {
+        applyLockedBlur('.bmi-layout', 'UPGRADE TO USE CALCULATOR', 'The BMI calculator requires a Starter plan or above.', 'View Plans', 'pricing.html');
+        return;
+      }
+    })();
+
+    let currentUnit = 'metric';
+
+    // ── Unit toggle ───────────────────────────────────────
+    function setUnit(unit) {
+      currentUnit = unit;
+      document.getElementById('btnMetric').classList.toggle('active', unit === 'metric');
+      document.getElementById('btnImperial').classList.toggle('active', unit === 'imperial');
+      document.getElementById('btnMetric').setAttribute('aria-pressed', unit === 'metric');
+      document.getElementById('btnImperial').setAttribute('aria-pressed', unit === 'imperial');
+      document.getElementById('heightLabel').htmlFor = unit === 'metric' ? 'heightCmInput' : 'heightFtInput';
+      clearFieldErrors(document.querySelector('.bmi-calc-card'));
+
+      document.getElementById('heightMetricWrap').style.display   = unit === 'metric'   ? '' : 'none';
+      document.getElementById('heightImperialWrap').style.display = unit === 'imperial' ? '' : 'none';
+
+      if (unit === 'metric') {
+        document.getElementById('weightUnit').textContent = 'kg';
+        document.getElementById('weightSlider').min  = 30;
+        document.getElementById('weightSlider').max  = 200;
+        document.getElementById('weightMin').textContent = '30 kg';
+        document.getElementById('weightMax').textContent = '200 kg';
+        document.getElementById('weightInput').placeholder = '70';
+      } else {
+        document.getElementById('weightUnit').textContent = 'lbs';
+        document.getElementById('weightSlider').min  = 66;
+        document.getElementById('weightSlider').max  = 440;
+        document.getElementById('weightMin').textContent = '66 lbs';
+        document.getElementById('weightMax').textContent = '440 lbs';
+        document.getElementById('weightInput').placeholder = '154';
+      }
+
+      document.getElementById('weightInput').value = '';
+      document.getElementById('weightSlider').value = unit === 'metric' ? 70 : 154;
+      document.getElementById('weightSlider').setAttribute('aria-label', unit === 'metric' ? 'Weight slider in kilograms' : 'Weight slider in pounds');
+    }
+
+    // ── Slider ↔ Input sync ───────────────────────────────
+    function syncSlider(field) {
+      if (field === 'weight') {
+        const val = parseFloat(document.getElementById('weightInput').value);
+        if (!isNaN(val)) document.getElementById('weightSlider').value = val;
+      } else {
+        const val = parseFloat(document.getElementById('heightCmInput').value);
+        if (!isNaN(val)) document.getElementById('heightCmSlider').value = val;
+      }
+    }
+
+    function syncInput(field) {
+      if (field === 'weight') {
+        document.getElementById('weightInput').value = document.getElementById('weightSlider').value;
+      } else {
+        document.getElementById('heightCmInput').value = document.getElementById('heightCmSlider').value;
+      }
+    }
+
+    // ── Get values in kg / cm ─────────────────────────────
+    function getWeightKg() {
+      const raw = parseFloat(document.getElementById('weightInput').value);
+      if (isNaN(raw) || raw <= 0) return null;
+      return currentUnit === 'imperial' ? raw * 0.453592 : raw;
+    }
+
+    function getHeightCm() {
+      if (currentUnit === 'metric') {
+        const val = parseFloat(document.getElementById('heightCmInput').value);
+        if (isNaN(val) || val <= 0) return null;
+        return val;
+      } else {
+        const ft = parseFloat(document.getElementById('heightFtInput').value) || 0;
+        const ins = parseFloat(document.getElementById('heightInInput').value) || 0;
+        if (ft <= 0 && ins <= 0) return null;
+        return (ft * 12 + ins) * 2.54;
+      }
+    }
+
+    // ── Main calculate ────────────────────────────────────
+    function calculateBMI() {
+      const weightKg = getWeightKg();
+      const heightCm = getHeightCm();
+      const age      = parseInt(document.getElementById('ageInput').value) || null;
+
+      const card = document.querySelector('.bmi-calc-card');
+      clearFieldErrors(card);
+      const wIn = document.getElementById('weightInput');
+      const hIn = document.getElementById(currentUnit === 'metric' ? 'heightCmInput' : 'heightFtInput');
+      let err = null;
+      if (!weightKg)                              { setFieldError(wIn, 'Enter your weight.'); err = err || wIn; }
+      else if (weightKg < 10 || weightKg > 500)   { setFieldError(wIn, 'Enter a weight between 10 and 500 kg (22 and 1100 lbs).'); err = err || wIn; }
+      if (!heightCm)                              { setFieldError(hIn, 'Enter your height.'); err = err || hIn; }
+      else if (heightCm < 50 || heightCm > 280)   { setFieldError(hIn, 'Enter a height between 50 and 280 cm.'); err = err || hIn; }
+      if (err) { err.focus(); announce('Please correct the highlighted fields.', true); return; }
+
+      const heightM = heightCm / 100;
+      const bmi     = weightKg / (heightM * heightM);
+      const bmiRnd  = Math.round(bmi * 10) / 10;
+
+      // Category
+      let category, color, catKey;
+      if      (bmi < 18.5) { category = 'Underweight';    color = 'var(--bmi-under)';  catKey = 'under';   }
+      else if (bmi < 25)   { category = 'Normal Weight';  color = 'var(--bmi-normal)'; catKey = 'normal';  }
+      else if (bmi < 30)   { category = 'Overweight';     color = 'var(--bmi-over)';   catKey = 'over';    }
+      else if (bmi < 35)   { category = 'Obese Class I';  color = 'var(--bmi-obese1)'; catKey = 'obese1';  }
+      else                 { category = 'Obese Class II+';color = 'var(--bmi-obese2)'; catKey = 'obese2';  }
+
+      // Healthy weight range for this height
+      const loKg = 18.5 * heightM * heightM;
+      const hiKg = 24.9 * heightM * heightM;
+      const midKg = (loKg + hiKg) / 2;
+
+      // Weight difference
+      let diffKg = 0;
+      if      (bmi < 18.5) diffKg = weightKg - loKg;  // negative = need to gain
+      else if (bmi >= 25)  diffKg = weightKg - hiKg;  // positive = need to lose
+      const diffAbs = Math.abs(diffKg);
+
+      // BMI Prime
+      const bmiPrime = (bmi / 25).toFixed(2);
+
+      // Display
+      showResults({ bmi: bmiRnd, category, color, catKey, loKg, hiKg, midKg, diffKg, diffAbs, bmiPrime, weightKg, heightCm, age });
+    }
+
+    function showResults({ bmi, category, color, catKey, loKg, hiKg, midKg, diffKg, diffAbs, bmiPrime, weightKg, heightCm, age }) {
+      document.getElementById('bmiPlaceholder').style.display    = 'none';
+      const content = document.getElementById('bmiResultContent');
+      content.style.display = 'flex';
+      content.style.flexDirection = 'column';
+      content.style.gap = '1.5rem';
+      content.classList.remove('bmi-result-animate');
+      void content.offsetWidth;
+      if (!prefersReducedMotion()) content.classList.add('bmi-result-animate');
+
+      // Score
+      document.getElementById('bmiScoreNumber').textContent = bmi.toFixed(1);
+      document.getElementById('bmiScoreNumber').style.color = color;
+      document.getElementById('bmiScoreLabel').style.color  = color;
+      document.getElementById('bmiScoreCategory').textContent = category;
+      document.getElementById('bmiScoreCategory').style.color = color;
+
+      // Needle on arc — map BMI 10–45 to angle -90deg (+90) → full arc 180°
+      const bmiClamped = Math.max(10, Math.min(45, bmi));
+      const angleDeg   = ((bmiClamped - 10) / 35) * 180 - 90; // -90 to +90
+      const angleRad   = (angleDeg * Math.PI) / 180;
+      const cx = 100 + 80 * Math.cos(angleRad + Math.PI); // arc goes left to right
+      const cy = 100 + 80 * Math.sin(angleRad + Math.PI);
+      // Actually compute correct position on the SVG semicircle:
+      // The arc goes from angle 180° (left) to 0° (right) in SVG coords
+      const pct = (bmiClamped - 10) / 35;
+      const svgAngle = Math.PI - pct * Math.PI; // π to 0
+      const nx = 100 + 80 * Math.cos(svgAngle);
+      const ny = 100 - 80 * Math.sin(svgAngle);
+      const needle = document.getElementById('dialNeedle');
+      needle.setAttribute('cx', nx.toFixed(1));
+      needle.setAttribute('cy', ny.toFixed(1));
+      needle.setAttribute('fill', color);
+
+      // Scale marker (left% on the bar)
+      // Bar zones: under 0-18.5%, normal 18.5-25%, over 25-30%, ob1 30-35%, ob2 35-50+
+      // Map BMI → percentage position on bar (max displayed = 45)
+      const barPct = Math.min(100, Math.max(0, ((Math.min(bmi, 45) - 10) / 35) * 100));
+      document.getElementById('bmiScaleMarker').style.left = barPct + '%';
+
+      // Highlight table row
+      ['rowUnder','rowNormal','rowOver','rowObeseI','rowObeseII'].forEach(id => {
+        const r = document.getElementById(id);
+        r.classList.remove('highlight');
+        r.removeAttribute('aria-current');
+        r.querySelector('.bmi-you')?.remove();
+      });
+      const rowMap = { under:'rowUnder', normal:'rowNormal', over:'rowOver', obese1:'rowObeseI', obese2:'rowObeseII' };
+      const row = document.getElementById(rowMap[catKey]);
+      row.classList.add('highlight');
+      row.setAttribute('aria-current', 'true');
+      row.cells[0].insertAdjacentHTML('beforeend', ' <span class="bmi-you">(you)</span>');
+
+      // Stats
+      const isMetric = currentUnit === 'metric';
+      const factor   = isMetric ? 1 : 2.20462;
+      const unitStr  = isMetric ? 'kg' : 'lbs';
+
+      const loDisp  = (loKg  * factor).toFixed(1);
+      const hiDisp  = (hiKg  * factor).toFixed(1);
+      const midDisp = (midKg * factor).toFixed(1);
+
+      document.getElementById('statHealthyRange').textContent   = `${loDisp}–${hiDisp}`;
+      document.getElementById('statHealthyRangeSub').textContent = `${unitStr} for your height`;
+      document.getElementById('statIdealWeight').textContent    = `${midDisp} ${unitStr}`;
+      document.getElementById('statIdealWeightSub').textContent = 'BMI 21.7, the middle of the range';
+
+      const diffLabel = document.getElementById('statWeightDiffLabel');
+      if (Math.abs(diffKg) < 0.5) {
+        diffLabel.textContent = 'Difference';
+        document.getElementById('statWeightDiff').textContent   = '✓ In range';
+        document.getElementById('statWeightDiff').style.color   = 'var(--bmi-normal)';
+        document.getElementById('statWeightDiffSub').textContent = 'within the healthy BMI range';
+      } else if (diffKg < 0) {
+        diffLabel.textContent = 'Below Range';
+        document.getElementById('statWeightDiff').textContent   = `+${(diffAbs * factor).toFixed(1)} ${unitStr}`;
+        document.getElementById('statWeightDiff').style.color   = 'var(--bmi-under)';
+        document.getElementById('statWeightDiffSub').textContent = 'to reach the healthy BMI range';
+      } else {
+        diffLabel.textContent = 'Above Range';
+        document.getElementById('statWeightDiff').textContent   = `-${(diffAbs * factor).toFixed(1)} ${unitStr}`;
+        document.getElementById('statWeightDiff').style.color   = color;
+        document.getElementById('statWeightDiffSub').textContent = 'to reach the healthy BMI range';
+      }
+
+      document.getElementById('statBmiPrime').textContent = bmiPrime;
+
+      // Advice
+      buildAdvice(catKey, bmi, age);
+
+      const ageNote = document.getElementById('adviceAgeNote');
+      if (age && age < 18) {
+        ageNote.style.display = '';
+        ageNote.textContent = 'You are under 18. Adult BMI categories do not apply to you: for children and teenagers BMI is compared with growth charts for age and sex. Ask a doctor or school nurse.';
+      } else if (age && age >= 65) {
+        ageNote.style.display = '';
+        ageNote.textContent = 'For adults over 65, a slightly higher BMI is often considered fine. Ask a doctor what is healthy for you.';
+      } else {
+        ageNote.style.display = 'none';
+        ageNote.textContent = '';
+      }
+
+      announce(`Your BMI is ${bmi.toFixed(1)}, category ${category}. This is only a rough estimate.`);
+    }
+
+    function buildAdvice(catKey, bmi, age) {
+      const adviceMap = {
+        under: {
+          icon: '🍽️',
+          title: 'Focus on Healthy Weight Gain',
+          text: 'Your BMI indicates you are underweight, which can affect energy levels, immunity, and bone density. Focus on nutrient-dense foods, strength training to build muscle mass, and consult a dietitian if needed.',
+          tags: ['Increase Calories', 'Strength Training', 'Protein-Rich Diet', 'Monitor Progress']
+        },
+        normal: {
+          icon: '✅',
+          title: 'Within the Healthy BMI Range',
+          text: 'Your BMI falls in the healthy range. Keep up your balanced diet and regular exercise routine. Focus on maintaining muscle mass, cardiovascular fitness, and overall wellbeing.',
+          tags: ['Balanced Diet', 'Regular Exercise', 'Cardio + Strength', 'Stay Consistent']
+        },
+        over: {
+          icon: '🏃',
+          title: 'Gradual Weight Loss Recommended',
+          text: 'You are slightly above the healthy range. A modest caloric deficit of 300–500 calories/day combined with regular cardio and strength training can help you reach a healthy BMI. Talk to a doctor or dietitian before making big changes.',
+          tags: ['Caloric Deficit', 'Cardio 3–5x/week', 'Reduce Processed Food', 'Track Intake']
+        },
+        obese1: {
+          icon: '⚠️',
+          title: 'Health Risk — Action Recommended',
+          text: 'Obesity Class I increases the risk of type 2 diabetes, heart disease and joint issues. A structured plan with dietary changes, regular moderate exercise, and professional guidance is strongly advised.',
+          tags: ['Medical Checkup', 'Low-Impact Cardio', 'Dietary Changes', 'Professional Support']
+        },
+        obese2: {
+          icon: '🏥',
+          title: 'Consult a Healthcare Professional',
+          text: 'At this BMI range, the health risks are significant. We strongly recommend consulting a doctor or registered dietitian before starting any exercise programme. You deserve the right support.',
+          tags: ['See a Doctor', 'Supervised Programme', 'Gradual Changes', 'Mental Wellbeing']
+        }
+      };
+
+      const a = adviceMap[catKey];
+      document.getElementById('adviceTitle').textContent = a.title;
+      document.getElementById('adviceText').textContent  = a.text;
+      document.getElementById('adviceTags').innerHTML   = a.tags.map(t => `<span class="bmi-advice-tag">${escapeHtml(t)}</span>`).join('');
+    }
+
+    // ── Pre-fill from profile if logged in ───────────────
+    (function prefillFromProfile() {
+      const user = getUser();
+      if (!user) return;
+      const m = user.metrics || {};
+      const w = parseFloat(m.weight);
+      const h = parseFloat(m.height);
+      if (w > 0) {
+        const kg = m.weightUnit === 'lbs' ? w * 0.453592 : w;
+        const val = Math.round(kg * 10) / 10;
+        document.getElementById('weightInput').value = val;
+        document.getElementById('weightSlider').value = Math.min(200, Math.max(30, val));
+      }
+      if (h > 0) {
+        const cm = Math.round(m.heightUnit === 'ft' ? h * 30.48 : h);
+        document.getElementById('heightCmInput').value = cm;
+        document.getElementById('heightCmSlider').value = Math.min(230, Math.max(100, cm));
+      }
+      if (user.dob) {
+        const age = Math.floor((new Date() - new Date(user.dob)) / (365.25 * 24 * 3600 * 1000));
+        if (age > 0) document.getElementById('ageInput').value = age;
+      }
+    })();
+  </script>
+
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="ft-footer-inner">
+        <div class="ft-footer-brand-col">
+          <div class="ft-footer-logo">Fit<span>Track</span></div>
+          <p class="ft-footer-tagline">Your personal fitness companion. Track goals, monitor progress, and unlock your peak performance.</p>
+        </div>
+        <div class="ft-footer-nav-cols">
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Product</div>
+            <a class="ft-footer-link" href="exercises.html">Exercises</a>
+            <a class="ft-footer-link" href="goals.html">Goals</a>
+            <a class="ft-footer-link" href="bmi.html">BMI Calculator</a>
+            <a class="ft-footer-link" href="ai.html">AI Trainer</a>
+            <a class="ft-footer-link" href="progress.html">Progress</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Plans</div>
+            <a class="ft-footer-link" href="pricing.html">Pricing</a>
+            <a class="ft-footer-link" href="signup.html">Get Started</a>
+            <a class="ft-footer-link" href="login.html">Log In</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Company</div>
+            <a class="ft-footer-link" href="about.html">About Us</a>
+            <a class="ft-footer-link" href="contact.html">Contact Us</a>
+            <a class="ft-footer-link" href="settings.html">Settings</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Legal</div>
+            <a class="ft-footer-link" href="privacy.html">Privacy Policy</a>
+            <a class="ft-footer-link" href="terms.html">Terms &amp; Conditions</a>
+            <a class="ft-footer-link" href="cookies.html">Cookie Notice</a>
+            <a class="ft-footer-link" href="credits.html">Credits</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-footer-bottom">
+        <span class="ft-footer-copy">&copy; 2026 FitTrack &middot; a school project &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>

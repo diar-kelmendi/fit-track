@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — FitTrack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="auth-navbar">
+    <a class="ft-brand" href="index.html">
+      Fit<span>Track</span><span class="ft-brand-dot ms-1"></span>
+    </a>
+  </nav>
+
+  <div class="auth-page-wrapper">
+    <main class="auth-page" id="main-content" tabindex="-1" style="padding:2rem 0;">
+      <div class="auth-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="auth-card">
+          <div class="auth-logo" aria-hidden="true">Fit<span>Track</span></div>
+          <div class="auth-tagline">Track · Train · Transform</div>
+          <h1 class="auth-title">Create Account</h1>
+          <p class="auth-subtitle">Free forever. No credit card needed.</p>
+
+          <form id="signupForm" novalidate>
+            <div class="row g-2 mb-0">
+              <div class="col-6">
+                <div class="form-group-custom">
+                  <label class="form-label-custom" for="signup-firstname">First Name</label>
+                  <input type="text" id="signup-firstname" class="form-control-custom" placeholder="John" autocomplete="given-name" required />
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="form-group-custom">
+                  <label class="form-label-custom" for="signup-lastname">Last Name</label>
+                  <input type="text" id="signup-lastname" class="form-control-custom" placeholder="Doe" autocomplete="family-name" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-2 mb-0">
+              <div class="col-6">
+                <div class="form-group-custom">
+                  <label class="form-label-custom" for="signup-dob">Date of Birth</label>
+                  <input type="date" id="signup-dob" class="form-control-custom" autocomplete="bday" required aria-describedby="signup-dob-help" />
+                  <div class="admin-field-hint" id="signup-dob-help">You must be at least 16.</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="form-group-custom">
+                  <label class="form-label-custom" for="signup-country">Country</label>
+                  <select id="signup-country" class="select-custom" autocomplete="country-name" required>
+                    <option value="" disabled selected>Select country</option>
+                    <option>Albania</option>
+                    <option>Australia</option>
+                    <option>Austria</option>
+                    <option>Belgium</option>
+                    <option>Bosnia and Herzegovina</option>
+                    <option>Brazil</option>
+                    <option>Canada</option>
+                    <option>Croatia</option>
+                    <option>Czech Republic</option>
+                    <option>Denmark</option>
+                    <option>Finland</option>
+                    <option>France</option>
+                    <option>Germany</option>
+                    <option>Greece</option>
+                    <option>Hungary</option>
+                    <option>Italy</option>
+                    <option>Kosovo</option>
+                    <option>Macedonia</option>
+                    <option>Montenegro</option>
+                    <option>Netherlands</option>
+                    <option>New Zealand</option>
+                    <option>Norway</option>
+                    <option>Poland</option>
+                    <option>Portugal</option>
+                    <option>Romania</option>
+                    <option>Serbia</option>
+                    <option>Slovenia</option>
+                    <option>Spain</option>
+                    <option>Sweden</option>
+                    <option>Switzerland</option>
+                    <option>Turkey</option>
+                    <option>United Kingdom</option>
+                    <option>United States</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="signup-email">Email Address</label>
+              <div style="position:relative;">
+                <input type="email" id="signup-email" class="form-control-custom" placeholder="you@example.com" autocomplete="email" required />
+                <span class="input-icon" aria-hidden="true">✉</span>
+              </div>
+            </div>
+
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="signup-password">Password</label>
+              <div class="password-wrap" style="position:relative;">
+                <input type="password" id="signup-password" class="form-control-custom" placeholder="Create a strong password" autocomplete="new-password" required aria-describedby="signup-password-rules" />
+                <button type="button" class="password-toggle"><i class="bi bi-eye" aria-hidden="true"></i></button>
+              </div>
+              <div class="strength-bar" aria-hidden="true"><div class="strength-fill"></div></div>
+              <div class="strength-label" aria-live="polite">Enter a password</div>
+              <ul class="list-unstyled" id="signup-password-rules" style="margin-top:0.6rem;">
+                <li class="check-item" data-check="length"><span class="check-icon" aria-hidden="true">○</span> At least 8 characters</li>
+                <li class="check-item" data-check="upper"><span class="check-icon" aria-hidden="true">○</span> One uppercase letter</li>
+                <li class="check-item" data-check="number"><span class="check-icon" aria-hidden="true">○</span> One number</li>
+                <li class="check-item" data-check="special"><span class="check-icon" aria-hidden="true">○</span> One special character</li>
+              </ul>
+            </div>
+
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="signup-confirm">Confirm Password</label>
+              <div class="password-wrap" style="position:relative;">
+                <input type="password" id="signup-confirm" class="form-control-custom" placeholder="Repeat your password" autocomplete="new-password" required />
+                <button type="button" class="password-toggle"><i class="bi bi-eye" aria-hidden="true"></i></button>
+              </div>
+            </div>
+
+            <div class="form-group-custom">
+              <div class="form-label-custom" id="termsGroupLabel">Terms &amp; Conditions</div>
+              <div class="terms-agree-row" role="group" aria-labelledby="termsGroupLabel">
+                <button type="button" class="btn-outline-pear" id="openTermsBtn" aria-describedby="termsStatus" style="padding:0.5rem 1rem;font-size:0.82rem;"><span aria-hidden="true">📄</span> Read &amp; agree to the Terms</button>
+                <span class="terms-status" id="termsStatus" aria-live="polite">Not accepted yet</span>
+              </div>
+              <p class="admin-field-hint" style="margin-top:0.5rem;">By creating an account you also confirm that you have read the <a href="privacy.html" style="color:var(--pear);text-decoration:underline;">Privacy Policy</a>.</p>
+              <!-- Ticked only by the "I Agree" button in the terms window -->
+              <input type="checkbox" id="terms-check" hidden tabindex="-1" aria-hidden="true">
+            </div>
+
+            <button type="submit" class="btn-pear-full">Create My Account</button>
+          </form>
+
+          <div class="auth-divider"><span>or</span></div>
+          <a href="index.html" class="btn-ghost-full"><span aria-hidden="true">👤</span> Explore as Guest</a>
+          <div class="auth-switch">Already have an account? <a href="login.html">Log in →</a></div>
+          <div class="auth-legal-footer">
+            &copy; 2026 FitTrack (school project) &middot; <a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="cookies.html">Cookie Notice</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button>
+          </div>
+
+
+          <div class="guest-cta" style="margin-top:1.5rem;text-align:left;">
+            <h2 style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--pear);letter-spacing:0.12em;margin-bottom:0.5rem;">WITH A PAID PLAN YOU CAN</h2>
+            <ul class="list-unstyled mb-0">
+              <li class="check-item valid"><span class="check-icon" aria-hidden="true">✓</span> Save exercises</li>
+              <li class="check-item valid"><span class="check-icon" aria-hidden="true">✓</span> Set &amp; track personal goals</li>
+              <li class="check-item valid"><span class="check-icon" aria-hidden="true">✓</span> Chat with the AI trainer</li>
+              <li class="check-item valid"><span class="check-icon" aria-hidden="true">✓</span> View your progress dashboard</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+  <!-- Terms & Conditions window: "I Agree" unlocks only after scrolling to the bottom -->
+  <div class="admin-overlay" id="termsModal">
+    <div class="admin-modal-box terms-modal-box" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle" aria-describedby="termsModalSub">
+      <div class="admin-modal-header">
+        <div class="admin-modal-icon" aria-hidden="true">📄</div>
+        <div>
+          <h2 class="admin-modal-title" id="termsModalTitle">Terms &amp; Conditions</h2>
+          <div class="admin-modal-sub" id="termsModalSub">Summary. Scroll to the bottom (mouse, touch or arrow keys) to accept.</div>
+        </div>
+        <button type="button" class="admin-modal-close" id="termsCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="terms-scroll" id="termsScroll" tabindex="0" role="region" aria-label="Terms summary (scrollable)">
+        <h3>1. A school project</h3>
+        <p>FitTrack is a school project, not a company. <strong>No real payments are made</strong>: the checkout only simulates a payment and no money is charged.</p>
+        <h3>2. Acceptance</h3>
+        <p>By creating an account you agree to these Terms &amp; Conditions. How we handle your data is explained in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+        <h3 class="terms-key">3. No refunds</h3>
+        <p><strong>All payments are final and non-refundable.</strong> At checkout you agree that your subscription <strong>starts immediately</strong> and that you <strong>lose the right to cancel for a refund</strong>. This includes renewals, unused time, plan changes and accounts that are banned or deleted.</p>
+        <h3>4. Automatic renewal &amp; cancellation</h3>
+        <p>Paid plans renew automatically at the end of each period (30 days or 1 year) until you cancel. You can cancel any time in Settings → Subscription. Canceling stops the renewal: you keep your plan until its expiry date, then your account returns to the Free plan.</p>
+        <h3 class="terms-key">5. Bans</h3>
+        <p><strong>We may ban any account at any time, without notice</strong>, for example for breaking these Terms, abuse or misuse of the AI Trainer. A banned account cannot log in and is not renewed. <strong>Bans are not refunded.</strong></p>
+        <h3>6. Your account</h3>
+        <p><strong>You must be at least 16 years old.</strong> Keep your password secret and give correct information.</p>
+        <h3>7. Health disclaimer</h3>
+        <p>FitTrack and its AI Trainer give general fitness information, <strong>not medical advice</strong>. Consult a doctor before starting a new training programme, and stop if you feel pain. BMI is only a rough estimate.</p>
+        <h3>8. Liability</h3>
+        <p>FitTrack is provided "as is", as far as the law allows.</p>
+        <h3>9. Changes</h3>
+        <p>We may update these Terms. The full text is always on the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions page<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+        <div class="terms-scroll-end" id="termsEnd"><span aria-hidden="true">✓</span> You have reached the end of the Terms &amp; Conditions</div>
+      </div>
+      <div class="terms-progress" aria-hidden="true"><div class="terms-progress-bar" id="termsProgressBar"></div></div>
+      <div class="terms-progress-label" id="termsProgressLabel" aria-live="polite">Scroll down to read everything — 0%</div>
+      <div class="terms-modal-actions">
+        <button type="button" class="admin-modal-cancel" id="termsDeclineBtn">Cancel</button>
+        <button type="button" class="btn-pear" id="termsAgreeBtn" disabled>I Agree</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal   = document.getElementById('termsModal');
+      const box     = document.getElementById('termsScroll');
+      const agree   = document.getElementById('termsAgreeBtn');
+      const check   = document.getElementById('terms-check');
+      const status  = document.getElementById('termsStatus');
+      const bar     = document.getElementById('termsProgressBar');
+      const label   = document.getElementById('termsProgressLabel');
+      let reachedEnd = false;
+
+      function update() {
+        const max = box.scrollHeight - box.clientHeight;
+        const pct = max <= 0 ? 100 : Math.min(100, Math.round(box.scrollTop / max * 100));
+        bar.style.width = pct + '%';
+        // within 4px of the bottom counts as "read to the end" (and stays unlocked)
+        if (max <= 0 || box.scrollTop >= max - 4) reachedEnd = true;
+        agree.disabled = !reachedEnd;
+        label.textContent = reachedEnd ? 'You can now accept the Terms.' : `Scroll down to read everything — ${pct}%`;
+      }
+      function open() {
+        modal.classList.add('open');
+        box.scrollTop = 0;
+        reachedEnd = false;
+        requestAnimationFrame(update);
+        setTimeout(() => box.focus(), 70);
+      }
+      function close() { modal.classList.remove('open'); }
+
+      document.getElementById('openTermsBtn').addEventListener('click', open);
+      document.getElementById('termsCloseBtn').addEventListener('click', close);
+      document.getElementById('termsDeclineBtn').addEventListener('click', close);
+      modal.addEventListener('click', e => { if (e.target === modal) close(); });
+      box.addEventListener('scroll', update);
+      window.addEventListener('resize', () => { if (modal.classList.contains('open')) update(); });
+
+      agree.addEventListener('click', () => {
+        if (!reachedEnd) return;
+        check.checked = true;
+        status.textContent = 'Accepted';
+        status.classList.add('accepted');
+        document.getElementById('openTermsBtn').innerHTML = '<span aria-hidden="true">📄</span> Read the Terms again';
+        close();
+      });
+
+      // The form can't be sent without accepting: open the terms instead of a vague error
+      document.getElementById('signupForm').addEventListener('submit', e => {
+        if (!check.checked) { e.preventDefault(); e.stopImmediatePropagation(); showToast('Please read and accept the Terms & Conditions first.', 'error'); open(); }
+      }, true);
+      // Date picker: nobody younger than 16 (the server checks this too)
+      const d = new Date(); d.setFullYear(d.getFullYear() - 16);
+      document.getElementById('signup-dob').max = d.toISOString().slice(0, 10);
+    })();
+  </script>
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>
+

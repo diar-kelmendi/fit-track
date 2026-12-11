@@ -1,0 +1,37 @@
+# Real configuration with passwords and keys.
+# Copy backend/config.example.php to backend/config.php and fill it in.
+backend/config.php
+
+# Backups
+*backup*/
+backup/
+backups/
+*.bak
+*.sql.gz
+
+# School reports (not part of the code)
+1.raportet (ska kod not important)/
+
+# Empty notes file
+whatneedschanging.txt
+
+# Files uploaded through the admin panel (created while the site runs)
+uploads/
+
+# OS files
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log

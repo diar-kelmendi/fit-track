@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Fit Track</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="ft-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="exercises.html">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+          <li class="nav-item" id="bmiNavItem"><a class="nav-link" href="bmi.html">BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="ai.html">AI Trainer</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="nav-auth-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="about-page">
+
+    <!-- Hero -->
+    <div class="about-hero">
+      <div class="about-hero-bg" style="background-image: url('../images/photos/unsplash-1534438327276-14e5300c3a48.jpg');"></div>
+      <div class="container">
+        <div class="about-hero-content">
+          <div class="about-hero-label">Our Story</div>
+          <h1 class="about-hero-title">A School Project,<br><span>Built With Care.</span></h1>
+          <p class="about-hero-sub">FitTrack is a school project made in Prizren, Kosovo. It brings an exercise library, goal tracking, a BMI calculator and an AI assistant together in one place.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission -->
+    <div class="about-section">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6">
+            <div class="about-section-label">Our Mission</div>
+            <h2 class="about-section-title">Keep Your Training<br>In One Place</h2>
+            <p style="color:var(--laurel);line-height:1.75;margin-bottom:1.25rem;">
+              FitTrack was built as a learning project to show how a fitness web app can work: plan workouts, set goals and keep track of your weight over time, without clutter.
+            </p>
+            <p style="color:var(--laurel);line-height:1.75;margin-bottom:1.75rem;">
+              Tell the AI assistant your goals, schedule and equipment and it suggests a workout plan. Its answers are generated automatically and can be wrong, so treat them as ideas, not as medical or professional advice. You can also save favourite exercises and log your progress.
+            </p>
+            <a href="signup.html" class="btn-pear">Start Training Free</a>
+          </div>
+          <div class="col-lg-5 offset-lg-1">
+            <img
+              class="about-img"
+              src="../images/photos/unsplash-1581009146145-b5ef050c2e1e.jpg"
+              alt="Man doing a barbell curl in a gym"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="about-stat-row">
+          <div class="about-stat-box">
+            <div class="about-stat-num" id="exerciseCountAboutStat">162+</div>
+            <div class="about-stat-label">Exercises in the Library</div>
+          </div>
+          <div class="about-stat-box">
+            <div class="about-stat-num">4</div>
+            <div class="about-stat-label">Flexible Plan Tiers</div>
+          </div>
+          <div class="about-stat-box">
+            <div class="about-stat-num">AI</div>
+            <div class="about-stat-label">Powered Personal Trainer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Values -->
+    <div class="about-section about-section-alt">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="about-section-label">What Drives Us</div>
+          <h2 class="about-section-title">Our Core Values</h2>
+        </div>
+        <div class="about-values-grid">
+          <div class="about-value-card">
+            <div class="about-value-icon" aria-hidden="true">🎯</div>
+            <div class="about-value-title">Precision Over Noise</div>
+            <div class="about-value-desc">We try to keep things simple: a small set of tools that do one job each, without ads or distractions.</div>
+          </div>
+          <div class="about-value-card">
+            <div class="about-value-icon" aria-hidden="true">🔒</div>
+            <div class="about-value-title">Your Data, Your Choice</div>
+            <div class="about-value-desc">Your account data is stored on the FitTrack server. We do not use ads or trackers, and you can download or delete your data at any time in Settings. See the <a href="privacy.html" style="color:var(--pear);">Privacy Policy</a>.</div>
+          </div>
+          <div class="about-value-card">
+            <div class="about-value-icon" aria-hidden="true">⚡</div>
+            <div class="about-value-title">Speed Matters</div>
+            <div class="about-value-desc">FitTrack loads its fonts, icons and scripts from its own server and is designed to work on phones, tablets and computers.</div>
+          </div>
+          <div class="about-value-card">
+            <div class="about-value-icon" aria-hidden="true">🌱</div>
+            <div class="about-value-title">Grow With You</div>
+            <div class="about-value-desc">The exercise library has beginner, intermediate and advanced movements, so there is something for every level.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo Gallery -->
+    <div class="about-section">
+      <div class="container">
+        <div class="about-section-label">In the Gym</div>
+        <h2 class="about-section-title">Training Inspiration</h2>
+        <p style="color:var(--laurel);margin-bottom:2rem;max-width:540px;">
+          Example photos of gym training. The photos come from Unsplash; see <a href="credits.html" style="color:var(--pear);">Credits</a> for sources.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-5">
+            <img
+              class="about-img"
+              src="../images/photos/unsplash-1534438327276-14e5300c3a48.jpg"
+              alt="Rows of dumbbells on a rack, with a woman training in the background"
+              loading="lazy"
+            />
+          </div>
+          <div class="col-md-7">
+            <div class="row g-3">
+              <div class="col-6">
+                <img
+                  class="about-img-sm"
+                  src="../images/photos/unsplash-1517836357463-d25dfeac3438.jpg"
+                  alt="Close-up of a person gripping a loaded barbell on the gym floor"
+                  loading="lazy"
+                />
+              </div>
+              <div class="col-6">
+                <img
+                  class="about-img-sm"
+                  src="../images/photos/unsplash-1526506118085-60ce8714f8c5.jpg"
+                  alt="Man doing a pull-up, seen from behind, in black and white"
+                  loading="lazy"
+                />
+              </div>
+              <div class="col-6">
+                <img
+                  class="about-img-sm"
+                  src="../images/photos/unsplash-1571019614242-c5c5dee9f50b.jpg"
+                  alt="Trainer helping a man doing push-ups on push-up handles"
+                  loading="lazy"
+                />
+              </div>
+              <div class="col-6">
+                <img
+                  class="about-img-sm"
+                  src="../images/photos/unsplash-1581009137042-c552e485697a.jpg"
+                  alt="Man training with suspension straps"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- What's Inside -->
+    <div class="about-section about-section-alt">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="about-section-label">The Platform</div>
+          <h2 class="about-section-title">What's Inside FitTrack</h2>
+          <p style="color:var(--laurel);max-width:520px;margin:0 auto;font-size:0.9rem;">Every tool you need to train smart, track progress, and hit your goals — all in one place.</p>
+        </div>
+        <div class="about-features-grid">
+          <div class="about-feature-item">
+            <div class="about-feature-icon" aria-hidden="true">🏋️</div>
+            <div class="about-feature-title" id="exerciseCountAboutFeature">162+ Exercise Library</div>
+            <div class="about-feature-desc">Covering 14 muscle groups with step-by-step guides, suggested sets and reps, and a YouTube search link for each movement.</div>
+          </div>
+          <div class="about-feature-item">
+            <div class="about-feature-icon" aria-hidden="true">🎯</div>
+            <div class="about-feature-title">Goal Tracker</div>
+            <div class="about-feature-desc">Set weekly and monthly goals, track completion with progress bars, and see how many days are left before a deadline.</div>
+          </div>
+          <div class="about-feature-item">
+            <div class="about-feature-icon" aria-hidden="true">🤖</div>
+            <div class="about-feature-title">AI Personal Trainer</div>
+            <div class="about-feature-desc">An AI assistant (run through NVIDIA NIM) that suggests plans based on your goals, schedule and equipment. Answers can be wrong.</div>
+          </div>
+          <div class="about-feature-item">
+            <div class="about-feature-icon" aria-hidden="true">📊</div>
+            <div class="about-feature-title">Progress Graphs</div>
+            <div class="about-feature-desc">Log your weight with a short note and see it as a chart and a table over weeks and months.</div>
+          </div>
+          <div class="about-feature-item">
+            <div class="about-feature-icon" aria-hidden="true">⚖️</div>
+            <div class="about-feature-title">BMI & Body Calculator</div>
+            <div class="about-feature-desc">Calculate your BMI and see the weight range that counts as a healthy BMI for your height. BMI is only a rough estimate.</div>
+          </div>
+          <div class="about-feature-item">
+            <div class="about-feature-icon" aria-hidden="true">🔒</div>
+            <div class="about-feature-title">Privacy Controls</div>
+            <div class="about-feature-desc">No ads, no trackers. Download your data as a JSON file or delete your account and data at any time in Settings.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="about-cta">
+      <div class="container">
+        <h2 class="about-cta-title" id="aboutCtaTitle">Ready to Join the<br><span style="color:var(--pear)">FitTrack Family?</span></h2>
+        <p class="about-cta-desc" id="aboutCtaDesc">Start for free, no credit card needed. Paid plans are a demo: no real payment is taken.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap" id="aboutCtaBtns">
+          <a href="signup.html" class="btn-pear" style="padding:0.75rem 2rem;font-size:0.9rem;">Create Free Account</a>
+          <a href="pricing.html" class="btn-outline-pear" style="padding:0.75rem 2rem;font-size:0.9rem;">View Plans</a>
+        </div>
+        <div style="margin-top:2rem;text-align:center;font-size:0.9rem;color:var(--laurel);">
+          Have more questions? <a href="contact.html" style="color:var(--pear);text-decoration:none;">Contact Us</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="ft-footer-inner">
+        <div class="ft-footer-brand-col">
+          <div class="ft-footer-logo">Fit<span>Track</span></div>
+          <p class="ft-footer-tagline">Your personal fitness companion. Track goals, monitor progress, and unlock your peak performance.</p>
+        </div>
+        <div class="ft-footer-nav-cols">
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Product</div>
+            <a class="ft-footer-link" href="exercises.html">Exercises</a>
+            <a class="ft-footer-link" href="goals.html">Goals</a>
+            <a class="ft-footer-link" href="bmi.html">BMI Calculator</a>
+            <a class="ft-footer-link" href="ai.html">AI Trainer</a>
+            <a class="ft-footer-link" href="progress.html">Progress</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Plans</div>
+            <a class="ft-footer-link" href="pricing.html">Pricing</a>
+            <a class="ft-footer-link" href="signup.html">Get Started</a>
+            <a class="ft-footer-link" href="login.html">Log In</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Company</div>
+            <a class="ft-footer-link" href="about.html">About Us</a>
+            <a class="ft-footer-link" href="contact.html">Contact Us</a>
+            <a class="ft-footer-link" href="settings.html">Settings</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Legal</div>
+            <a class="ft-footer-link" href="privacy.html">Privacy Policy</a>
+            <a class="ft-footer-link" href="terms.html">Terms &amp; Conditions</a>
+            <a class="ft-footer-link" href="cookies.html">Cookie Notice</a>
+            <a class="ft-footer-link" href="credits.html">Credits</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-footer-bottom">
+        <span class="ft-footer-copy">&copy; 2026 FitTrack &middot; a school project &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/exercises-db.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const user = getUser();
+      if (user) {
+        const sub = getUserSubscription();
+        const plan = (sub?.plan || 'free').toUpperCase();
+        const titleEl = document.getElementById('aboutCtaTitle');
+        const descEl = document.getElementById('aboutCtaDesc');
+        const btnsEl = document.getElementById('aboutCtaBtns');
+
+        if (titleEl) {
+          titleEl.innerHTML = `Welcome Back,<br><span style="color:var(--pear)">${escapeHtml(user.firstname)}!</span>`;
+        }
+        if (descEl) {
+          descEl.innerHTML = `You're currently active on the <strong style="color:var(--pear);">${plan}</strong> plan. Ready to crush today's fitness goals?`;
+        }
+        if (btnsEl) {
+          const isFree = (sub?.plan || 'free') === 'free';
+          btnsEl.innerHTML = `
+            <a href="exercises.html" class="btn-pear" style="padding:0.75rem 2rem;font-size:0.9rem;">Explore Exercises</a>
+            <a href="ai.html" class="btn-outline-pear" style="padding:0.75rem 2rem;font-size:0.9rem;">AI Trainer</a>
+            ${isFree 
+              ? '<a href="pricing.html" class="btn-pear" style="padding:0.75rem 2rem;font-size:0.9rem;background:var(--pear);color:var(--night-black);">Upgrade Plan</a>' 
+              : '<a href="goals.html" class="btn-outline-pear" style="padding:0.75rem 2rem;font-size:0.9rem;">My Goals</a>'}
+          `;
+        }
+      }
+    });
+  </script>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercises — FitTrack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="ft-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="exercises.html">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+          <li class="nav-item" id="bmiNavItem"><a class="nav-link" href="bmi.html">BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="ai.html">AI Trainer</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="nav-auth-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="exercises-page">
+    <div class="container">
+
+      <div class="exercises-header">
+        <div>
+          <div class="section-label">Library</div>
+          <h1 class="exercises-title">Exercise Library</h1>
+          <p class="exercises-sub" id="exerciseSubtitle">Browse exercises. Log in and upgrade to unlock the full library.</p>
+        </div>
+        <div class="exercises-header-stats" id="headerStats" style="display:none;">
+          <div class="ex-stat">
+            <div class="ex-stat-num" id="totalSaved">0</div>
+            <div class="ex-stat-label">Saved</div>
+            <button type="button" id="viewSavedBtn" class="btn-pear" aria-pressed="false" style="margin-top: 0.5rem; padding: 0.4rem 0.6rem; font-size: 0.8rem;">View Saved Exercises</button>
+          </div>
+          <div class="ex-stat">
+            <div class="ex-stat-num" id="planBadge" style="font-size:1rem;"></div>
+            <div class="ex-stat-label">Your Plan</div>
+          </div>
+        </div>
+      </div>
+      <aside class="ft-notice" aria-label="Health notice"><span class="ft-notice-icon" aria-hidden="true">⚠️</span><p class="mb-0"><strong>Health notice:</strong> FitTrack gives general information only, not medical advice. Talk to a doctor before you start a new training programme, especially if you have a health condition, an injury or are pregnant. Stop straight away if you feel pain, dizziness or shortness of breath. Sets and reps are general suggestions; adjust them to your own level.</p></aside>
+
+      <!-- Access banner -->
+      <div class="goals-guest-banner" id="exAccessBanner" style="display:none;"></div>
+
+      <div class="exercises-controls">
+        <div class="ex-search-wrap">
+          <label for="exSearch" class="visually-hidden">Search exercises by name, muscle or category</label>
+          <span class="ex-search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="exSearch" class="ex-search" placeholder="Search exercises..." autocomplete="off" />
+        </div>
+        <div class="ex-filters" id="categoryFilters" role="group" aria-label="Filter by muscle group">
+          <button type="button" class="ex-filter-btn active" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="ex-filter-btn" data-cat="chest" aria-pressed="false">Chest</button>
+          <button type="button" class="ex-filter-btn" data-cat="back" aria-pressed="false">Back</button>
+          <button type="button" class="ex-filter-btn" data-cat="shoulders" aria-pressed="false">Shoulders</button>
+          <button type="button" class="ex-filter-btn" data-cat="biceps" aria-pressed="false">Biceps</button>
+          <button type="button" class="ex-filter-btn" data-cat="triceps" aria-pressed="false">Triceps</button>
+          <button type="button" class="ex-filter-btn" data-cat="forearms" aria-pressed="false">Forearms</button>
+          <button type="button" class="ex-filter-btn" data-cat="core" aria-pressed="false">Core</button>
+          <button type="button" class="ex-filter-btn" data-cat="quads" aria-pressed="false">Quads</button>
+          <button type="button" class="ex-filter-btn" data-cat="hamstrings" aria-pressed="false">Hamstrings</button>
+          <button type="button" class="ex-filter-btn" data-cat="glutes" aria-pressed="false">Glutes</button>
+          <button type="button" class="ex-filter-btn" data-cat="calves" aria-pressed="false">Calves</button>
+          <button type="button" class="ex-filter-btn" data-cat="cardio" aria-pressed="false">Cardio</button>
+          <button type="button" class="ex-filter-btn" data-cat="fullbody" aria-pressed="false">Full Body</button>
+        </div>
+      </div>
+
+      <div class="ex-diff-filters" role="group" aria-label="Filter by difficulty">
+        <button type="button" class="ex-diff-btn active" data-diff="all" aria-pressed="true">All Levels</button>
+        <button type="button" class="ex-diff-btn" data-diff="beginner" aria-pressed="false">Beginner</button>
+        <button type="button" class="ex-diff-btn" data-diff="intermediate" aria-pressed="false">Intermediate</button>
+        <button type="button" class="ex-diff-btn" data-diff="advanced" aria-pressed="false">Advanced</button>
+      </div>
+
+      <p class="visually-hidden" id="exResultCount" role="status"></p>
+      <div class="row g-3" id="exerciseGrid"></div>
+
+      <div id="emptyState" class="ex-empty" style="display:none;">
+        <div style="font-size:3rem;margin-bottom:1rem;" aria-hidden="true">🔍</div>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--ceiling-white);">No exercises found</h2>
+        <div style="color:var(--laurel);font-size:0.85rem;">Try a different search or category.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Exercise Detail Modal -->
+  <div class="ex-modal-overlay" id="exModalOverlay">
+    <div class="ex-modal" id="exModal">
+      <button type="button" class="ex-modal-close" id="exModalClose" aria-label="Close">✕</button>
+
+      <div class="ex-modal-images" id="exModalImages">
+        <div class="ex-modal-hero" id="exModalHero" aria-hidden="true">
+          <div class="ex-modal-hero-fallback" id="exModalHeroFallback"></div>
+        </div>
+        <div class="ex-modal-muscle-img" id="exModalMuscleImg" style="display:none;">
+          <img id="exModalMuscleImgEl" src="" alt="Muscles worked" />
+        </div>
+      </div>
+
+      <div class="ex-modal-top">
+        <div id="exModalCat"></div>
+        <div id="exModalDiff"></div>
+      </div>
+
+      <h2 class="ex-modal-title" id="exModalTitle"></h2>
+      <div class="ex-modal-muscles" id="exModalMuscles"></div>
+      <p class="ex-modal-desc" id="exModalDesc"></p>
+
+      <div class="ex-modal-stats">
+        <div class="ex-modal-stat">
+          <div class="ex-modal-stat-val" id="exModalSets"></div>
+          <div class="ex-modal-stat-label">Sets</div>
+        </div>
+        <div class="ex-modal-stat">
+          <div class="ex-modal-stat-val" id="exModalReps"></div>
+          <div class="ex-modal-stat-label">Reps</div>
+        </div>
+        <div class="ex-modal-stat">
+          <div class="ex-modal-stat-val" id="exModalRest"></div>
+          <div class="ex-modal-stat-label">Rest</div>
+        </div>
+      </div>
+
+      <h3 class="ex-modal-section-title">How to perform</h3>
+      <ol class="ex-modal-steps" id="exModalSteps"></ol>
+
+      <div class="ex-modal-actions" id="exModalActions"></div>
+    </div>
+  </div>
+
+  <!-- Upgrade Modal -->
+  <div class="ex-modal-overlay" id="upgradeOverlay">
+    <div class="ex-modal" id="upgradeModal">
+      <button type="button" class="ex-modal-close" id="upgradeClose" aria-label="Close">✕</button>
+      <div class="ex-upgrade-icon" id="upgradeIcon" aria-hidden="true">🔒</div>
+      <h2 class="ex-upgrade-title" id="upgradeTitle">Upgrade Required</h2>
+      <p class="ex-upgrade-desc" id="upgradeDesc">Upgrade your plan to access this feature.</p>
+      <a href="pricing.html" class="btn-pear ex-upgrade-cta">View Plans</a>
+      <button type="button" class="admin-modal-cancel" id="upgradeCancelBtn">Maybe Later</button>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/exercises-db.js?v=1.1"></script>
+  <script src="../scripts/exercise-images.js?v=3"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script>
+
+    // Card picture + muscles-worked diagram. Built-in and admin exercises are handled the same:
+    // built-in diagrams are images/exerciseid{id}.png, admin ones live in uploads/exercises/.
+    const MUSCLE_IMG_VERSION = 2; // bump when the diagrams are regenerated (avoids old cached images)
+    function getExerciseImage(ex) {
+      if (!ex) return { demo: '', muscles: '' };
+      if (ex.isAdminExercise) {
+        return {
+          demo:    ex.image ? `../${ex.image}` : '',
+          muscles: ex.muscle_image ? `../${ex.muscle_image}` : ''
+        };
+      }
+      const entry = EXERCISE_IMAGES[ex.id] || {};
+      return {
+        demo:    entry.demo || '',
+        muscles: `../images/exerciseid${ex.id}.png?v=${MUSCLE_IMG_VERSION}`
+      };
+    }
+    const CAT_ICONS = {
+      chest:'💪', back:'🔙', shoulders:'🏔️', biceps:'💪',
+      triceps:'💥', forearms:'🤜', core:'🎯', quads:'🦵',
+      hamstrings:'🦵', glutes:'🍑', calves:'🦶', cardio:'❤️', fullbody:'⚡'
+    };
+
+    const CAT_COLORS = {
+      chest:'#bcff00', back:'#00d4ff', shoulders:'#ff9900',
+      biceps:'#cc88ff', triceps:'#ff6688', forearms:'#ffcc00',
+      core:'#00ff88', quads:'#bcff00', hamstrings:'#ff9900',
+      glutes:'#ff6688', calves:'#00d4ff', cardio:'#ff4444', fullbody:'#bcff00'
+    };
+
+    const DIFF_COLORS = {
+      beginner:'#00ff88', intermediate:'#ff9900', advanced:'#ff4444'
+    };
+
+    function getPlanAccess() {
+      if (isAdmin()) return { plan: 'elite', canSave: true, saveLimit: 999999, isGuest: false };
+      const sub  = getUserSubscription();
+      const plan = sub?.plan || 'free';
+      return {
+        plan,
+        canSave:   plan === 'pro' || plan === 'elite',
+        saveLimit: 999999,
+        isGuest:   !isLoggedIn(),
+      };
+    }
+
+    function getVisibleExercises(exercises, plan, isGuest) {
+      
+      if (plan === 'pro' || plan === 'elite') return exercises;
+
+      
+      if (plan === 'starter') {
+        return exercises.filter(ex => ex.difficulty !== 'advanced');
+      }
+
+      
+      const catCounts = {};
+      const visible   = [];
+      for (const ex of exercises) {
+        if (ex.difficulty !== 'beginner') continue;
+        if (!catCounts[ex.cat]) catCounts[ex.cat] = 0;
+        if (catCounts[ex.cat] < 1) {
+          visible.push(ex);
+          catCounts[ex.cat]++;
+        }
+      }
+      return visible;
+    }
+
+    let activeCategory  = 'all';
+    let activeDiff      = 'all';
+    let searchQuery     = '';
+    let savedExercises  = [];
+    let libraryMode     = false;
+
+    async function init() {
+      const user   = getUser();
+      const access = getPlanAccess();
+
+      // Fetch custom exercises from database
+      await fetchAdminExercises();
+
+      if (user) {
+        document.getElementById('headerStats').style.display = 'flex';
+
+        const planColors = PLAN_COLOR_VARS;
+        document.getElementById('planBadge').textContent  = access.plan.toUpperCase();
+        document.getElementById('planBadge').style.color  = planColors[access.plan] || 'var(--laurel)';
+        
+        await loadSavedExercises();
+      } else {
+        savedExercises = [];
+      }
+
+      showAccessBanner(access);
+      renderExercises();
+    }
+
+    async function loadSavedExercises() {
+      try {
+        const res = await fetch('../backend/api/exercises.php', { credentials: 'include' });
+        const data = await res.json();
+        savedExercises = data.exercises || [];
+        updateStats();
+      } catch (err) {
+        console.error('Failed to load saved exercises:', err);
+        savedExercises = [];
+      }
+    }
+
+    function showAccessBanner(access) {
+      const banner = document.getElementById('exAccessBanner');
+
+      if (access.isGuest) {
+        banner.style.display = 'flex';
+        banner.innerHTML = `
+          <div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--ceiling-white);">You are browsing as a Guest</div>
+            <div style="font-size:0.85rem;color:var(--laurel);">Create a free account to save exercises and unlock more of the library.</div>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <a href="signup.html" class="btn-pear" style="padding:0.5rem 1.2rem;font-size:0.82rem;">Sign Up Free</a>
+            <a href="login.html" class="btn-outline-pear" style="padding:0.5rem 1.2rem;font-size:0.82rem;">Log In</a>
+          </div>
+        `;
+      } else if (access.plan === 'free') {
+        banner.style.display = 'flex';
+        banner.innerHTML = `
+          <div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--ceiling-white);">Free Plan</div>
+            <div style="font-size:0.85rem;color:var(--laurel);">You can view 1 beginner exercise per category. <a href="pricing.html" style="color:var(--pear);">Upgrade</a> to unlock the full library.</div>
+          </div>
+          <a href="pricing.html" class="btn-pear" style="padding:0.5rem 1.2rem;font-size:0.82rem;">Upgrade</a>
+        `;
+      } else if (access.plan === 'starter') {
+        banner.style.display = 'flex';
+        banner.innerHTML = `
+          <div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--ceiling-white);">Starter Plan</div>
+            <div style="font-size:0.85rem;color:var(--laurel);">Beginner &amp; Intermediate exercises unlocked. <a href="pricing.html" style="color:var(--pear);">Upgrade to Pro</a> to save exercises to your library.</div>
+          </div>
+        `;
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+
+    function updateStats() {
+      document.getElementById('totalSaved').textContent = savedExercises.length;
+    }
+
+    function renderExercises() {
+      const grid   = document.getElementById('exerciseGrid');
+      const empty  = document.getElementById('emptyState');
+      const access = getPlanAccess();
+
+      if (libraryMode) {
+        if (savedExercises.length === 0) {
+          grid.innerHTML = `
+            <div class="col-12 ex-library-empty">
+              <div style="font-size:3rem;margin-bottom:1rem;" aria-hidden="true">📚</div>
+              <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--ceiling-white);margin-bottom:0.5rem;">Your Library is Empty</h2>
+              <div style="color:var(--laurel);font-size:0.85rem;margin-bottom:1.5rem;">Save exercises to your personal library. Available on Pro and Elite plans.</div>
+              ${ !access.canSave ? `<a href="pricing.html" class="btn-pear" style="padding:0.65rem 1.4rem;font-size:0.85rem;">Upgrade to Pro</a>` : '' }
+            </div>`;
+          empty.style.display = 'none';
+          return;
+        }
+        const libExercises = getAllExercises().filter(ex => savedExercises.some(se => se.exercise_id === ex.id));
+        empty.style.display = 'none';
+        grid.innerHTML = libExercises.map(ex => buildExCard(ex, true, false)).join('');
+        return;
+      }
+
+      let filtered = getAllExercises().filter(ex => {
+        const matchCat    = activeCategory === 'all' || ex.cat === activeCategory;
+        const matchDiff   = activeDiff === 'all' || ex.difficulty === activeDiff;
+        const matchSearch = ex.name.toLowerCase().includes(searchQuery) ||
+                            ex.muscles.toLowerCase().includes(searchQuery) ||
+                            ex.cat.toLowerCase().includes(searchQuery);
+        return matchCat && matchDiff && matchSearch;
+      });
+
+      const visibleIds = new Set(
+        getVisibleExercises(filtered, access.plan, access.isGuest).map(e => e.id)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+
+      grid.innerHTML = filtered.map(ex => buildExCard(ex, visibleIds.has(ex.id), false)).join('');
+    }
+
+    function buildExCard(ex, visible, forceUnlocked) {
+      const access    = getPlanAccess();
+      const color     = CAT_COLORS[ex.cat] || '#bcff00';
+      const diffColor = DIFF_COLORS[ex.difficulty];
+      const icon      = CAT_ICONS[ex.cat] || '🏋️';
+      const isSaved   = savedExercises.some(se => se.exercise_id === ex.id);
+      const locked    = forceUnlocked ? false : !visible;
+      const imgs      = getExerciseImage(ex);
+      const imgUrl    = imgs.demo;
+
+      return `
+        <div class="col-sm-6 col-lg-4">
+          <div class="ex-card ${locked ? 'ex-card-locked' : ''}" role="button" tabindex="0"
+            onclick="${locked ? `openUpgradeModal('${access.plan === 'starter' ? 'starter' : access.isGuest ? 'guest' : 'free'}')` : `openExercise(${ex.id})`}">
+            
+            <div class="ex-card-icon-wrap" style="background:${color}12;${imgUrl ? `background-image:url('${encodeURI(imgUrl)}');background-size:cover;background-position:center;` : ''}">
+              ${!imgUrl ? `<div class="ex-card-icon-inner" style="color:${color};" aria-hidden="true">${icon}</div>` : ''}
+              <div class="ex-card-img-overlay">
+                <div class="ex-card-badges">
+                  <span class="ex-badge-cat" style="color:${color};border-color:${color}40;background:rgba(6,20,20,0.85);">${escapeHtml(ex.cat)}</span>
+                  <span class="ex-badge-diff" style="color:${diffColor};border-color:${diffColor}40;background:rgba(6,20,20,0.85);">${ex.difficulty}</span>
+                </div>
+                ${isSaved && !locked ? `<div class="ex-card-saved-badge">✓ Saved</div>` : ''}
+              </div>
+            </div>
+            
+            <div class="ex-card-body">
+              <div class="ex-card-name">${escapeHtml(ex.name)}${locked ? '<span class="visually-hidden"> (locked)</span>' : ''}</div>
+              <div class="ex-card-muscles">${locked ? '— upgrade to view —' : escapeHtml(ex.muscles)}</div>
+              ${!locked ? `
+              <div class="ex-card-meta">
+                <span>${escapeHtml(ex.sets)} sets</span>
+                <span class="ex-card-dot" aria-hidden="true">·</span>
+                <span>${escapeHtml(ex.reps)} reps</span>
+                <span class="ex-card-dot" aria-hidden="true">·</span>
+                <span>${escapeHtml(ex.rest)} rest</span>
+              </div>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openExercise(id) {
+      const ex = getAllExercises().find(e => e.id === id);
+      if (!ex) return;
+
+      const access    = getPlanAccess();
+      const color     = CAT_COLORS[ex.cat] || '#bcff00';
+      const diffColor = DIFF_COLORS[ex.difficulty];
+      const isSaved   = savedExercises.some(se => se.exercise_id === ex.id);
+      const icon      = CAT_ICONS[ex.cat] || '🏋️';
+      const user      = getUser();
+      const imgs    = getExerciseImage(ex);
+      const imgUrl  = imgs.demo || '';
+      const muscleUrl = imgs.muscles || '';
+
+      const heroEl = document.getElementById('exModalHero');
+      const heroFB = document.getElementById('exModalHeroFallback');
+
+      if (imgUrl) {
+        heroEl.style.backgroundImage = `url('${encodeURI(imgUrl)}')`;
+        heroEl.style.backgroundColor = '';
+        heroFB.innerHTML = '';
+        heroEl.style.display = 'block';
+      } else {
+        heroEl.style.backgroundImage = '';
+        heroEl.style.backgroundColor = '';
+        heroFB.textContent = icon;
+        heroFB.style.fontSize = '3rem';
+        heroEl.style.display = 'block';
+      }
+
+      const muscleImgWrap = document.getElementById('exModalMuscleImg');
+      const muscleImgEl   = document.getElementById('exModalMuscleImgEl');
+      if (muscleUrl) {
+        muscleImgEl.src = muscleUrl;
+        muscleImgWrap.style.display = 'block';
+        muscleImgWrap.innerHTML = `<img src="${encodeURI(muscleUrl)}" id="exModalMuscleImgEl" style="width:100%;border-radius:12px;opacity:0.9;background:#fff;" alt="Muscles worked: ${escapeHtml(ex.muscles)}">`;
+      } else {
+        muscleImgWrap.style.display = 'none';
+      }
+
+      document.getElementById('exModalCat').innerHTML = `
+        <span class="ex-badge-cat" style="color:var(--ceiling-white);border-color:${color};"><span aria-hidden="true">${icon}</span> ${escapeHtml(ex.cat)}</span>`;
+      document.getElementById('exModalDiff').innerHTML = `
+        <span class="ex-badge-diff" style="color:var(--ceiling-white);border-color:${diffColor};">${ex.difficulty}</span>`;
+      document.getElementById('exModalTitle').textContent   = ex.name;
+      document.getElementById('exModalMuscles').innerHTML = `<span aria-hidden="true">🎯 </span><span class="visually-hidden">Muscles worked: </span>${escapeHtml(ex.muscles)}`;
+      const descEl = document.getElementById('exModalDesc');
+      // (old admin exercises had a placeholder description — don't show it)
+      if (ex.desc && ex.desc !== 'Custom exercise.' && ex.desc !== 'Custom exercise added via Admin.') {
+        descEl.textContent = ex.desc;
+        descEl.style.display = 'block';
+      } else {
+        descEl.style.display = 'none';
+      }
+      document.getElementById('exModalSets').textContent    = ex.sets;
+      document.getElementById('exModalReps').textContent    = ex.reps;
+      document.getElementById('exModalRest').textContent    = ex.rest;
+
+      document.getElementById('exModalSteps').innerHTML =
+        (ex.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent('how to ' + ex.name + ' proper form')}`;
+
+      const actionsEl = document.getElementById('exModalActions');
+      let saveBtn = '';
+
+      if (!user) {
+        saveBtn = `<button type="button" class="btn-pear" onclick="closeExModal();openUpgradeModal('guest')">+ Save Exercise</button>`;
+      } else if (!access.canSave) {
+        const reason = access.plan === 'starter' ? 'starter' : 'free';
+        saveBtn = `<button type="button" class="btn-pear" onclick="closeExModal();openUpgradeModal('${reason}')">+ Save Exercise</button>`;
+      } else {
+        saveBtn = isSaved
+          ? `<button type="button" class="btn-outline-pear" onclick="unsaveExercise(${ex.id})"><span aria-hidden="true">✓</span> Remove from Saved</button>`
+          : `<button type="button" class="btn-pear" onclick="saveExercise(${ex.id})">+ Save Exercise</button>`;
+      }
+
+      actionsEl.innerHTML = `
+        ${saveBtn}
+        <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="ex-yt-btn"><span aria-hidden="true">▶</span> Search on YouTube<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
+      `;
+
+      const overlay = document.getElementById('exModalOverlay');
+      const modal = document.getElementById('exModal');
+      overlay.classList.add('open');
+      document.body.classList.add('ex-modal-open');
+      overlay.scrollTop = 0;
+      modal.scrollTop = 0;
+    }
+
+    function openUpgradeModal(reason) {
+      const titles = {
+        guest:         'Create an Account',
+        free:          'Upgrade to Starter',
+        starter:       'Upgrade to Pro',
+        starter_limit: 'Save Limit Reached',
+      };
+      const descs = {
+        guest:         'Create a free account to start saving exercises and tracking your progress.',
+        free:          'Free plan shows 1 beginner exercise per category. Upgrade to Starter from €14.99/month to access the full beginner and intermediate library.',
+        starter:       'Starter plan covers beginner and intermediate exercises. Upgrade to Pro to unlock all advanced exercises.',
+        starter_limit: 'Starter plan allows saving up to 20 exercises. Upgrade to Pro for unlimited saves.',
+      };
+      const icons = { guest:'👤', free:'🚀', starter:'⚡', starter_limit:'💾' };
+
+      document.getElementById('upgradeIcon').textContent  = icons[reason]  || '🔒';
+      document.getElementById('upgradeTitle').textContent = titles[reason] || 'Upgrade Required';
+      document.getElementById('upgradeDesc').textContent  = descs[reason]  || 'Upgrade your plan to access this feature.';
+      document.getElementById('upgradeOverlay').classList.add('open');
+    }
+
+    function closeExModal() {
+      document.getElementById('exModalOverlay').classList.remove('open');
+      document.body.classList.remove('ex-modal-open');
+    }
+
+    async function saveExercise(id) {
+      const user   = getUser();
+      if (!user) { openUpgradeModal('guest'); return; }
+      const access = getPlanAccess();
+      if (!access.canSave) { openUpgradeModal('free'); return; }
+      if (access.plan === 'starter' && savedExercises.length >= 20) { openUpgradeModal('starter_limit'); return; }
+
+      if (!savedExercises.some(se => se.exercise_id === id)) {
+        try {
+          const res = await fetch('../backend/api/exercises.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ exercise_id: id, is_custom: false })
+          });
+          const data = await res.json();
+          if (data.error) throw new Error(data.error);
+
+          showToast('Exercise saved!', 'success');
+          await loadSavedExercises();
+          renderExercises();
+          openExercise(id);
+        } catch (err) {
+          showToast(err.message || 'Error saving exercise', 'error');
+        }
+      }
+    }
+
+    async function unsaveExercise(id) {
+      const user = getUser();
+      if (!user) return;
+      
+      const savedEx = savedExercises.find(se => se.exercise_id === id);
+      if (!savedEx) return;
+
+      try {
+        const res = await fetch(`../backend/api/exercises.php?id=${savedEx.id}`, { method: 'DELETE', credentials: 'include' });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+
+        showToast('Exercise removed.', 'info');
+        await loadSavedExercises();
+        renderExercises();
+        openExercise(id);
+      } catch (err) {
+        showToast(err.message || 'Error removing exercise', 'error');
+      }
+    }
+
+    document.getElementById('upgradeClose').addEventListener('click', () => {
+      document.getElementById('upgradeOverlay').classList.remove('open');
+    });
+    document.getElementById('upgradeCancelBtn').addEventListener('click', () => {
+      document.getElementById('upgradeOverlay').classList.remove('open');
+    });
+
+    document.getElementById('viewSavedBtn').addEventListener('click', () => {
+      libraryMode = true;
+      document.querySelectorAll('.ex-filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+      document.getElementById('viewSavedBtn').setAttribute('aria-pressed', 'true');
+      renderExercises();
+    });
+
+    document.querySelectorAll('.ex-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        libraryMode = false;
+        document.getElementById('viewSavedBtn').setAttribute('aria-pressed', 'false');
+        document.querySelectorAll('.ex-filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        activeCategory = btn.dataset.cat;
+        renderExercises();
+      });
+    });
+
+    document.querySelectorAll('.ex-diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ex-diff-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        activeDiff = btn.dataset.diff;
+        renderExercises();
+      });
+    });
+
+    document.getElementById('exSearch').addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase();
+      renderExercises();
+    });
+
+    // Cards are role="button": Enter and Space open them, like a real button
+    document.getElementById('exerciseGrid').addEventListener('keydown', (e) => {
+      const card = e.target.closest('.ex-card[role="button"]');
+      if (!card || e.target !== card) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    });
+
+    // Tell screen reader users how many results there are (after typing stops)
+    let countTimer = null;
+    new MutationObserver(() => {
+      clearTimeout(countTimer);
+      countTimer = setTimeout(() => {
+        const n = document.querySelectorAll('#exerciseGrid .ex-card').length;
+        document.getElementById('exResultCount').textContent = n === 1 ? '1 exercise shown' : `${n} exercises shown`;
+      }, 600);
+    }).observe(document.getElementById('exerciseGrid'), { childList: true });
+
+    document.getElementById('exModalClose').addEventListener('click', closeExModal);
+    document.getElementById('exModalOverlay').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('exModalOverlay')) closeExModal();
+    });
+
+    init();
+  </script>
+
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="ft-footer-inner">
+        <div class="ft-footer-brand-col">
+          <div class="ft-footer-logo">Fit<span>Track</span></div>
+          <p class="ft-footer-tagline">Your personal fitness companion. Track goals, monitor progress, and unlock your peak performance.</p>
+        </div>
+        <div class="ft-footer-nav-cols">
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Product</div>
+            <a class="ft-footer-link" href="exercises.html">Exercises</a>
+            <a class="ft-footer-link" href="goals.html">Goals</a>
+            <a class="ft-footer-link" href="bmi.html">BMI Calculator</a>
+            <a class="ft-footer-link" href="ai.html">AI Trainer</a>
+            <a class="ft-footer-link" href="progress.html">Progress</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Plans</div>
+            <a class="ft-footer-link" href="pricing.html">Pricing</a>
+            <a class="ft-footer-link" href="signup.html">Get Started</a>
+            <a class="ft-footer-link" href="login.html">Log In</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Company</div>
+            <a class="ft-footer-link" href="about.html">About Us</a>
+            <a class="ft-footer-link" href="contact.html">Contact Us</a>
+            <a class="ft-footer-link" href="settings.html">Settings</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Legal</div>
+            <a class="ft-footer-link" href="privacy.html">Privacy Policy</a>
+            <a class="ft-footer-link" href="terms.html">Terms &amp; Conditions</a>
+            <a class="ft-footer-link" href="cookies.html">Cookie Notice</a>
+            <a class="ft-footer-link" href="credits.html">Credits</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-footer-bottom">
+        <span class="ft-footer-copy">&copy; 2026 FitTrack &middot; a school project &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>

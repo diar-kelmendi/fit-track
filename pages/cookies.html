@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie Notice — FitTrack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="ft-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="exercises.html">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+          <li class="nav-item" id="bmiNavItem"><a class="nav-link" href="bmi.html">BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="ai.html">AI Trainer</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="nav-auth-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="legal-page">
+    <div class="container">
+
+      <div class="legal-header">
+        <div class="section-label">Legal</div>
+        <h1 class="legal-title">Cookie Notice</h1>
+        <p class="legal-updated">Last updated: 11 December 2026</p>
+        <div style="margin-top: 1.25rem;">
+          <button type="button" class="btn-pear" onclick="window.openCookieSettings && window.openCookieSettings()" style="padding: 0.65rem 1.6rem; font-size: 0.85rem; border-radius: 4px;">Change my cookie settings</button>
+        </div>
+      </div>
+
+      <div class="legal-content">
+
+        <div class="legal-callout" role="note">
+          <h2 class="legal-callout-title">In short</h2>
+          <ul>
+            <li>FitTrack uses <strong>one cookie</strong> (the login session) and some <strong>browser storage</strong> that the app needs to work.</li>
+            <li>Two small <strong>preferences</strong> (theme and a dismissed tip) are only remembered between visits if you allow it.</li>
+            <li><strong>No analytics, advertising or third-party cookies.</strong> Nothing is shared with other companies.</li>
+          </ul>
+        </div>
+
+        <div class="legal-section">
+          <h2 class="legal-heading" id="what">1. Cookies and browser storage</h2>
+          <p>A <strong>cookie</strong> is a small file a website saves in your browser and that is sent back to the website with every request. <strong>localStorage</strong> and <strong>sessionStorage</strong> are similar storage areas in your browser, but they are not sent to the server. sessionStorage is cleared when you close the tab; localStorage stays until it is removed.</p>
+          <p>This notice lists everything FitTrack stores in your browser. The data we store on our server is described in the <a href="privacy.html">Privacy Policy</a>.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2 class="legal-heading" id="necessary">2. Necessary (always on)</h2>
+          <p>These are needed for the parts of FitTrack you use, so they do not need your consent. You can still remove them by logging out or clearing your browser data.</p>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <caption class="visually-hidden">Necessary cookies and storage</caption>
+              <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">What it is for</th><th scope="col">How long</th></tr></thead>
+              <tbody>
+                <tr><td><code>PHPSESSID</code></td><td>Cookie (HttpOnly, SameSite=Lax, Secure on HTTPS)</td><td>Keeps you logged in on the server</td><td>Until you close the browser or log out</td></tr>
+                <tr><td><code>ft_cookie_consent</code></td><td>localStorage</td><td>Remembers your choice in the cookie banner, so it is not shown on every page</td><td>Until you change your choice or clear browser data</td></tr>
+                <tr><td><code>ft_user</code></td><td>localStorage and sessionStorage</td><td>A copy of your account details (name, email, date of birth, country, plan, body metrics, consent dates) so pages can show them without waiting for the server</td><td>Until you log out. Without "Remember me" it is also removed when the browser is closed</td></tr>
+                <tr><td><code>ft_session_active</code></td><td>sessionStorage</td><td>Tells the app that you logged in during this browser session</td><td>Until you close the tab</td></tr>
+                <tr><td><code>ft_remember_me</code></td><td>localStorage</td><td>Only if you tick "Remember me" when logging in: keeps the copy of your account details between visits</td><td>Until you log out</td></tr>
+                <tr><td><code>ft_admin</code></td><td>localStorage and sessionStorage</td><td>Admin accounts only: shows the admin menu. The server checks admin rights itself</td><td>Until you log out</td></tr>
+                <tr><td><code>ft_login_notice</code></td><td>sessionStorage</td><td>A one-time message shown on the login page, for example after a ban</td><td>Removed as soon as it is shown</td></tr>
+                <tr><td><code>ft_saved_cards</code></td><td>localStorage</td><td>Only if you tick "Save card" at checkout: the card brand, the last 4 digits and the expiry date, per account. <strong>Never the full card number or the CVV.</strong> Remove them in Settings → Payment Methods</td><td>Until you remove the card or delete your account</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="legal-section">
+          <h2 class="legal-heading" id="preferences">3. Preferences (only with your consent)</h2>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <caption class="visually-hidden">Preference storage</caption>
+              <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">What it is for</th><th scope="col">How long</th></tr></thead>
+              <tbody>
+                <tr><td><code>ft_theme</code></td><td>localStorage, or sessionStorage</td><td>Light or dark mode</td><td>With consent: until you change it. Without: until you close the tab</td></tr>
+                <tr><td><code>ft_nudge_metrics_dismissed</code></td><td>localStorage, or sessionStorage</td><td>Remembers that you closed the "Complete your profile" tip on the home page</td><td>With consent: until you clear browser data. Without: until you close the tab</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>If you choose <strong>"Necessary only"</strong>, these preferences are kept only in sessionStorage. They work while the tab is open and are forgotten when you close it. Nothing is written to localStorage for them. If you allow preferences, they are kept in localStorage so they are still there next time.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2 class="legal-heading" id="none">4. What we do not use</h2>
+          <ul class="legal-list">
+            <li>No analytics or statistics tools (for example Google Analytics).</li>
+            <li>No advertising or tracking cookies, and no social media buttons.</li>
+            <li>No content embedded from other websites. Fonts, icons and scripts are loaded from FitTrack's own server.</li>
+          </ul>
+          <p>Older versions of FitTrack stored some data only in the browser (<code>ft_users</code>, <code>ft_custom_exercises</code>, <code>ft_ai_key</code>, <code>ft_progress_…</code>, <code>ft_goal_weight_…</code>). The current version moves your progress to your account the first time you open the Progress page and then deletes these keys from your browser.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2 class="legal-heading" id="change">5. Changing your choice</h2>
+          <p>Use the <strong>"Cookie settings"</strong> button at the bottom of every page, or the button at the top of this page. Your new choice applies straight away: if you switch to "Necessary only", the preferences are moved out of localStorage.</p>
+          <p>You can also delete everything FitTrack has stored in your browser in your browser's settings (site data for this website).</p>
+        </div>
+
+        <div class="legal-section">
+          <h2 class="legal-heading" id="contact">6. Contact</h2>
+          <p>Questions? Write to <a href="mailto:diari.gaming2556@gmail.com">diari.gaming2556@gmail.com</a> or use the <a href="contact.html">contact form</a>. See also the <a href="privacy.html">Privacy Policy</a> and the <a href="terms.html">Terms &amp; Conditions</a>.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="ft-footer-inner">
+        <div class="ft-footer-brand-col">
+          <div class="ft-footer-logo">Fit<span>Track</span></div>
+          <p class="ft-footer-tagline">Your personal fitness companion. Track goals, monitor progress, and unlock your peak performance.</p>
+        </div>
+        <div class="ft-footer-nav-cols">
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Product</div>
+            <a class="ft-footer-link" href="exercises.html">Exercises</a>
+            <a class="ft-footer-link" href="goals.html">Goals</a>
+            <a class="ft-footer-link" href="bmi.html">BMI Calculator</a>
+            <a class="ft-footer-link" href="ai.html">AI Trainer</a>
+            <a class="ft-footer-link" href="progress.html">Progress</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Plans</div>
+            <a class="ft-footer-link" href="pricing.html">Pricing</a>
+            <a class="ft-footer-link" href="signup.html">Get Started</a>
+            <a class="ft-footer-link" href="login.html">Log In</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Company</div>
+            <a class="ft-footer-link" href="about.html">About Us</a>
+            <a class="ft-footer-link" href="contact.html">Contact Us</a>
+            <a class="ft-footer-link" href="settings.html">Settings</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Legal</div>
+            <a class="ft-footer-link" href="privacy.html">Privacy Policy</a>
+            <a class="ft-footer-link" href="terms.html">Terms &amp; Conditions</a>
+            <a class="ft-footer-link" href="cookies.html">Cookie Notice</a>
+            <a class="ft-footer-link" href="credits.html">Credits</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-footer-bottom">
+        <span class="ft-footer-copy">&copy; 2026 FitTrack &middot; a school project &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>

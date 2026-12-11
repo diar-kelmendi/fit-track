@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTrack — Track. Train. Transform.</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="ft-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="exercises.html">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+          <li class="nav-item" id="bmiNavItem"><a class="nav-link" href="bmi.html">BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="ai.html">AI Trainer</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="nav-auth-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+    <div class="container py-5">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6 hero-content">
+          <div class="hero-eyebrow">Your Fitness OS</div>
+          <h1 class="hero-title">Train<span class="accent">Smarter.</span></h1>
+          <p class="hero-subtitle">Track your workouts, set real goals, and let AI build your perfect exercise plan — all in one place.</p>
+          <div class="hero-cta-group" id="heroCta">
+            <a href="signup.html" class="btn-pear">Get Started Free</a>
+            <a href="#features" class="btn-outline-pear">See Features</a>
+          </div>
+          <p class="hero-cta-note" id="heroNote">✓ No credit card required &nbsp;·&nbsp; ✓ Guest access available</p>
+          <div class="hero-stats">
+            <div><div class="hero-stat-number" id="exerciseCountHero">162</div><div class="hero-stat-label">Exercises</div></div>
+            <div><div class="hero-stat-number">AI</div><div class="hero-stat-label">Smart Planning</div></div>
+            <div><div class="hero-stat-number">4</div><div class="hero-stat-label">Plans Available</div></div>
+          </div>
+        </div>
+        <div class="col-lg-5 offset-lg-1 hero-image-side" role="group" aria-labelledby="heroExampleNote">
+          <p class="hero-example-note" id="heroExampleNote">Example preview with sample data, not real results</p>
+          <div class="hero-card-float">
+            <div class="card-label">Today's Progress</div>
+            <div class="card-value">3 / 5</div>
+            <div class="card-sub">Exercises completed</div>
+            <div class="progress-bar-custom"><div class="progress-bar-fill" style="width:60%"></div></div>
+          </div>
+          <div class="hero-card-float">
+            <div class="card-label">Weekly Goal</div>
+            <div class="card-value">2,400 <span style="font-size:1rem;color:var(--celeste)">kcal</span></div>
+            <div class="card-sub">Burned this week</div>
+            <div class="progress-bar-custom"><div class="progress-bar-fill" style="width:80%"></div></div>
+          </div>
+          <div class="hero-card-float">
+            <div class="card-label">AI Suggestion</div>
+            <div class="card-value" style="font-size:1.1rem;color:var(--celeste);font-family:'DM Sans',sans-serif;font-weight:600;">"How about a lower-body session tomorrow?"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-features" id="features">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <div class="section-label">What you get</div>
+        <h2 class="section-title">Everything You Need <span class="dim">To Crush It</span></h2>
+        <p style="color:var(--laurel);max-width:500px;margin:0 auto;font-size:0.95rem;">FitTrack combines exercise tracking, goal setting, and AI-powered planning in one clean interface.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+          <div class="feature-card"><div class="feature-icon" aria-hidden="true">🏋️</div><h4>Exercise Library</h4><p id="exerciseCountFeatureCard">162 exercises across 14 muscle groups. Filter by difficulty, save your favourites.</p><span class="feature-tag tag-member">Starter+</span></div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+          <div class="feature-card"><div class="feature-icon" aria-hidden="true">🎯</div><h4>Goal Tracker</h4><p>Set weekly and monthly fitness goals. Track calories burned, sessions completed, and personal bests.</p><span class="feature-tag tag-member">Starter+</span></div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+          <div class="feature-card"><div class="feature-icon" aria-hidden="true">🤖</div><h4>AI Trainer</h4><p>Tell the AI your goals, fitness level, and equipment. It builds you a personalised weekly plan instantly.</p><span class="feature-tag tag-member">Starter+</span></div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+          <div class="feature-card"><div class="feature-icon" aria-hidden="true">💎</div><h4>Flexible Plans</h4><p>Four tiers from Free to Elite. Upgrade for more AI messages, exercises and automatic plan creation.</p><span class="feature-tag tag-free">All Users</span></div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+          <div class="feature-card"><div class="feature-icon" aria-hidden="true">🔒</div><h4>Your Data, Your Choice</h4><p>No ads and no trackers. Download your data as a file or delete your account at any time in Settings.</p><span class="feature-tag tag-free">All Users</span></div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+          <div class="feature-card"><div class="feature-icon" aria-hidden="true">👤</div><h4>Guest Access</h4><p>Explore FitTrack without an account. Browse exercises and see what's on offer before signing up.</p><span class="feature-tag tag-free">No Login Needed</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA section — changes based on login state -->
+  <section class="cta-banner reveal" id="ctaBanner">
+    <div class="container">
+      <!-- Guest / logged out version -->
+      <div id="ctaGuest">
+        <h2>Ready to Start <span style="color:var(--pear)">Tracking?</span></h2>
+        <p>Join FitTrack for free and take control of your fitness journey today.</p>
+        <div class="cta-btn-group">
+          <a href="signup.html" class="btn-pear cta-btn-large">Create Free Account</a>
+          <a href="index.html" class="btn-outline-pear cta-btn-large">Continue as Guest</a>
+        </div>
+      </div>
+      <!-- Logged in version — show plans -->
+      <div id="ctaLoggedIn" style="display:none;">
+        <h2>Unlock Your <span style="color:var(--pear)">Full Potential</span></h2>
+        <p>You're on the free plan. Upgrade to access the AI trainer, full exercise library and goal tracking.</p>
+        <div class="cta-plans-preview">
+          <a class="cta-plan-pill" href="pricing.html">
+            <div class="cta-plan-pill-name" style="color:var(--info);">Starter</div>
+            <div class="cta-plan-pill-price">€14.99<span>/mo</span></div>
+            <div class="cta-plan-pill-feature">AI + Goals</div>
+          </a>
+          <a class="cta-plan-pill cta-plan-pill-featured" href="pricing.html">
+            <div class="cta-plan-pill-badge">Recommended</div>
+            <div class="cta-plan-pill-name" style="color:var(--pear);">Pro</div>
+            <div class="cta-plan-pill-price">€29.99<span>/mo</span></div>
+            <div class="cta-plan-pill-feature">All exercises + 50 AI msgs</div>
+          </a>
+          <a class="cta-plan-pill" href="pricing.html">
+            <div class="cta-plan-pill-name" style="color:var(--warning);">Elite</div>
+            <div class="cta-plan-pill-price">€49.99<span>/mo</span></div>
+            <div class="cta-plan-pill-feature">Unlimited everything</div>
+          </a>
+        </div>
+        <a href="pricing.html" class="btn-pear cta-btn-large" style="margin-top:1.5rem;display:inline-block;">View All Plans</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="ft-footer-inner">
+        <div class="ft-footer-brand-col">
+          <div class="ft-footer-logo">Fit<span>Track</span></div>
+          <p class="ft-footer-tagline">Your personal fitness companion. Track goals, monitor progress, and unlock your peak performance.</p>
+        </div>
+        <div class="ft-footer-nav-cols">
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Product</div>
+            <a class="ft-footer-link" href="exercises.html">Exercises</a>
+            <a class="ft-footer-link" href="goals.html">Goals</a>
+            <a class="ft-footer-link" href="bmi.html">BMI Calculator</a>
+            <a class="ft-footer-link" href="ai.html">AI Trainer</a>
+            <a class="ft-footer-link" href="progress.html">Progress</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Plans</div>
+            <a class="ft-footer-link" href="pricing.html">Pricing</a>
+            <a class="ft-footer-link" href="signup.html">Get Started</a>
+            <a class="ft-footer-link" href="login.html">Log In</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Company</div>
+            <a class="ft-footer-link" href="about.html">About Us</a>
+            <a class="ft-footer-link" href="contact.html">Contact Us</a>
+            <a class="ft-footer-link" href="settings.html">Settings</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Legal</div>
+            <a class="ft-footer-link" href="privacy.html">Privacy Policy</a>
+            <a class="ft-footer-link" href="terms.html">Terms &amp; Conditions</a>
+            <a class="ft-footer-link" href="cookies.html">Cookie Notice</a>
+            <a class="ft-footer-link" href="credits.html">Credits</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-footer-bottom">
+        <span class="ft-footer-copy">&copy; 2026 FitTrack &middot; a school project &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="guestModal" tabindex="-1" aria-labelledby="guestModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background:var(--card-bg);border:1px solid rgba(188,255,0,0.15);border-radius:6px;">
+        <div class="modal-body text-center p-4">
+          <div style="font-size:2.5rem;margin-bottom:1rem;" aria-hidden="true">🔒</div>
+          <h2 id="guestModalTitle" style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--ceiling-white);margin-bottom:0.5rem;">Members Only</h2>
+          <p style="color:var(--laurel);font-size:0.9rem;margin-bottom:1.5rem;"><strong id="guestModalFeature" style="color:var(--pear)">This feature</strong> requires a free account.</p>
+          <div class="d-flex gap-2 justify-content-center flex-wrap">
+            <a href="signup.html" class="btn-pear" style="padding:0.65rem 1.5rem;">Create Account</a>
+            <a href="login.html" class="btn-outline-pear" style="padding:0.65rem 1.5rem;">Log In</a>
+          </div>
+          <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/exercises-db.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script>
+    // Show correct CTA based on login state
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getUser();
+      if (user) {
+        document.getElementById('ctaGuest').style.display = 'none';
+        document.getElementById('ctaLoggedIn').style.display = 'block';
+        document.getElementById('heroCta').innerHTML = `
+          <a href="exercises.html" class="btn-pear">Browse Exercises</a>
+          <a href="pricing.html" class="btn-outline-pear">Upgrade Plan</a>
+        `;
+        document.getElementById('heroNote').textContent = `Welcome back, ${user.firstname}! Keep pushing.`;
+
+        // Show body metrics nudge if user hasn't set them yet
+        const nudgeDismissed = prefGet('ft_nudge_metrics_dismissed');
+        if (!isAdmin() && !user.metrics && !nudgeDismissed) {
+          setTimeout(() => {
+            const nudge = document.createElement('div');
+            nudge.className = 'profile-nudge';
+            nudge.id = 'profileNudge';
+            nudge.setAttribute('role', 'complementary');
+            nudge.setAttribute('aria-label', 'Profile tip');
+            nudge.innerHTML = `
+              <div class="profile-nudge-icon" aria-hidden="true">📏</div>
+              <div class="profile-nudge-body">
+                <div class="profile-nudge-title">Complete Your Profile</div>
+                <div class="profile-nudge-text">Add your weight &amp; height to see your BMI trend and get personalised AI advice.</div>
+                <a href="settings.html?tab=metrics" class="profile-nudge-link">Add Body Metrics →</a>
+              </div>
+              <button type="button" class="profile-nudge-close" id="nudgeClose" aria-label="Dismiss profile tip"><span aria-hidden="true">✕</span></button>
+            `;
+            document.body.appendChild(nudge);
+            document.getElementById('nudgeClose').addEventListener('click', () => {
+              nudge.classList.add('hiding');
+              setTimeout(() => nudge.remove(), 320);
+              prefSet('ft_nudge_metrics_dismissed', '1');
+            });
+          }, 1800);
+        }
+      }
+    });
+  </script>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>

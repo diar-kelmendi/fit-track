@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credits — FitTrack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="ft-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="exercises.html">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+          <li class="nav-item" id="bmiNavItem"><a class="nav-link" href="bmi.html">BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="ai.html">AI Trainer</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="nav-auth-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="legal-page">
+    <div class="container">
+
+      <div class="legal-header">
+        <div class="section-label">Legal</div>
+        <h1 class="legal-title">Credits</h1>
+        <p class="legal-updated">Last updated: 11 December 2026</p>
+      </div>
+
+      <div class="legal-content">
+
+        <div class="legal-section">
+          <p>FitTrack is a school project. It uses the work of other people under their licences, listed below. Everything listed here is stored on FitTrack's own server, so no page loads files from other websites. The licence texts are kept next to the files in the <code>vendor/</code> folder.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2 class="legal-heading" id="libraries">1. Code libraries</h2>
+          <div class="legal-table-wrap">
+            <table class="legal-table credits-table">
+              <caption class="visually-hidden">Code libraries</caption>
+              <thead><tr><th scope="col">Name</th><th scope="col">Used for</th><th scope="col">Licence</th><th scope="col">Source</th></tr></thead>
+              <tbody>
+                <tr><td>Bootstrap 5.3.2</td><td>Layout, grid and some components</td><td>MIT, © 2011-2023 The Bootstrap Authors (<code>vendor/bootstrap/LICENSE</code>)</td><td><a href="https://getbootstrap.com/">getbootstrap.com</a></td></tr>
+                <tr><td>Bootstrap Icons 1.11.3</td><td>Icons</td><td>MIT, © The Bootstrap Authors (<code>vendor/bootstrap-icons/LICENSE</code>)</td><td><a href="https://icons.getbootstrap.com/">icons.getbootstrap.com</a></td></tr>
+                <tr><td>Chart.js 4.4.2</td><td>Progress and admin charts</td><td>MIT, © 2014-2022 Chart.js Contributors (<code>vendor/chartjs/LICENSE.md</code>)</td><td><a href="https://www.chartjs.org/">chartjs.org</a></td></tr>
+                <tr><td>PHPMailer 7.1.1</td><td>Sending the contact form and password reset emails</td><td>GNU LGPL 2.1 (<code>backend/api/phpmailer/LICENSE</code>)</td><td><a href="https://github.com/PHPMailer/PHPMailer">github.com/PHPMailer/PHPMailer</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="legal-section">
+          <h2 class="legal-heading" id="fonts">2. Fonts</h2>
+          <div class="legal-table-wrap">
+            <table class="legal-table credits-table">
+              <caption class="visually-hidden">Fonts</caption>
+              <thead><tr><th scope="col">Font</th><th scope="col">Licence</th><th scope="col">Source</th></tr></thead>
+              <tbody>
+                <tr><td>Bebas Neue</td><td>SIL Open Font License 1.1, © 2010 Dharma Type (<code>vendor/fonts/OFL-bebasneue.txt</code>)</td><td><a href="https://fonts.google.com/specimen/Bebas+Neue">Google Fonts</a></td></tr>
+                <tr><td>DM Sans</td><td>SIL Open Font License 1.1, © The DM Sans Project Authors (<code>vendor/fonts/OFL-dmsans.txt</code>)</td><td><a href="https://fonts.google.com/specimen/DM+Sans">Google Fonts</a></td></tr>
+                <tr><td>Space Mono</td><td>SIL Open Font License 1.1, © The Space Mono Project Authors (<code>vendor/fonts/OFL-spacemono.txt</code>)</td><td><a href="https://fonts.google.com/specimen/Space+Mono">Google Fonts</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The font files were downloaded once from Google Fonts and are served from FitTrack's own server.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2 class="legal-heading" id="services">3. Services</h2>
+          <ul class="legal-list">
+            <li><strong>NVIDIA NIM</strong> (NVIDIA Corporation) runs the AI model behind the AI Trainer, through the NVIDIA API at <a href="https://build.nvidia.com/">build.nvidia.com</a>. It is used under NVIDIA's terms of service. Data is only sent after your consent; see the <a href="privacy.html#ai-trainer">Privacy Policy</a>.</li>
+            <li><strong>Gmail</strong> (Google) delivers FitTrack's emails over SMTP.</li>
+          </ul>
+        </div>
+
+        <div class="legal-section">
+          <h2 class="legal-heading" id="photos">4. Photos</h2>
+          <p>All photos come from <a href="https://unsplash.com/">Unsplash</a> and are used under the <a href="https://unsplash.com/license">Unsplash License</a>: they can be used for free, also commercially, without permission. Credit is not required but appreciated. The photos may not be sold without changes or used to build a competing photo service. Each file is listed with its original Unsplash address.</p>
+          <div class="legal-table-wrap">
+            <table class="legal-table credits-table">
+              <caption class="visually-hidden">Photos and their sources</caption>
+              <thead><tr><th scope="col">File</th><th scope="col">Source</th><th scope="col">Photographer</th><th scope="col">Used on</th></tr></thead>
+              <tbody>
+                <tr><td><code>images/photos/unsplash-1434682881908-b43d0467b798.jpg</code></td><td><a href="https://images.unsplash.com/photo-1434682881908-b43d0467b798">images.unsplash.com/photo-1434682881908-b43d0467b798</a></td><td>Named on the source page</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1461896836934-ffe607ba8211.jpg</code></td><td><a href="https://images.unsplash.com/photo-1461896836934-ffe607ba8211">images.unsplash.com/photo-1461896836934-ffe607ba8211</a></td><td>Braden Collum</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1476480862126-209bfaa8edc8.jpg</code></td><td><a href="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8">images.unsplash.com/photo-1476480862126-209bfaa8edc8</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1507398941214-572c25f4b1dc.jpg</code></td><td><a href="https://images.unsplash.com/photo-1507398941214-572c25f4b1dc">images.unsplash.com/photo-1507398941214-572c25f4b1dc</a></td><td>Named on the source page</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1514994667787-b48ca37155f0.jpg</code></td><td><a href="https://images.unsplash.com/photo-1514994667787-b48ca37155f0">images.unsplash.com/photo-1514994667787-b48ca37155f0</a></td><td>Element5 Digital</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1517836357463-d25dfeac3438.jpg</code></td><td><a href="https://images.unsplash.com/photo-1517836357463-d25dfeac3438">images.unsplash.com/photo-1517836357463-d25dfeac3438</a></td><td>Named on the source page</td><td>About page, 2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1517838277536-f5f99be501cd.jpg</code></td><td><a href="https://images.unsplash.com/photo-1517838277536-f5f99be501cd">images.unsplash.com/photo-1517838277536-f5f99be501cd</a></td><td>Named on the source page</td><td>3 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1517963879433-6ad2b056d712.jpg</code></td><td><a href="https://images.unsplash.com/photo-1517963879433-6ad2b056d712">images.unsplash.com/photo-1517963879433-6ad2b056d712</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1518611012118-696072aa579a.jpg</code></td><td><a href="https://images.unsplash.com/photo-1518611012118-696072aa579a">images.unsplash.com/photo-1518611012118-696072aa579a</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1526506118085-60ce8714f8c5.jpg</code></td><td><a href="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5">images.unsplash.com/photo-1526506118085-60ce8714f8c5</a></td><td>Named on the source page</td><td>About page, 6 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1530549387789-4c1017266635.jpg</code></td><td><a href="https://images.unsplash.com/photo-1530549387789-4c1017266635">images.unsplash.com/photo-1530549387789-4c1017266635</a></td><td>Named on the source page</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1532029837206-abbe2b7620e3.jpg</code></td><td><a href="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3">images.unsplash.com/photo-1532029837206-abbe2b7620e3</a></td><td>Named on the source page</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1533681904393-9ab6eee7e408.jpg</code></td><td><a href="https://images.unsplash.com/photo-1533681904393-9ab6eee7e408">images.unsplash.com/photo-1533681904393-9ab6eee7e408</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1534367507873-d2d7e24c797f.jpg</code></td><td><a href="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f">images.unsplash.com/photo-1534367507873-d2d7e24c797f</a></td><td>Named on the source page</td><td>3 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1534368959876-26bf04f2c947.jpg</code></td><td><a href="https://images.unsplash.com/photo-1534368959876-26bf04f2c947">images.unsplash.com/photo-1534368959876-26bf04f2c947</a></td><td>Named on the source page</td><td>4 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1534438327276-14e5300c3a48.jpg</code></td><td><a href="https://images.unsplash.com/photo-1534438327276-14e5300c3a48">images.unsplash.com/photo-1534438327276-14e5300c3a48</a></td><td>Named on the source page</td><td>About page, 3 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1540497077202-7c8a3999166f.jpg</code></td><td><a href="https://images.unsplash.com/photo-1540497077202-7c8a3999166f">images.unsplash.com/photo-1540497077202-7c8a3999166f</a></td><td>Named on the source page</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1541534741688-6078c6bfb5c5.jpg</code></td><td><a href="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5">images.unsplash.com/photo-1541534741688-6078c6bfb5c5</a></td><td>Named on the source page</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1541600383005-565c949cf777.jpg</code></td><td><a href="https://images.unsplash.com/photo-1541600383005-565c949cf777">images.unsplash.com/photo-1541600383005-565c949cf777</a></td><td>Alora Griffiths</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1544216717-3bbf52512659.jpg</code></td><td><a href="https://images.unsplash.com/photo-1544216717-3bbf52512659">images.unsplash.com/photo-1544216717-3bbf52512659</a></td><td>Named on the source page</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1544367567-0f2fcb009e0b.jpg</code></td><td><a href="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b">images.unsplash.com/photo-1544367567-0f2fcb009e0b</a></td><td>Named on the source page</td><td>3 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1546483875-ad9014c88eba.jpg</code></td><td><a href="https://images.unsplash.com/photo-1546483875-ad9014c88eba">images.unsplash.com/photo-1546483875-ad9014c88eba</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1549476464-37392f717541.jpg</code></td><td><a href="https://images.unsplash.com/photo-1549476464-37392f717541">images.unsplash.com/photo-1549476464-37392f717541</a></td><td>Named on the source page</td><td>5 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1550345332-09e3ac987658.jpg</code></td><td><a href="https://images.unsplash.com/photo-1550345332-09e3ac987658">images.unsplash.com/photo-1550345332-09e3ac987658</a></td><td>Named on the source page</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1552674605-db6ffd4facb5.jpg</code></td><td><a href="https://images.unsplash.com/photo-1552674605-db6ffd4facb5">images.unsplash.com/photo-1552674605-db6ffd4facb5</a></td><td>Named on the source page</td><td>3 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1565122744328-de4388588c1f.jpg</code></td><td><a href="https://images.unsplash.com/photo-1565122744328-de4388588c1f">images.unsplash.com/photo-1565122744328-de4388588c1f</a></td><td>Leonardo Neckel</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1566241440091-ec10de8db2e1.jpg</code></td><td><a href="https://images.unsplash.com/photo-1566241440091-ec10de8db2e1">images.unsplash.com/photo-1566241440091-ec10de8db2e1</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1571019613454-1cb2f99b2d8b.jpg</code></td><td><a href="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b">images.unsplash.com/photo-1571019613454-1cb2f99b2d8b</a></td><td>Named on the source page</td><td>4 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1571019613576-2b22c76fd955.jpg</code></td><td><a href="https://images.unsplash.com/photo-1571019613576-2b22c76fd955">images.unsplash.com/photo-1571019613576-2b22c76fd955</a></td><td>Jonathan Borba</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1571019614242-c5c5dee9f50b.jpg</code></td><td><a href="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b">images.unsplash.com/photo-1571019614242-c5c5dee9f50b</a></td><td>Named on the source page</td><td>About page, 2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1574680096145-d05b474e2155.jpg</code></td><td><a href="https://images.unsplash.com/photo-1574680096145-d05b474e2155">images.unsplash.com/photo-1574680096145-d05b474e2155</a></td><td>Named on the source page</td><td>3 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1574680178050-55c6a6a96e0a.jpg</code></td><td><a href="https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a">images.unsplash.com/photo-1574680178050-55c6a6a96e0a</a></td><td>Named on the source page</td><td>3 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1576678927484-cc907957088c.jpg</code></td><td><a href="https://images.unsplash.com/photo-1576678927484-cc907957088c">images.unsplash.com/photo-1576678927484-cc907957088c</a></td><td>Named on the source page</td><td>3 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1577221084712-45b0445d2b00.jpg</code></td><td><a href="https://images.unsplash.com/photo-1577221084712-45b0445d2b00">images.unsplash.com/photo-1577221084712-45b0445d2b00</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1581009137042-c552e485697a.jpg</code></td><td><a href="https://images.unsplash.com/photo-1581009137042-c552e485697a">images.unsplash.com/photo-1581009137042-c552e485697a</a></td><td>Named on the source page</td><td>About page, 2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1581009146145-b5ef050c2e1e.jpg</code></td><td><a href="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e">images.unsplash.com/photo-1581009146145-b5ef050c2e1e</a></td><td>Named on the source page</td><td>About page, 1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1582760415711-2348c74f717e.jpg</code></td><td><a href="https://images.unsplash.com/photo-1582760415711-2348c74f717e">images.unsplash.com/photo-1582760415711-2348c74f717e</a></td><td>LOGAN WEAVER</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1583454110551-21f2fa2afe61.jpg</code></td><td><a href="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61">images.unsplash.com/photo-1583454110551-21f2fa2afe61</a></td><td>Named on the source page</td><td>4 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1583454155184-870a1f63aebc.jpg</code></td><td><a href="https://images.unsplash.com/photo-1583454155184-870a1f63aebc">images.unsplash.com/photo-1583454155184-870a1f63aebc</a></td><td>Named on the source page</td><td>4 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1584466977773-e625c37cdd50.jpg</code></td><td><a href="https://images.unsplash.com/photo-1584466977773-e625c37cdd50">images.unsplash.com/photo-1584466977773-e625c37cdd50</a></td><td>Named on the source page</td><td>4 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1588600878108-578307a3cc9d.jpg</code></td><td><a href="https://images.unsplash.com/photo-1588600878108-578307a3cc9d">images.unsplash.com/photo-1588600878108-578307a3cc9d</a></td><td>Named on the source page</td><td>3 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1590487988256-9ed24133863e.jpg</code></td><td><a href="https://images.unsplash.com/photo-1590487988256-9ed24133863e">images.unsplash.com/photo-1590487988256-9ed24133863e</a></td><td>Named on the source page</td><td>3 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1593079831268-3381b0db4a77.jpg</code></td><td><a href="https://images.unsplash.com/photo-1593079831268-3381b0db4a77">images.unsplash.com/photo-1593079831268-3381b0db4a77</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1594737626072-90dc274bc2bd.jpg</code></td><td><a href="https://images.unsplash.com/photo-1594737626072-90dc274bc2bd">images.unsplash.com/photo-1594737626072-90dc274bc2bd</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1597452485683-0e0bde820f87.jpg</code></td><td><a href="https://images.unsplash.com/photo-1597452485683-0e0bde820f87">images.unsplash.com/photo-1597452485683-0e0bde820f87</a></td><td>Gordon Cowie</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1598575522694-d55ada5e48f4.jpg</code></td><td><a href="https://images.unsplash.com/photo-1598575522694-d55ada5e48f4">images.unsplash.com/photo-1598575522694-d55ada5e48f4</a></td><td>Gordon Cowie</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1598971457999-ca4ef48a9a71.jpg</code></td><td><a href="https://images.unsplash.com/photo-1598971457999-ca4ef48a9a71">images.unsplash.com/photo-1598971457999-ca4ef48a9a71</a></td><td>Named on the source page</td><td>7 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1599058917212-d750089bc07e.jpg</code></td><td><a href="https://images.unsplash.com/photo-1599058917212-d750089bc07e">images.unsplash.com/photo-1599058917212-d750089bc07e</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1599058918144-1ffabb6ab9a0.jpg</code></td><td><a href="https://images.unsplash.com/photo-1599058918144-1ffabb6ab9a0">images.unsplash.com/photo-1599058918144-1ffabb6ab9a0</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1599058945522-28d584b6f0ff.jpg</code></td><td><a href="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff">images.unsplash.com/photo-1599058945522-28d584b6f0ff</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1601422407692-ec4eeec1d9b3.jpg</code></td><td><a href="https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3">images.unsplash.com/photo-1601422407692-ec4eeec1d9b3</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1605296867304-46d5465a13f1.jpg</code></td><td><a href="https://images.unsplash.com/photo-1605296867304-46d5465a13f1">images.unsplash.com/photo-1605296867304-46d5465a13f1</a></td><td>Named on the source page</td><td>5 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1606889464198-fcb18894cf50.jpg</code></td><td><a href="https://images.unsplash.com/photo-1606889464198-fcb18894cf50">images.unsplash.com/photo-1606889464198-fcb18894cf50</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1607962837359-5e7e89f86776.jpg</code></td><td><a href="https://images.unsplash.com/photo-1607962837359-5e7e89f86776">images.unsplash.com/photo-1607962837359-5e7e89f86776</a></td><td>Named on the source page</td><td>5 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1616803689943-5601631c7fec.jpg</code></td><td><a href="https://images.unsplash.com/photo-1616803689943-5601631c7fec">images.unsplash.com/photo-1616803689943-5601631c7fec</a></td><td>Named on the source page</td><td>4 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1617952236317-0bd127407984.jpg</code></td><td><a href="https://images.unsplash.com/photo-1617952236317-0bd127407984">images.unsplash.com/photo-1617952236317-0bd127407984</a></td><td>Named on the source page</td><td>2 exercise cards</td></tr>
+                <tr><td><code>images/photos/unsplash-1638820878820-b0196527e309.jpg</code></td><td><a href="https://images.unsplash.com/photo-1638820878820-b0196527e309">images.unsplash.com/photo-1638820878820-b0196527e309</a></td><td>Monika Kab</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1639653817478-5f93a0e6b711.jpg</code></td><td><a href="https://images.unsplash.com/photo-1639653817478-5f93a0e6b711">images.unsplash.com/photo-1639653817478-5f93a0e6b711</a></td><td>Marvin Cors</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1681040517791-aba993f05b2b.jpg</code></td><td><a href="https://images.unsplash.com/photo-1681040517791-aba993f05b2b">images.unsplash.com/photo-1681040517791-aba993f05b2b</a></td><td>Bandan Mohammed</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1681040586235-a5d7831cb961.jpg</code></td><td><a href="https://images.unsplash.com/photo-1681040586235-a5d7831cb961">images.unsplash.com/photo-1681040586235-a5d7831cb961</a></td><td>Bandan Mohammed</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1688521010779-5a04998b6d1d.jpg</code></td><td><a href="https://images.unsplash.com/photo-1688521010779-5a04998b6d1d">images.unsplash.com/photo-1688521010779-5a04998b6d1d</a></td><td>yousef samuil</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1695835805851-33a445101b3e.jpg</code></td><td><a href="https://images.unsplash.com/photo-1695835805851-33a445101b3e">images.unsplash.com/photo-1695835805851-33a445101b3e</a></td><td>Shoham Avisrur</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1704223523328-a822b65c6e1b.jpg</code></td><td><a href="https://images.unsplash.com/photo-1704223523328-a822b65c6e1b">images.unsplash.com/photo-1704223523328-a822b65c6e1b</a></td><td>Samuel Girven</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1731341400836-baaa5535b8d5.jpg</code></td><td><a href="https://images.unsplash.com/photo-1731341400836-baaa5535b8d5">images.unsplash.com/photo-1731341400836-baaa5535b8d5</a></td><td>Gard Pro</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1734980339702-4011de15597f.jpg</code></td><td><a href="https://images.unsplash.com/photo-1734980339702-4011de15597f">images.unsplash.com/photo-1734980339702-4011de15597f</a></td><td>Matias Eduardo</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1767404890859-73752f06716c.jpg</code></td><td><a href="https://images.unsplash.com/photo-1767404890859-73752f06716c">images.unsplash.com/photo-1767404890859-73752f06716c</a></td><td>Russell Moore</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1767611126399-830f9e6ee0d8.jpg</code></td><td><a href="https://images.unsplash.com/photo-1767611126399-830f9e6ee0d8">images.unsplash.com/photo-1767611126399-830f9e6ee0d8</a></td><td>Margaret Young</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1770026136375-9b9d038300e1.jpg</code></td><td><a href="https://images.unsplash.com/photo-1770026136375-9b9d038300e1">images.unsplash.com/photo-1770026136375-9b9d038300e1</a></td><td>Rodrigo Rodrigues</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1772450014091-84b209abfa70.jpg</code></td><td><a href="https://images.unsplash.com/photo-1772450014091-84b209abfa70">images.unsplash.com/photo-1772450014091-84b209abfa70</a></td><td>Rodrigo Rodrigues</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1772450014622-1c209d012c2e.jpg</code></td><td><a href="https://images.unsplash.com/photo-1772450014622-1c209d012c2e">images.unsplash.com/photo-1772450014622-1c209d012c2e</a></td><td>Rodrigo Rodrigues</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1781191063125-5595e4e960a5.jpg</code></td><td><a href="https://images.unsplash.com/photo-1781191063125-5595e4e960a5">images.unsplash.com/photo-1781191063125-5595e4e960a5</a></td><td>GALINA BOGDANOVA</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1784819482937-a2404ae0f61e.jpg</code></td><td><a href="https://images.unsplash.com/photo-1784819482937-a2404ae0f61e">images.unsplash.com/photo-1784819482937-a2404ae0f61e</a></td><td>GALINA BOGDANOVA</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1784819482953-ba00740ff14e.jpg</code></td><td><a href="https://images.unsplash.com/photo-1784819482953-ba00740ff14e">images.unsplash.com/photo-1784819482953-ba00740ff14e</a></td><td>GALINA BOGDANOVA</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1784819482955-e6a9523fe80d.jpg</code></td><td><a href="https://images.unsplash.com/photo-1784819482955-e6a9523fe80d">images.unsplash.com/photo-1784819482955-e6a9523fe80d</a></td><td>GALINA BOGDANOVA</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1785781048917-d8aabe69d069.jpg</code></td><td><a href="https://images.unsplash.com/photo-1785781048917-d8aabe69d069">images.unsplash.com/photo-1785781048917-d8aabe69d069</a></td><td>Ken Mathiasen</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1790094180750-188588292d9b.jpg</code></td><td><a href="https://images.unsplash.com/photo-1790094180750-188588292d9b">images.unsplash.com/photo-1790094180750-188588292d9b</a></td><td>Stefan Vibes</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1790094180961-8396479c6542.jpg</code></td><td><a href="https://images.unsplash.com/photo-1790094180961-8396479c6542">images.unsplash.com/photo-1790094180961-8396479c6542</a></td><td>Stefan Vibes</td><td>1 exercise card</td></tr>
+                <tr><td><code>images/photos/unsplash-1790697497967-f65a9d447e00.jpg</code></td><td><a href="https://images.unsplash.com/photo-1790697497967-f65a9d447e00">images.unsplash.com/photo-1790697497967-f65a9d447e00</a></td><td>Ramy Mamdouh</td><td>1 exercise card</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="legal-section">
+          <h2 class="legal-heading" id="other">5. Other</h2>
+          <ul class="legal-list">
+            <li><strong>Emoji</strong> (for example 💪 🎯) are normal text characters. Your device draws them with its own emoji font, so FitTrack does not include any emoji images.</li>
+            <li>The muscle diagrams for exercises are made from one body drawing (<code>images/body-map-blank.png</code>) by a FitTrack script that colours in the muscles.</li>
+            <li>The FitTrack code and design were made for this school project.</li>
+          </ul>
+        </div>
+
+        <div class="legal-section">
+          <h2 class="legal-heading" id="report">6. Something missing?</h2>
+          <p>If you own something used on FitTrack and it is not credited correctly, write to <a href="mailto:diari.gaming2556@gmail.com">diari.gaming2556@gmail.com</a> and we will fix the credit or remove it.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="ft-footer-inner">
+        <div class="ft-footer-brand-col">
+          <div class="ft-footer-logo">Fit<span>Track</span></div>
+          <p class="ft-footer-tagline">Your personal fitness companion. Track goals, monitor progress, and unlock your peak performance.</p>
+        </div>
+        <div class="ft-footer-nav-cols">
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Product</div>
+            <a class="ft-footer-link" href="exercises.html">Exercises</a>
+            <a class="ft-footer-link" href="goals.html">Goals</a>
+            <a class="ft-footer-link" href="bmi.html">BMI Calculator</a>
+            <a class="ft-footer-link" href="ai.html">AI Trainer</a>
+            <a class="ft-footer-link" href="progress.html">Progress</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Plans</div>
+            <a class="ft-footer-link" href="pricing.html">Pricing</a>
+            <a class="ft-footer-link" href="signup.html">Get Started</a>
+            <a class="ft-footer-link" href="login.html">Log In</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Company</div>
+            <a class="ft-footer-link" href="about.html">About Us</a>
+            <a class="ft-footer-link" href="contact.html">Contact Us</a>
+            <a class="ft-footer-link" href="settings.html">Settings</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Legal</div>
+            <a class="ft-footer-link" href="privacy.html">Privacy Policy</a>
+            <a class="ft-footer-link" href="terms.html">Terms &amp; Conditions</a>
+            <a class="ft-footer-link" href="cookies.html">Cookie Notice</a>
+            <a class="ft-footer-link" href="credits.html">Credits</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-footer-bottom">
+        <span class="ft-footer-copy">&copy; 2026 FitTrack &middot; a school project &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>

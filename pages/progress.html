@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress — FitTrack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="ft-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="exercises.html">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+          <li class="nav-item" id="bmiNavItem"><a class="nav-link" href="bmi.html">BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="ai.html">AI Trainer</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link active" href="progress.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="nav-auth-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="progress-page">
+    <div class="container">
+
+      <div class="progress-header">
+        <div>
+          <div class="section-label">Body Tracking</div>
+          <h1 class="progress-title">Your Progress</h1>
+          <div class="progress-sub">Log your weight and see how it changes over time.</div>
+        </div>
+        <a href="settings.html?tab=metrics" class="btn-outline-pear" style="padding:0.6rem 1.4rem;font-size:0.82rem;text-decoration:none;white-space:nowrap;"><span aria-hidden="true">⚙</span> Update Metrics</a>
+      </div>
+      <aside class="ft-notice" aria-label="Health notice"><span class="ft-notice-icon" aria-hidden="true">⚠️</span><p class="mb-0"><strong>Health notice:</strong> FitTrack gives general information only, not medical advice. Talk to a doctor before you start a new training programme, especially if you have a health condition, an injury or are pregnant. Stop straight away if you feel pain, dizziness or shortness of breath. Weight naturally changes from day to day; look at the trend over weeks rather than single weigh-ins.</p></aside>
+
+      <!-- Stats row -->
+      <div class="progress-stats-row" id="statsRow">
+        <div class="progress-stat-card">
+          <div class="progress-stat-num" id="statCurrent">—</div>
+          <div class="progress-stat-label">Current Weight</div>
+          <div class="progress-stat-delta neutral" id="statDelta">No data yet</div>
+        </div>
+        <div class="progress-stat-card">
+          <div class="progress-stat-num" id="statStart">—</div>
+          <div class="progress-stat-label">Starting Weight</div>
+          <div class="progress-stat-delta neutral" id="statStartDate">—</div>
+        </div>
+        <div class="progress-stat-card">
+          <div class="progress-stat-num" id="statChange">—</div>
+          <div class="progress-stat-label">Total Change</div>
+          <div class="progress-stat-delta neutral" id="statChangeDir">—</div>
+        </div>
+        <div class="progress-stat-card">
+          <div class="progress-stat-num" id="statEntries">0</div>
+          <div class="progress-stat-label">Log Entries</div>
+          <div class="progress-stat-delta neutral" id="statBmi">—</div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+
+          <!-- Weight Chart -->
+          <div class="progress-chart-card">
+            <div class="progress-chart-header">
+              <h2 class="progress-chart-title" id="weightChartTitle">Weight Over Time</h2>
+              <div class="progress-range-btns" role="group" aria-label="Time range">
+                <button type="button" class="progress-range-btn active" data-range="all" aria-pressed="true">All</button>
+                <button type="button" class="progress-range-btn" data-range="90" aria-pressed="false"><span aria-hidden="true">90d</span><span class="visually-hidden">Last 90 days</span></button>
+                <button type="button" class="progress-range-btn" data-range="30" aria-pressed="false"><span aria-hidden="true">30d</span><span class="visually-hidden">Last 30 days</span></button>
+                <button type="button" class="progress-range-btn" data-range="7" aria-pressed="false"><span aria-hidden="true">7d</span><span class="visually-hidden">Last 7 days</span></button>
+              </div>
+            </div>
+            <div class="progress-chart-wrap">
+              <canvas id="weightChart" role="img" aria-labelledby="weightChartTitle" aria-describedby="weightChartSummary"></canvas>
+              <div class="progress-no-data" id="weightNoData" style="display:none;">
+                <span style="font-size:2rem;" aria-hidden="true">📉</span>
+                <span>No entries yet. Log your first weigh-in below.</span>
+              </div>
+            </div>
+            <p class="chart-summary" id="weightChartSummary"></p>
+            <details class="chart-alt" id="weightChartAlt" hidden>
+              <summary>Show the chart data as a table</summary>
+              <table>
+                <caption class="visually-hidden">Weight entries in the selected time range</caption>
+                <thead><tr><th scope="col">Date</th><th scope="col">Weight</th></tr></thead>
+                <tbody id="weightChartTable"></tbody>
+              </table>
+            </details>
+          </div>
+
+          <!-- BMI Chart -->
+          <div class="progress-chart-card">
+            <div class="progress-chart-header">
+              <h2 class="progress-chart-title" id="bmiChartTitle">BMI Trend</h2>
+              <div style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--laurel);letter-spacing:0.08em;">Requires height in settings</div>
+            </div>
+            <div class="progress-chart-wrap">
+              <canvas id="bmiChart" role="img" aria-labelledby="bmiChartTitle" aria-describedby="bmiChartSummary"></canvas>
+              <div class="progress-no-data" id="bmiNoData" style="display:none;">
+                <span style="font-size:2rem;" aria-hidden="true">⚖️</span>
+                <span>Set your height in <a href="settings.html?tab=metrics" style="color:var(--pear);">Settings</a> to track BMI.</span>
+              </div>
+            </div>
+            <p class="chart-summary" id="bmiChartSummary"></p>
+            <details class="chart-alt" id="bmiChartAlt" hidden>
+              <summary>Show the chart data as a table</summary>
+              <table>
+                <caption class="visually-hidden">BMI per entry in the selected time range</caption>
+                <thead><tr><th scope="col">Date</th><th scope="col">BMI</th></tr></thead>
+                <tbody id="bmiChartTable"></tbody>
+              </table>
+            </details>
+          </div>
+
+        </div>
+        <div class="col-lg-4">
+
+          <!-- Log Entry Form -->
+          <div class="progress-log-card">
+            <div class="progress-log-header">
+              <h2 class="progress-log-title">Log Weigh-In</h2>
+            </div>
+            <div style="margin-bottom:0.75rem;">
+              <label class="progress-log-label" for="logDate">Date</label>
+              <input type="date" id="logDate" class="progress-log-input" />
+            </div>
+            <div style="margin-bottom:0.75rem;">
+              <label class="progress-log-label" for="logWeight">Weight</label>
+              <div style="display:flex;gap:0.5rem;">
+                <input type="number" id="logWeight" class="progress-log-input" placeholder="e.g. 75" min="30" max="300" step="0.1" style="flex:1;" />
+                <select id="logUnit" class="progress-log-input" style="width:70px;padding:0.6rem 0.4rem;" aria-label="Weight unit">
+                  <option value="kg">kg</option>
+                  <option value="lbs">lbs</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:1rem;">
+              <label class="progress-log-label" for="logNote">Note <span style="color:var(--laurel);font-size:0.65rem;">(optional)</span></label>
+              <input type="text" id="logNote" class="progress-log-input" placeholder="e.g. Post-holiday, feeling great" maxlength="60" />
+            </div>
+            <button type="button" class="btn-pear" id="logAddBtn" style="width:100%;padding:0.65rem;font-size:0.85rem;">+ Add Entry</button>
+          </div>
+
+          <!-- Goal weight card -->
+          <div class="progress-log-card" style="margin-top:1rem;">
+            <div class="progress-log-header">
+              <h2 class="progress-log-title"><label for="goalWeight" style="margin:0;">Goal Weight (kg)</label></h2>
+            </div>
+            <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">
+              <input type="number" id="goalWeight" class="progress-log-input" placeholder="Target kg" min="30" max="300" step="0.1" style="flex:1;" />
+              <button type="button" class="btn-pear" id="goalSaveBtn" style="padding:0.55rem 1rem;font-size:0.8rem;white-space:nowrap;">Set</button>
+            </div>
+            <div id="goalStatus" role="status" style="font-size:0.8rem;color:var(--laurel);line-height:1.5;"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Log history -->
+      <div class="progress-log-card" style="margin-top:1.5rem;">
+        <div class="progress-log-header">
+          <h2 class="progress-log-title">History</h2>
+          <button type="button" id="clearAllBtn" style="background:none;border:none;color:var(--laurel);font-size:0.72rem;font-family:'Space Mono',monospace;cursor:pointer;letter-spacing:0.06em;text-decoration:underline;">CLEAR ALL<span class="visually-hidden"> entries</span></button>
+        </div>
+        <div id="logEntries">
+          <div class="progress-empty-state">
+            <div class="progress-empty-icon" aria-hidden="true">📋</div>
+            <div class="progress-empty-text">No entries yet.<br>Log your first weigh-in above to start tracking.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="ft-footer-inner">
+        <div class="ft-footer-brand-col">
+          <div class="ft-footer-logo">Fit<span>Track</span></div>
+          <p class="ft-footer-tagline">Your personal fitness companion. Track goals, monitor progress, and unlock your peak performance.</p>
+        </div>
+        <div class="ft-footer-nav-cols">
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Product</div>
+            <a class="ft-footer-link" href="exercises.html">Exercises</a>
+            <a class="ft-footer-link" href="goals.html">Goals</a>
+            <a class="ft-footer-link" href="bmi.html">BMI Calculator</a>
+            <a class="ft-footer-link" href="ai.html">AI Trainer</a>
+            <a class="ft-footer-link" href="progress.html">Progress</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Plans</div>
+            <a class="ft-footer-link" href="pricing.html">Pricing</a>
+            <a class="ft-footer-link" href="signup.html">Get Started</a>
+            <a class="ft-footer-link" href="login.html">Log In</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Company</div>
+            <a class="ft-footer-link" href="about.html">About Us</a>
+            <a class="ft-footer-link" href="contact.html">Contact Us</a>
+            <a class="ft-footer-link" href="settings.html">Settings</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Legal</div>
+            <a class="ft-footer-link" href="privacy.html">Privacy Policy</a>
+            <a class="ft-footer-link" href="terms.html">Terms &amp; Conditions</a>
+            <a class="ft-footer-link" href="cookies.html">Cookie Notice</a>
+            <a class="ft-footer-link" href="credits.html">Credits</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-footer-bottom">
+        <span class="ft-footer-copy">&copy; 2026 FitTrack &middot; a school project &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../vendor/chartjs/chart.umd.min.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script>
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!isLoggedIn()) { 
+        applyLockedBlur('.progress-page .container', 'LOG IN TO TRACK PROGRESS', 'Create a free account or log in to track your weight.', 'Log In', 'login.html');
+        return; 
+      }
+
+      // Fresh copy of the user from the server (body metrics + goal weight live in the database)
+      const u = (await refreshCurrentUser()) || getUser();
+      if (!u) return;
+      const m = u.metrics || {};          // height for BMI comes from Settings → Body Metrics
+
+      // ── Units: entries keep the unit they were logged in; charts/stats show one unit ──
+      const LBS_PER_KG = 2.20462;
+      const toKg = e => e.unit === 'lbs' ? e.weight / LBS_PER_KG : e.weight;
+      const round1 = n => Math.round(n * 10) / 10;
+      const displayUnit = () => document.getElementById('logUnit').value === 'lbs' ? 'lbs' : 'kg';
+      const shown = e => round1(displayUnit() === 'lbs' ? toKg(e) * LBS_PER_KG : toKg(e));
+      // ── Data helpers ──────────────────────────────────
+      let allEntries = [];
+
+      async function loadEntries() {
+        try {
+          const res = await fetch('../backend/api/progress.php', { credentials: 'include' });
+          const data = await res.json();
+          allEntries = data.entries || [];
+          // Oldest first (the server already sorts by date)
+          allEntries.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+        } catch (err) {
+          console.error(err);
+          allEntries = [];
+        }
+      }
+
+      function getEntries() {
+        return allEntries;
+      }
+
+      // ── One-time move of old localStorage progress into the database ──
+      // (older versions of FitTrack kept progress only in this browser)
+      // YYYY-MM-DD in the user's own timezone (toISOString() would give the UTC date)
+      function localDateStr(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      async function migrateLocalProgress() {
+        const oldKey = 'ft_progress_' + u.id;
+        const raw = localStorage.getItem(oldKey);
+        if (raw) {
+          try {
+            const items = JSON.parse(raw);
+            if (Array.isArray(items) && items.length) {
+              const res = await fetch('../backend/api/progress.php?action=import', {
+                method: 'POST', credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ entries: items.map(e => ({ date: e.date, weight: e.weight, unit: e.unit, notes: e.notes ?? e.note })) })
+              });
+              const data = await res.json();
+              if (data.success) {
+                localStorage.removeItem(oldKey);
+                if (data.imported) showToast(`${data.imported} saved entr${data.imported === 1 ? 'y was' : 'ies were'} moved to your account.`, 'success');
+              }
+            } else {
+              localStorage.removeItem(oldKey);
+            }
+          } catch (e) { console.error('Progress migration failed:', e); }
+        }
+        // Old goal weight from localStorage → database (only if the account has none yet)
+        const oldGoalKey = 'ft_goal_weight_' + u.id;
+        const oldGoal = parseFloat(localStorage.getItem(oldGoalKey));
+        if (oldGoal && !u.goalWeight) {
+          const res = await fetch('../backend/api/auth.php?action=save_goal_weight', {
+            method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ goal_weight: oldGoal })
+          }).then(r => r.json()).catch(() => ({}));
+          if (res.success) { u.goalWeight = res.goal_weight; saveUser(u); }
+        }
+        localStorage.removeItem(oldGoalKey);
+      }
+
+      await migrateLocalProgress();
+      await loadEntries();
+      // Set today's date as default
+      const todayStr = localDateStr(new Date());
+      document.getElementById('logDate').value = todayStr;
+      document.getElementById('logDate').max = todayStr;
+
+      // Pre-fill unit from metrics
+      if (m.weightUnit) {
+        document.getElementById('logUnit').value = m.weightUnit;
+      }
+
+      // ── Goal weight (kg, saved in the database) ───────
+      let goalWeight = u.goalWeight || null;
+      if (goalWeight) document.getElementById('goalWeight').value = goalWeight;
+
+      document.getElementById('goalSaveBtn').addEventListener('click', async () => {
+        const g = parseFloat(document.getElementById('goalWeight').value);
+        const gIn = document.getElementById('goalWeight');
+        setFieldError(gIn, '');
+        if (!g || g < 20 || g > 400) { setFieldError(gIn, 'Enter a goal weight between 20 and 400 kg.'); gIn.focus(); return; }
+        try {
+          const res = await fetch('../backend/api/auth.php?action=save_goal_weight', {
+            method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ goal_weight: g })
+          });
+          const data = await res.json();
+          if (data.error) throw new Error(data.error);
+          goalWeight = data.goal_weight;
+          u.goalWeight = goalWeight; saveUser(u);
+          updateGoalStatus();
+          showToast('Goal weight saved!', 'success');
+        } catch (err) {
+          showToast(err.message || 'Could not save the goal weight.', 'error');
+        }
+      });
+
+      function updateGoalStatus() {
+        const entries = getEntries();
+        const goal    = goalWeight;
+        const el      = document.getElementById('goalStatus');
+        if (!goal) { el.textContent = 'Set a target weight above.'; return; }
+        if (entries.length === 0) { el.textContent = `Goal: ${goal} kg. Log your first entry to track progress.`; return; }
+        const latest = toKg(entries[entries.length - 1]); // compare in kg, whatever unit was logged
+        const diff   = (latest - goal).toFixed(1);
+        const abs    = Math.abs(diff);
+        if (Math.abs(diff) < 0.5) {
+          el.innerHTML = `<span style="color:var(--pear);"><span aria-hidden="true">🎯</span> You've hit your goal weight of ${goal} kg!</span>`;
+        } else if (diff > 0) {
+          el.textContent = `${abs} kg above your goal of ${goal} kg. Keep going!`;
+        } else {
+          el.textContent = `${abs} kg below your goal of ${goal} kg. Great work!`;
+        }
+      }
+
+      // ── Add entry ─────────────────────────────────────
+      document.getElementById('logAddBtn').addEventListener('click', async () => {
+        const date   = document.getElementById('logDate').value;
+        const weight = parseFloat(document.getElementById('logWeight').value);
+        const unit   = document.getElementById('logUnit').value;
+        const note   = document.getElementById('logNote').value.trim();
+
+        const [minW, maxW] = unit === 'lbs' ? [44, 880] : [20, 400];
+        const dIn = document.getElementById('logDate'), wIn = document.getElementById('logWeight');
+        setFieldError(dIn, ''); setFieldError(wIn, '');
+        let bad = null;
+        if (!date)                                { setFieldError(dIn, 'Choose a date.'); bad = bad || dIn; }
+        else if (date > localDateStr(new Date())) { setFieldError(dIn, 'The date cannot be in the future.'); bad = bad || dIn; }
+        if (!weight || weight < minW || weight > maxW) { setFieldError(wIn, `Enter a weight between ${minW} and ${maxW} ${unit}.`); bad = bad || wIn; }
+        if (bad) { bad.focus(); announce('Please correct the highlighted fields.', true); return; }
+
+        const addBtn = document.getElementById('logAddBtn');
+        const origText = addBtn.textContent;
+        addBtn.disabled = true; addBtn.textContent = 'Saving...';
+
+        try {
+          const res = await fetch('../backend/api/progress.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ date, weight, unit, notes: note })
+          });
+          const data = await res.json();
+          if (data.error) throw new Error(data.error);
+
+          showToast('Entry logged!', 'success');
+          document.getElementById('logWeight').value = '';
+          document.getElementById('logNote').value   = '';
+          await loadEntries();
+          render();
+        } catch (err) {
+          showToast(err.message || 'Error saving entry.', 'error');
+        } finally {
+          addBtn.disabled = false;
+          addBtn.textContent = origText;
+        }
+      });
+
+      // ── Delete entry ──────────────────────────────────
+      async function deleteEntry(idx) {
+        if (!confirm('Delete this entry?')) return;
+        const entryId = allEntries[idx].id;
+        try {
+          const res = await fetch(`../backend/api/progress.php?id=${entryId}`, { method: 'DELETE', credentials: 'include' });
+          const data = await res.json();
+          if (data.error) throw new Error(data.error);
+          
+          showToast('Entry deleted.', 'info');
+          await loadEntries();
+          render();
+        } catch (err) {
+          showToast(err.message || 'Error deleting entry', 'error');
+        }
+      }
+
+      // ── Clear all ─────────────────────────────────────
+      document.getElementById('clearAllBtn').addEventListener('click', async () => {
+        if (!confirm('Clear all progress entries? This cannot be undone.')) return;
+        try {
+          const res = await fetch('../backend/api/progress.php?all=1', { method: 'DELETE', credentials: 'include' });
+          const data = await res.json();
+          if (data.error) throw new Error(data.error);
+          await loadEntries();
+          render();
+          showToast('All entries cleared.', 'info');
+        } catch (err) {
+          showToast('Error clearing entries', 'error');
+        }
+      });
+
+      // ── Chart instances ───────────────────────────────
+      let weightChartInst = null;
+      let bmiChartInst    = null;
+      let activeRange     = 'all';
+
+      document.querySelectorAll('.progress-range-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.progress-range-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          activeRange = btn.dataset.range;
+          renderCharts(getEntries());
+        });
+      });
+
+      function filterByRange(entries) {
+        if (activeRange === 'all') return entries;
+        const days = parseInt(activeRange);
+        const cutoff = new Date();
+        cutoff.setDate(cutoff.getDate() - days);
+        const cutStr = localDateStr(cutoff);
+        return entries.filter(e => e.date >= cutStr);
+      }
+
+      // Colours come from the theme tokens so they keep enough contrast in light and dark mode
+      const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      const withAlpha = (hex, a) => {
+        const h = hex.replace('#', '');
+        if (h.length !== 6) return hex;
+        return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${a})`;
+      };
+      function themeColors() {
+        return { line: cssVar('--pear') || '#bcff00', bmi: cssVar('--info') || '#00d4ff', text: cssVar('--laurel') || '#96998c',
+                 over: cssVar('--bmi-over') || '#ffb74d', under: cssVar('--bmi-under') || '#4fc3f7' };
+      }
+      function fmtDate(iso) {
+        return new Date(iso + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+      function fillAlt(prefix, rows, summary) {
+        document.getElementById(prefix + 'ChartSummary').textContent = summary;
+        const det = document.getElementById(prefix + 'ChartAlt');
+        det.hidden = rows.length === 0;
+        document.getElementById(prefix + 'ChartTable').innerHTML = rows
+          .map(r => `<tr><td>${escapeHtml(r[0])}</td><td>${escapeHtml(String(r[1]))}</td></tr>`).join('');
+      }
+
+      const CHART_DEFAULTS = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: 'rgba(6,20,20,0.95)',
+            borderColor: 'rgba(188,255,0,0.3)',
+            borderWidth: 1,
+            titleColor: '#bcff00',
+            bodyColor: '#96998c',
+            padding: 10,
+            callbacks: {
+              label: ctx => ` ${ctx.parsed.y} ${ctx.dataset.unitLabel || ''}`
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#96998c', font: { family: "'Space Mono', monospace", size: 10 }, maxRotation: 0, maxTicksLimit: 8 },
+            grid:  { color: 'rgba(150,153,140,0.06)' },
+          },
+          y: {
+            ticks: { color: '#96998c', font: { family: "'Space Mono', monospace", size: 10 } },
+            grid:  { color: 'rgba(150,153,140,0.08)' },
+          }
+        }
+      };
+
+      function renderCharts(entries) {
+        const filtered = filterByRange(entries);
+        const C = themeColors();
+        CHART_DEFAULTS.scales.x.ticks.color = C.text;
+        CHART_DEFAULTS.scales.y.ticks.color = C.text;
+        const rangeText = activeRange === 'all' ? 'all time' : `the last ${activeRange} days`;
+
+        // Weight chart
+        const wCtx = document.getElementById('weightChart').getContext('2d');
+        if (filtered.length < 1) {
+          document.getElementById('weightChart').style.display = 'none';
+          document.getElementById('weightNoData').style.display = 'flex';
+          if (weightChartInst) { weightChartInst.destroy(); weightChartInst = null; }
+          fillAlt('weight', [], `No weight entries for ${rangeText}.`);
+        } else {
+          document.getElementById('weightChart').style.display = 'block';
+          document.getElementById('weightNoData').style.display = 'none';
+          const labels = filtered.map(e => e.date.slice(5));
+          const data   = filtered.map(shown);
+          const unit   = displayUnit();
+          const lo = Math.min(...data), hi = Math.max(...data);
+          fillAlt('weight', filtered.map((e, i) => [fmtDate(e.date), `${data[i]} ${unit}`]),
+            `Chart summary for ${rangeText}: ${data.length} entr${data.length === 1 ? 'y' : 'ies'}, from ${data[0]} ${unit} on ${fmtDate(filtered[0].date)} to ${data[data.length - 1]} ${unit} on ${fmtDate(filtered[filtered.length - 1].date)}. Lowest ${lo} ${unit}, highest ${hi} ${unit}.`);
+          if (weightChartInst) weightChartInst.destroy();
+          weightChartInst = new Chart(wCtx, {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [{
+                data,
+                borderColor: C.line,
+                backgroundColor: withAlpha(C.line, 0.08),
+                borderWidth: 2,
+                pointBackgroundColor: C.line,
+                pointRadius: data.length > 30 ? 2 : 4,
+                tension: 0.35,
+                fill: true,
+                unitLabel: unit
+              }]
+            },
+            options: {
+              ...CHART_DEFAULTS,
+              plugins: {
+                ...CHART_DEFAULTS.plugins,
+                tooltip: {
+                  ...CHART_DEFAULTS.plugins.tooltip,
+                  callbacks: { label: ctx => ` ${ctx.parsed.y} ${unit}` }
+                }
+              }
+            }
+          });
+        }
+
+        // BMI chart
+        const heightM = m.height ? (m.heightUnit === 'ft' ? m.height * 0.3048 : m.height / 100) : null;
+        const bCtx    = document.getElementById('bmiChart').getContext('2d');
+        if (!heightM || filtered.length < 1) {
+          document.getElementById('bmiChart').style.display = 'none';
+          document.getElementById('bmiNoData').style.display = 'flex';
+          if (bmiChartInst) { bmiChartInst.destroy(); bmiChartInst = null; }
+          fillAlt('bmi', [], heightM ? `No entries for ${rangeText}.` : 'No BMI chart: add your height in Settings first.');
+        } else {
+          document.getElementById('bmiChart').style.display = 'block';
+          document.getElementById('bmiNoData').style.display = 'none';
+          const labels  = filtered.map(e => e.date.slice(5));
+          const bmiData = filtered.map(e => round1(toKg(e) / (heightM * heightM)));
+          fillAlt('bmi', filtered.map((e, i) => [fmtDate(e.date), bmiData[i]]),
+            `Chart summary for ${rangeText}: BMI went from ${bmiData[0]} to ${bmiData[bmiData.length - 1]}. Dashed lines mark BMI 18.5 and 25, the edges of the healthy BMI range. BMI is only a rough estimate.`);
+          if (bmiChartInst) bmiChartInst.destroy();
+          bmiChartInst = new Chart(bCtx, {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [{
+                data: bmiData,
+                borderColor: C.bmi,
+                backgroundColor: withAlpha(C.bmi, 0.07),
+                borderWidth: 2,
+                pointBackgroundColor: C.bmi,
+                pointRadius: bmiData.length > 30 ? 2 : 4,
+                tension: 0.35,
+                fill: true
+              }, {
+                data: Array(labels.length).fill(25),
+                borderColor: C.over,
+                borderWidth: 1,
+                borderDash: [5, 5],
+                pointRadius: 0,
+                fill: false,
+                label: 'Overweight threshold'
+              }, {
+                data: Array(labels.length).fill(18.5),
+                borderColor: C.under,
+                borderWidth: 1,
+                borderDash: [5, 5],
+                pointRadius: 0,
+                fill: false,
+                label: 'Underweight threshold'
+              }]
+            },
+            options: {
+              ...CHART_DEFAULTS,
+              plugins: {
+                ...CHART_DEFAULTS.plugins,
+                tooltip: {
+                  ...CHART_DEFAULTS.plugins.tooltip,
+                  callbacks: { label: ctx => ctx.datasetIndex === 0 ? ` BMI ${ctx.parsed.y}` : '' }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      // ── Stats ─────────────────────────────────────────
+      function updateStats(entries) {
+        if (entries.length === 0) {
+          ['statCurrent','statStart','statChange','statBmi'].forEach(id => {
+            document.getElementById(id).textContent = '—';
+          });
+          document.getElementById('statEntries').textContent = '0';
+          document.getElementById('statDelta').textContent = 'No data yet';
+          document.getElementById('statDelta').className = 'progress-stat-delta neutral';
+          document.getElementById('statStartDate').textContent = '—';
+          document.getElementById('statChangeDir').textContent = '—';
+          return;
+        }
+
+        const first   = entries[0];
+        const last    = entries[entries.length - 1];
+        const unit    = displayUnit();
+        const change  = (shown(last) - shown(first)).toFixed(1);
+        const absChg  = Math.abs(change);
+        document.getElementById('statCurrent').textContent   = `${shown(last)} ${unit}`;
+        document.getElementById('statStart').textContent     = `${shown(first)} ${unit}`;
+        document.getElementById('statEntries').textContent   = entries.length;
+        document.getElementById('statChange').textContent    = `${change > 0 ? '+' : ''}${change} ${unit}`;
+        document.getElementById('statStartDate').textContent = first.date;
+
+        if (Math.abs(change) < 0.1) {
+          document.getElementById('statDelta').textContent   = 'No change';
+          document.getElementById('statDelta').className     = 'progress-stat-delta neutral';
+          document.getElementById('statChangeDir').textContent = 'Stable';
+        } else if (change < 0) {
+          document.getElementById('statDelta').textContent   = `▼ ${absChg} ${unit} lost`;
+          document.getElementById('statDelta').className     = 'progress-stat-delta down';
+          document.getElementById('statChangeDir').textContent = 'Lost weight';
+        } else {
+          document.getElementById('statDelta').textContent   = `▲ ${absChg} ${unit} gained`;
+          document.getElementById('statDelta').className     = 'progress-stat-delta up';
+          document.getElementById('statChangeDir').textContent = 'Gained weight';
+        }
+
+        // BMI in stat card
+        const heightM = m.height ? (m.heightUnit === 'ft' ? m.height * 0.3048 : m.height / 100) : null;
+        if (heightM) {
+          const bmi = (toKg(last) / (heightM * heightM)).toFixed(1);
+          document.getElementById('statBmi').textContent = `BMI: ${bmi}`;
+        } else {
+          document.getElementById('statBmi').textContent = 'Set height for BMI';
+        }
+      }
+
+      // ── Log history render ────────────────────────────
+      function renderHistory(entries) {
+        const el = document.getElementById('logEntries');
+        if (entries.length === 0) {
+          el.removeAttribute('role');
+          el.innerHTML = `
+            <div class="progress-empty-state">
+              <div class="progress-empty-icon" aria-hidden="true">📋</div>
+              <div class="progress-empty-text">No entries yet.<br>Log your first weigh-in above to start tracking.</div>
+            </div>`;
+          return;
+        }
+
+        const sorted = [...entries].reverse();
+        el.setAttribute('role', 'list');
+        el.innerHTML = sorted.map((e, ri) => {
+          const realIdx = entries.length - 1 - ri;
+          const prevIdx = realIdx - 1;
+          let delta = '';
+          if (prevIdx >= 0) {
+            const diff = (shown(e) - shown(entries[prevIdx])).toFixed(1);
+            if (Math.abs(diff) >= 0.1) {
+              const cls = diff < 0 ? 'down' : 'up';
+              const sym = diff < 0 ? '▼' : '▲';
+              delta = `<span class="progress-stat-delta ${cls}" style="font-size:0.68rem;margin-left:0.5rem;"><span aria-hidden="true">${sym}</span><span class="visually-hidden">${diff < 0 ? 'down' : 'up'} </span>${Math.abs(diff)}</span>`;
+            }
+          }
+          return `
+            <div class="progress-log-row" role="listitem">
+              <div class="progress-log-date">${e.date}</div>
+              <div>
+                <span class="progress-log-val">${e.weight}</span>
+                <span class="progress-log-unit">${e.unit || 'kg'}</span>
+                ${delta}
+              </div>
+              <div style="font-size:0.75rem;color:var(--laurel);font-style:${e.notes ? 'normal' : 'italic'};">${escapeHtml(e.notes || '')}</div>
+              <button type="button" class="progress-log-del" onclick="deleteEntry(${realIdx})" aria-label="Delete entry from ${e.date}"><span aria-hidden="true">✕</span></button>
+            </div>`;
+        }).join('');
+      }
+
+      // ── Main render ───────────────────────────────────
+      function render() {
+        const entries = getEntries();
+        updateStats(entries);
+        renderCharts(entries);
+        renderHistory(entries);
+        updateGoalStatus();
+      }
+
+      // expose delete for inline onclick
+      window.deleteEntry = deleteEntry;
+      // Charts/stats follow the unit chosen in the log form
+      document.getElementById('logUnit').addEventListener('change', render);
+      // Re-draw the charts with the new colours when the theme changes
+      new MutationObserver(() => renderCharts(getEntries()))
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      render();
+    });
+
+  </script>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>

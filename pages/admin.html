@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — FitTrack</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+  <script src="../vendor/chartjs/chart.umd.min.js"></script>
+</head>
+<body class="admin-body">
+
+  <!-- Mobile Header -->
+  <header class="admin-mobile-topbar d-lg-none">
+    <button class="admin-mobile-menu-btn" id="adminMenuToggle" aria-label="Toggle navigation">
+      <i class="bi bi-list"></i>
+    </button>
+    <a class="ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+    <div class="admin-badge" style="margin-top:0;">Admin</div>
+  </header>
+  <div class="admin-sidebar-backdrop" id="adminBackdrop"></div>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header d-flex justify-content-between align-items-center">
+        <div>
+          <a class="ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+          <div class="admin-badge">Admin Panel</div>
+        </div>
+        <button class="admin-sidebar-close d-lg-none" id="adminSidebarClose" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="admin-nav">
+        <button class="admin-nav-item active" data-tab="dashboard">
+          <i class="bi bi-grid"></i> Dashboard
+        </button>
+        <button class="admin-nav-item" data-tab="users">
+          <i class="bi bi-people"></i> Users
+        </button>
+        <button class="admin-nav-item" data-tab="exercises">
+          <i class="bi bi-card-list"></i> Exercises
+        </button>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a href="index.html" class="admin-logout-btn" style="text-decoration:none; margin-bottom: 0.5rem; text-align:left; display:block; color:var(--text);">
+          <i class="bi bi-box-arrow-up-right"></i> View Site
+        </a>
+        <a href="terms.html" class="admin-logout-btn" style="text-decoration:none; margin-bottom: 0.5rem; text-align:left; display:block; color:var(--text);">
+          <i class="bi bi-file-text"></i> Terms &amp; Conditions
+        </a>
+        <button class="admin-logout-btn" onclick="logout()">
+          <i class="bi bi-box-arrow-left"></i> Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+      
+      <!-- Dashboard Tab -->
+      <div class="admin-tab-pane active" id="tab-dashboard">
+        <h1 class="admin-page-title">Overview</h1>
+        
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon">👥</div>
+            <div class="admin-stat-info">
+              <div class="admin-stat-label">Total Users</div>
+              <div class="admin-stat-value" id="statTotalUsers">0</div>
+            </div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon">📈</div>
+            <div class="admin-stat-info">
+              <div class="admin-stat-label">Total Revenue</div>
+              <div class="admin-stat-value" id="statRevenue">€0.00</div>
+              <div class="admin-stat-sub">All purchases + renewals</div>
+            </div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon">🗓️</div>
+            <div class="admin-stat-info">
+              <div class="admin-stat-label">Revenue This Month</div>
+              <div class="admin-stat-value" id="statRevenueMonth">€0.00</div>
+              <div class="admin-stat-sub">Payments received this month</div>
+            </div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon">🔁</div>
+            <div class="admin-stat-info">
+              <div class="admin-stat-label">Monthly Recurring (MRR)</div>
+              <div class="admin-stat-value" id="statMrr">€0.00</div>
+              <div class="admin-stat-sub">Auto-renewing plans only (canceled excluded)</div>
+            </div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon">⭐</div>
+            <div class="admin-stat-info">
+              <div class="admin-stat-label">Active Subs</div>
+              <div class="admin-stat-value" id="statActiveSubs">0</div>
+              <div class="admin-stat-sub" id="statCanceling">0 canceling</div>
+            </div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon">🏋️</div>
+            <div class="admin-stat-info">
+              <div class="admin-stat-label">Exercises</div>
+              <div class="admin-stat-value" id="statExercises">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+          <div class="col-lg-8">
+            <div class="admin-card">
+              <h3 class="admin-card-title" id="newUsersTitle">User Growth (Last 6 Months)</h3>
+              <div class="admin-chart-container">
+                <canvas id="newUsersChart" role="img" aria-labelledby="newUsersTitle" aria-describedby="newUsersSummary"></canvas>
+              </div>
+              <p class="chart-summary" id="newUsersSummary"></p>
+              <details class="chart-alt">
+                <summary>Show the chart data as a table</summary>
+                <table><thead><tr><th scope="col">Month</th><th scope="col">New sign-ups</th></tr></thead><tbody id="newUsersTable"></tbody></table>
+              </details>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="admin-card h-100">
+              <h3 class="admin-card-title" id="planDistTitle">Plan Distribution</h3>
+              <div class="admin-chart-container">
+                <canvas id="planDistChart" role="img" aria-labelledby="planDistTitle" aria-describedby="planDistSummary"></canvas>
+              </div>
+              <p class="chart-summary" id="planDistSummary"></p>
+              <details class="chart-alt">
+                <summary>Show the chart data as a table</summary>
+                <table><thead><tr><th scope="col">Plan</th><th scope="col">Users</th></tr></thead><tbody id="planDistTable"></tbody></table>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+          <div class="col-lg-5">
+            <div class="admin-card h-100">
+              <h3 class="admin-card-title" id="revenueTitle">Revenue (Last 6 Months)</h3>
+              <div class="admin-chart-container">
+                <canvas id="revenueChart" role="img" aria-labelledby="revenueTitle" aria-describedby="revenueSummary"></canvas>
+              </div>
+              <p class="chart-summary" id="revenueSummary"></p>
+              <details class="chart-alt">
+                <summary>Show the chart data as a table</summary>
+                <table><thead><tr><th scope="col">Month</th><th scope="col">Revenue (simulated)</th></tr></thead><tbody id="revenueTable"></tbody></table>
+              </details>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="admin-card h-100">
+              <h3 class="admin-card-title">Revenue Breakdown</h3>
+              <div class="table-responsive" style="margin-top:1rem;">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Plan</th>
+                      <th>Billing</th>
+                      <th class="text-end">Payments</th>
+                      <th class="text-end">Renewals</th>
+                      <th class="text-end">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="revenueTableBody">
+                    <tr><td colspan="5" class="text-center" style="color:var(--laurel);padding:2rem;">Loading revenue data...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Tab -->
+      <div class="admin-tab-pane" id="tab-users">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+          <h1 class="admin-page-title mb-0">User Management</h1>
+          <div class="ex-search-wrap" style="max-width:320px; width:100%; margin:0;">
+            <span class="ex-search-icon">🔍</span>
+            <input type="search" id="userSearch" class="ex-search" placeholder="Search users..." aria-label="Search users" />
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="table-responsive">
+            <table class="admin-table" id="usersTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Plan</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <!-- User rows injected here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercises Tab -->
+      <div class="admin-tab-pane" id="tab-exercises">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+          <h1 class="admin-page-title mb-0">Exercise Management</h1>
+          <button class="btn-pear" onclick="openAddExercise()">+ Add Exercise</button>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-search-bar mb-3" style="max-width:100%;">
+            <span class="admin-search-icon">🔍</span>
+            <input type="search" id="exerciseSearch" class="admin-search-input" placeholder="Search exercises by name, muscle, or ID..." aria-label="Search exercises" />
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table" id="exercisesTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Difficulty</th>
+                  <th>Type</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="exercisesTableBody">
+                <!-- Exercise rows injected here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div class="admin-overlay" id="editUserModal">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <div class="admin-modal-icon">⚙️</div>
+        <div>
+          <div class="admin-modal-title">Edit Account</div>
+          <div class="admin-modal-sub" id="editUserSubtitle">Modify user details</div>
+        </div>
+        <button type="button" class="admin-modal-close" onclick="closeEditUser()" aria-label="Close">✕</button>
+      </div>
+      <form id="editUserForm" autocomplete="off">
+        <input type="hidden" id="editUserId" />
+        <div class="form-group-custom" style="margin-bottom:1rem;">
+          <label class="form-label-custom" for="editUserPlan">Subscription Plan</label>
+          <select id="editUserPlan" class="form-control-custom">
+            <option value="free">Free</option>
+            <option value="starter">Starter</option>
+            <option value="pro">Pro</option>
+            <option value="elite">Elite</option>
+          </select>
+          <div class="admin-field-hint" id="editUserPlanHint"></div>
+        </div>
+        <div class="form-group-custom" style="margin-bottom:1rem;">
+          <label class="form-label-custom" for="editUserAdmin">Admin Privilege</label>
+          <select id="editUserAdmin" class="form-control-custom">
+            <option value="0">Standard User</option>
+            <option value="1">Admin</option>
+          </select>
+          <div class="admin-field-hint" id="editUserAdminHint"></div>
+        </div>
+        <div class="form-group-custom" style="margin-bottom:1.5rem;">
+          <label class="form-label-custom" for="editUserAdminPass">Your Admin Password <span style="color:var(--danger);">*</span></label>
+          <input type="password" id="editUserAdminPass" class="form-control-custom" placeholder="Enter your password to confirm" autocomplete="current-password" required />
+          <div class="admin-field-hint">Changes are only applied after your password is checked.</div>
+        </div>
+        <button type="submit" class="btn-pear w-100" id="editUserSaveBtn">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ban / Unban / Delete confirmation -->
+  <div class="admin-overlay" id="userActionModal">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <div class="admin-modal-icon" id="userActionIcon">⛔</div>
+        <div>
+          <div class="admin-modal-title" id="userActionTitle">Ban User</div>
+          <div class="admin-modal-sub" id="userActionSub"></div>
+        </div>
+        <button type="button" class="admin-modal-close" onclick="closeUserAction()" aria-label="Close">✕</button>
+      </div>
+      <form id="userActionForm" autocomplete="off">
+        <div class="admin-modal-warning" id="userActionText"></div>
+        <div class="form-group-custom" style="margin-bottom:1.25rem;">
+          <label class="form-label-custom" for="userActionPass">Your Admin Password <span style="color:var(--danger);">*</span></label>
+          <input type="password" id="userActionPass" class="form-control-custom" placeholder="Enter your password to confirm" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="admin-modal-confirm" id="userActionConfirm">Confirm</button>
+        <button type="button" class="admin-modal-cancel" onclick="closeUserAction()">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Exercise Modal -->
+  <div class="admin-overlay" id="addExerciseModal">
+    <div class="admin-modal-box" style="max-width: 600px; max-height: 90vh; overflow-y: auto;">
+      <div class="admin-modal-header">
+        <div class="admin-modal-icon">🏋️</div>
+        <div>
+          <div class="admin-modal-title" id="adminExModalTitle">Add Exercise</div>
+          <div class="admin-modal-sub" id="adminExModalSub">Create a custom exercise</div>
+        </div>
+        <button type="button" class="admin-modal-close" onclick="closeAddExercise()" aria-label="Close">✕</button>
+      </div>
+      
+      <form id="addExerciseForm">
+        <div class="row g-3">
+          <div class="col-md-12">
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="addExName">Exercise Name</label>
+              <input type="text" id="addExName" class="form-control-custom" maxlength="255" required />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="addExCat">Category</label>
+              <select id="addExCat" class="form-control-custom" required>
+                <option value="chest">Chest</option>
+                <option value="back">Back</option>
+                <option value="shoulders">Shoulders</option>
+                <option value="biceps">Biceps</option>
+                <option value="triceps">Triceps</option>
+                <option value="forearms">Forearms</option>
+                <option value="core">Core</option>
+                <option value="quads">Quads</option>
+                <option value="hamstrings">Hamstrings</option>
+                <option value="glutes">Glutes</option>
+                <option value="calves">Calves</option>
+                <option value="cardio">Cardio</option>
+                <option value="fullbody">Full Body</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="addExDiff">Difficulty</label>
+              <select id="addExDiff" class="form-control-custom" required>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="addExSets">Sets</label>
+              <input type="number" id="addExSets" class="form-control-custom" value="3" min="1" max="20" required />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="addExReps">Reps</label>
+              <input type="text" id="addExReps" class="form-control-custom" placeholder="e.g. 8-12" required />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="addExRest">Rest</label>
+              <input type="text" id="addExRest" class="form-control-custom" placeholder="e.g. 60s" required />
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="addExMuscles">Muscles Worked</label>
+              <input type="text" id="addExMuscles" class="form-control-custom" placeholder="e.g. Pectorals, Triceps" required />
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="addExDescription">Description <span class="admin-optional">(optional)</span></label>
+              <textarea id="addExDescription" class="form-control-custom" rows="2" maxlength="1000" placeholder="Short description shown in the exercise popup"></textarea>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="addExDesc">Instructions (One per line)</label>
+              <textarea id="addExDesc" class="form-control-custom" rows="4" required></textarea>
+            </div>
+          </div>
+
+          <!-- Image attachments (work like e-mail attachments) -->
+          <div class="col-md-12">
+            <div class="form-group-custom">
+              <span class="form-label-custom" id="addExDemoLabel">Card / Demo Image <span class="admin-optional">(optional)</span></span>
+              <div class="attach-zone" id="attachZone-image" data-field="image">
+                <label class="attach-btn" for="addExDemoFile"><i class="bi bi-paperclip" aria-hidden="true"></i> Attach image<span class="visually-hidden"> for the card / demo image</span></label>
+                <span class="attach-hint">or drop a file here · JPG, PNG, GIF, WebP · max 5 MB</span>
+                <input type="file" id="addExDemoFile" class="attach-input visually-hidden" accept="image/jpeg,image/png,image/gif,image/webp" data-field="image" />
+              </div>
+              <div class="attach-list" id="attachList-image"></div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group-custom">
+              <span class="form-label-custom" id="addExMuscleLabel">Muscles Diagram <span class="admin-optional">(optional)</span></span>
+              <div class="attach-zone" id="attachZone-muscle_image" data-field="muscle_image">
+                <label class="attach-btn" for="addExMuscleFile"><i class="bi bi-paperclip" aria-hidden="true"></i> Attach image<span class="visually-hidden"> for the muscles diagram</span></label>
+                <span class="attach-hint">or drop a file here · JPG, PNG, GIF, WebP · max 5 MB</span>
+                <input type="file" id="addExMuscleFile" class="attach-input visually-hidden" accept="image/jpeg,image/png,image/gif,image/webp" data-field="muscle_image" />
+              </div>
+              <div class="attach-list" id="attachList-muscle_image"></div>
+            </div>
+          </div>
+        </div>
+        <input type="hidden" id="editExId" />
+        <input type="hidden" id="editExDbId" />
+        <div class="mt-4 d-flex gap-2 justify-content-between">
+          <div>
+            <button type="button" id="deleteExBtn" class="settings-danger-btn" style="display:none;" onclick="deleteCurrentExerciseFromEdit()">Delete Exercise</button>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn-outline-pear" onclick="closeAddExercise()">Cancel</button>
+            <button type="submit" class="btn-pear" id="saveExBtn">Save Exercise</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../scripts/exercises-db.js?v=2.0"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script src="../scripts/admin.js?v=3.1"></script>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — FitTrack</title>
+  <meta name="description" content="Get in touch with the FitTrack team. Send us a message, report an issue, or ask a question.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style.css?v=3.2">
+</head>
+<body>
+
+  <nav class="ft-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand ft-brand" href="index.html">Fit<span>Track</span><span class="ft-brand-dot ms-1"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="exercises.html">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+          <li class="nav-item" id="bmiNavItem"><a class="nav-link" href="bmi.html">BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="ai.html">AI Trainer</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="nav-auth-area"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="contact-hero">
+    <div class="container">
+      <div class="section-label" style="justify-content:center;">Get In Touch</div>
+      <h1 class="contact-hero-title">Contact <span style="color:var(--pear)">Us</span></h1>
+      <p class="contact-hero-desc">Have a question, feedback or a privacy request? Send a message with the form below or by email, and we will reply by email as soon as we can.</p>
+      <p class="legal-updated" style="text-align:center;">Last updated: 11 December 2026</p>
+    </div>
+  </section>
+
+  <!-- Info Cards -->
+  <section class="contact-info-section">
+    <div class="container">
+      <div class="contact-info-grid">
+        <div class="contact-info-card">
+          <div class="contact-info-icon" aria-hidden="true">📧</div>
+          <h2 class="contact-info-label">Email</h2>
+          <a href="mailto:diari.gaming2556@gmail.com" class="contact-info-value">diari.gaming2556@gmail.com</a>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon" aria-hidden="true">🌐</div>
+          <h2 class="contact-info-label">Website</h2>
+          <a href="https://diarkelmendi.shkolladigjitaleprizren.com/" class="contact-info-value" rel="noopener">diarkelmendi.shkolladigjitaleprizren.com</a>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon" aria-hidden="true">📍</div>
+          <h2 class="contact-info-label">Location</h2>
+          <span class="contact-info-value">Prizren, Kosovo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="contact-form-section">
+    <div class="container">
+      <div class="contact-form-wrapper">
+        <div class="contact-form-header">
+          <h2 class="contact-form-title">Send Us a Message</h2>
+          <p class="contact-form-subtitle">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with a star</span> are required.</p>
+        </div>
+
+        <form id="contactForm" enctype="multipart/form-data" novalidate>
+
+          <div class="contact-form-row">
+            <div class="contact-form-group">
+              <label for="contactFirstName" class="contact-label">First Name <span class="contact-required" aria-hidden="true">*</span></label>
+              <input type="text" class="contact-input" id="contactFirstName" name="First Name" placeholder="Your first name" autocomplete="given-name" required>
+            </div>
+            <div class="contact-form-group">
+              <label for="contactLastName" class="contact-label">Last Name <span class="contact-required" aria-hidden="true">*</span></label>
+              <input type="text" class="contact-input" id="contactLastName" name="Last Name" placeholder="Your last name" autocomplete="family-name" required>
+            </div>
+          </div>
+
+          <div class="contact-form-group">
+            <label for="contactEmail" class="contact-label">Email Address <span class="contact-required" aria-hidden="true">*</span></label>
+            <input type="email" class="contact-input" id="contactEmail" name="Email" placeholder="your@email.com" autocomplete="email" required>
+          </div>
+
+          <div class="contact-form-group">
+            <label for="contactSubject" class="contact-label">Subject <span class="contact-required" aria-hidden="true">*</span></label>
+            <input type="text" class="contact-input" id="contactSubject" name="Subject" placeholder="What is this about?" required>
+          </div>
+
+          <div class="contact-form-group">
+            <label for="contactMessage" class="contact-label">Message <span class="contact-required" aria-hidden="true">*</span></label>
+            <textarea class="contact-input contact-textarea" id="contactMessage" name="Message" placeholder="Tell us what you need help with..." rows="6" required></textarea>
+          </div>
+
+          <div class="contact-form-group">
+            <label class="contact-label" for="contactFile">Attachment <span style="color:var(--laurel);font-weight:400;">(optional)</span></label>
+            <div class="contact-file-upload" id="contactFileArea">
+              <input type="file" name="attachment" id="contactFile" class="visually-hidden" accept="image/*,.pdf,.doc,.docx" aria-describedby="contactFileHint">
+              <div class="contact-file-placeholder" id="contactFilePlaceholder">
+                <span class="contact-file-icon" aria-hidden="true">📎</span>
+                <span class="contact-file-text">Click or press Enter to attach an image or document</span>
+                <span class="contact-file-hint" id="contactFileHint">PNG, JPG, PDF, DOC — max 5 MB</span>
+              </div>
+              <div class="contact-file-selected" id="contactFileSelected" style="display:none;">
+                <span class="contact-file-name" id="contactFileName"></span>
+                <button type="button" class="contact-file-remove" id="contactFileRemove" aria-label="Remove attachment">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="contact-privacy-note" id="contactPrivacyNote">Your name, email, message and attachment are sent by email to the site owner and used only to answer you. They are not stored in the FitTrack database. See the <a href="privacy.html#contact-form">Privacy Policy</a>.</p>
+
+          <button type="submit" class="btn-pear contact-submit-btn" id="contactSubmitBtn" aria-describedby="contactPrivacyNote">
+            <span id="contactBtnText">Send Message</span>
+            <span id="contactBtnLoading" style="display:none;">Sending...</span>
+          </button>
+        </form>
+
+        <!-- Success message -->
+        <div class="contact-success" id="contactSuccess" style="display:none;" role="status">
+          <div class="contact-success-icon" aria-hidden="true">✅</div>
+          <h3 class="contact-success-title" id="contactSuccessTitle" tabindex="-1">Message sent</h3>
+          <p class="contact-success-desc">Thank you. We will reply to your email address as soon as we can.</p>
+          <button type="button" class="btn-outline-pear" onclick="resetContactForm()" style="margin-top:1rem;padding:0.5rem 1.5rem;">Send another message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="ft-footer">
+    <div class="container">
+      <div class="ft-footer-inner">
+        <div class="ft-footer-brand-col">
+          <div class="ft-footer-logo">Fit<span>Track</span></div>
+          <p class="ft-footer-tagline">Your personal fitness companion. Track goals, monitor progress, and unlock your peak performance.</p>
+        </div>
+        <div class="ft-footer-nav-cols">
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Product</div>
+            <a class="ft-footer-link" href="exercises.html">Exercises</a>
+            <a class="ft-footer-link" href="goals.html">Goals</a>
+            <a class="ft-footer-link" href="bmi.html">BMI Calculator</a>
+            <a class="ft-footer-link" href="ai.html">AI Trainer</a>
+            <a class="ft-footer-link" href="progress.html">Progress</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Plans</div>
+            <a class="ft-footer-link" href="pricing.html">Pricing</a>
+            <a class="ft-footer-link" href="signup.html">Get Started</a>
+            <a class="ft-footer-link" href="login.html">Log In</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Company</div>
+            <a class="ft-footer-link" href="about.html">About Us</a>
+            <a class="ft-footer-link" href="contact.html">Contact Us</a>
+            <a class="ft-footer-link" href="settings.html">Settings</a>
+          </div>
+          <div class="ft-footer-col">
+            <div class="ft-footer-col-title">Legal</div>
+            <a class="ft-footer-link" href="privacy.html">Privacy Policy</a>
+            <a class="ft-footer-link" href="terms.html">Terms &amp; Conditions</a>
+            <a class="ft-footer-link" href="cookies.html">Cookie Notice</a>
+            <a class="ft-footer-link" href="credits.html">Credits</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-footer-bottom">
+        <span class="ft-footer-copy">&copy; 2026 FitTrack &middot; a school project &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="cookies.html">Cookies</a> &middot; <a href="credits.html">Credits</a> &middot; <button type="button" class="ft-footer-cookie-btn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Cookie settings</button></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../scripts/exercises-db.js"></script>
+  <script src="../scripts/main.js?v=3.2"></script>
+  <script>
+    // Remove formSubmit specific variables that are no longer needed
+
+    // File upload handling
+    const fileArea = document.getElementById('contactFileArea');
+    const fileInput = document.getElementById('contactFile');
+    const filePlaceholder = document.getElementById('contactFilePlaceholder');
+    const fileSelected = document.getElementById('contactFileSelected');
+    const fileName = document.getElementById('contactFileName');
+    const fileRemove = document.getElementById('contactFileRemove');
+
+    fileArea.addEventListener('click', (e) => {
+      if (e.target !== fileRemove && !fileRemove.contains(e.target) && e.target !== fileInput) {
+        fileInput.click();
+      }
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        if (file.size > 5 * 1024 * 1024) {
+          setFieldError(fileInput, 'The file is too large. The maximum size is 5 MB.');
+          showToast('The file is too large. The maximum size is 5 MB.', 'error');
+          fileInput.value = '';
+          return;
+        }
+        setFieldError(fileInput, '');
+        fileName.textContent = 'Attached: ' + file.name;
+        filePlaceholder.style.display = 'none';
+        fileSelected.style.display = 'flex';
+      }
+    });
+
+    fileRemove.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.value = '';
+      filePlaceholder.style.display = '';
+      fileSelected.style.display = 'none';
+      announce('Attachment removed.');
+      fileInput.focus();
+    });
+
+    // Auto-fill name/email from logged-in user
+    const user = getUser();
+    if (user) {
+      if (user.firstname) document.getElementById('contactFirstName').value = user.firstname;
+      if (user.lastname) document.getElementById('contactLastName').value = user.lastname;
+      if (user.email) document.getElementById('contactEmail').value = user.email;
+    }
+
+    // Form validation and submission
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const firstName = document.getElementById('contactFirstName').value.trim();
+      const lastName = document.getElementById('contactLastName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const subject = document.getElementById('contactSubject').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+
+      clearFieldErrors(this);
+      const missing = [['contactFirstName', firstName, 'Please enter your first name.'], ['contactLastName', lastName, 'Please enter your last name.'],
+        ['contactEmail', email, 'Please enter your email address.'], ['contactSubject', subject, 'Please enter a subject.'],
+        ['contactMessage', message, 'Please write a message.']].filter(f => !f[1]);
+      if (missing.length) {
+        missing.forEach(f => setFieldError(document.getElementById(f[0]), f[2]));
+        showToast('Please fill in all required fields.', 'error');
+        document.getElementById(missing[0][0]).focus();
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFieldError(document.getElementById('contactEmail'), 'Please enter a valid email address.');
+        showToast('Please enter a valid email address.', 'error');
+        document.getElementById('contactEmail').focus();
+        return;
+      }
+
+      document.getElementById('contactBtnText').style.display = 'none';
+      document.getElementById('contactBtnLoading').style.display = 'inline';
+      document.getElementById('contactSubmitBtn').disabled = true;
+
+      const formData = new FormData();
+      formData.append('first_name', firstName);
+      formData.append('last_name', lastName);
+      formData.append('email', email);
+      formData.append('subject', subject);
+      formData.append('message', message);
+
+      if (fileInput.files.length > 0) {
+        formData.append('attachment', fileInput.files[0]);
+      }
+
+      try {
+        const response = await fetch('../backend/api/contact.php', {
+          method: 'POST',
+          body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.success) {
+          document.getElementById('contactForm').style.display = 'none';
+          document.getElementById('contactSuccess').style.display = 'block';
+          document.getElementById('contactSuccessTitle').focus();
+        } else {
+          showToast(data.error || 'Failed to send message. Please try again later.', 'error');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Network error. Please try again later.', 'error');
+      } finally {
+        document.getElementById('contactBtnText').style.display = '';
+        document.getElementById('contactBtnLoading').style.display = 'none';
+        document.getElementById('contactSubmitBtn').disabled = false;
+      }
+    });
+
+    function resetContactForm() {
+      document.getElementById('contactForm').reset();
+      document.getElementById('contactForm').style.display = '';
+      document.getElementById('contactSuccess').style.display = 'none';
+      document.getElementById('contactBtnText').style.display = '';
+      document.getElementById('contactBtnLoading').style.display = 'none';
+      document.getElementById('contactSubmitBtn').disabled = false;
+      filePlaceholder.style.display = '';
+      fileSelected.style.display = 'none';
+      document.getElementById('contactFirstName').focus();
+    }
+  </script>
+  <script src="../scripts/cookie-consent.js?v=3"></script>
+</body>
+</html>
