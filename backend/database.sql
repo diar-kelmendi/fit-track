@@ -256,21 +256,21 @@ PREPARE stmt FROM @s; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 -- Its password is ADMIN_PASSWORD from backend/config.php.
 -- The dummy hash is replaced with a real one on the first login.
 INSERT IGNORE INTO `users` (`firstname`, `lastname`, `dob`, `country`, `email`, `password_hash`, `subscription_plan`, `ai_messages_limit`, `is_admin`, `terms_accepted_at`)
-VALUES ('Admin', 'Master', '2000-01-01', 'Kosovo', 'admin@hotmail.com',
+VALUES ('Admin', 'Master', '2000-01-01', 'Kosovo', 'your-admin@example.com',
         '$2y$10$dummyhashwillbereplacedatfirstlogin', 'elite', 999999, 1, NOW());
 
 -- ── Demo Users (the password is not written here) ────
 INSERT IGNORE INTO `users` (`id`, `firstname`, `lastname`, `dob`, `country`, `email`, `password_hash`, `subscription_plan`, `subscription_expires`, `ai_messages_used`, `ai_messages_limit`, `is_admin`, `joined_at`) VALUES
-(5, 'Johnny', 'Miller', '1998-05-14', 'USA', 'johnny@hotmail.com', '$2y$10$O20UaH2/18C2bJxwxOZAIOHUVePG0kJ6fVHYtu33TcnJCxIZQ/WNu', 'starter', '2026-11-10 14:20:00', 6, 15, 0, '2026-05-10 14:20:00'),
-(6, 'Sarah', 'Jenkins', '1995-11-22', 'UK', 'sarah@hotmail.com', '$2y$10$O20UaH2/18C2bJxwxOZAIOHUVePG0kJ6fVHYtu33TcnJCxIZQ/WNu', 'pro', '2026-11-04 10:15:00', 18, 50, 0, '2026-06-04 10:15:00'),
-(7, 'Alex', 'Rivera', '1992-03-30', 'Spain', 'alex@hotmail.com', '$2y$10$O20UaH2/18C2bJxwxOZAIOHUVePG0kJ6fVHYtu33TcnJCxIZQ/WNu', 'elite', '2027-06-18 16:45:00', 84, 999999, 0, '2026-06-18 16:45:00'),
-(8, 'Emma', 'Watson', '1999-08-19', 'Canada', 'emma@hotmail.com', '$2y$10$O20UaH2/18C2bJxwxOZAIOHUVePG0kJ6fVHYtu33TcnJCxIZQ/WNu', 'pro', '2027-07-02 09:30:00', 22, 50, 0, '2026-07-02 09:30:00'),
-(9, 'Lucas', 'Silva', '2001-01-12', 'Brazil', 'lucas@hotmail.com', '$2y$10$O20UaH2/18C2bJxwxOZAIOHUVePG0kJ6fVHYtu33TcnJCxIZQ/WNu', 'starter', '2027-07-20 18:00:00', 5, 15, 0, '2026-07-20 18:00:00'),
-(10, 'Maya', 'Patel', '1996-09-05', 'Germany', 'maya@hotmail.com', '$2y$10$O20UaH2/18C2bJxwxOZAIOHUVePG0kJ6fVHYtu33TcnJCxIZQ/WNu', 'elite', '2026-11-12 11:10:00', 45, 999999, 0, '2026-08-12 11:10:00'),
-(11, 'David', 'Kim', '1994-04-17', 'Australia', 'david@hotmail.com', '$2y$10$O20UaH2/18C2bJxwxOZAIOHUVePG0kJ6fVHYtu33TcnJCxIZQ/WNu', 'pro', '2026-11-28 15:40:00', 12, 50, 0, '2026-08-28 15:40:00'),
-(12, 'Elena', 'Rossi', '1997-12-08', 'Italy', 'elena@hotmail.com', '$2y$10$O20UaH2/18C2bJxwxOZAIOHUVePG0kJ6fVHYtu33TcnJCxIZQ/WNu', 'starter', '2026-11-05 13:25:00', 9, 15, 0, '2026-09-05 13:25:00'),
-(13, 'Liam', 'OConnor', '1993-07-25', 'Ireland', 'liam@hotmail.com', '$2y$10$O20UaH2/18C2bJxwxOZAIOHUVePG0kJ6fVHYtu33TcnJCxIZQ/WNu', 'elite', '2027-09-19 17:50:00', 112, 999999, 0, '2026-09-19 17:50:00'),
-(14, 'Sophia', 'Novak', '2000-02-14', 'Sweden', 'sophia@hotmail.com', '$2y$10$O20UaH2/18C2bJxwxOZAIOHUVePG0kJ6fVHYtu33TcnJCxIZQ/WNu', 'free', NULL, 0, 0, 0, '2026-10-01 12:00:00');
+(5, 'Johnny', 'Miller', '1998-05-14', 'USA', 'johnny@example.com', '$2y$10$ycujrqN.MOAg.Yx/t3PzU.aMslvpWvuCnsXOibpzoUDLewFrVtZIW', 'starter', '2026-11-10 14:20:00', 6, 15, 0, '2026-05-10 14:20:00'),
+(6, 'Sarah', 'Jenkins', '1995-11-22', 'UK', 'sarah@example.com', '$2y$10$mwA7vPqjhxAeAG6ryisnLewjOoh7T4maxLv.8Lnut/piU8L3wqeYK', 'pro', '2026-11-04 10:15:00', 18, 50, 0, '2026-06-04 10:15:00'),
+(7, 'Alex', 'Rivera', '1992-03-30', 'Spain', 'alex@example.com', '$2y$10$8eOqjJNmQMX2iHmDQ6k.VOX2R8LA8UlwB.86LryAeTxLTfNQkP5UW', 'elite', '2027-06-18 16:45:00', 84, 999999, 0, '2026-06-18 16:45:00'),
+(8, 'Emma', 'Watson', '1999-08-19', 'Canada', 'emma@example.com', '$2y$10$re6x810XIT/NRdIhY5MK5uYlD5r07dah0bwbg.Y7Ymae2DlVJHWfK', 'pro', '2027-07-02 09:30:00', 22, 50, 0, '2026-07-02 09:30:00'),
+(9, 'Lucas', 'Silva', '2001-01-12', 'Brazil', 'lucas@example.com', '$2y$10$gM5MwBnl8uIsng9C7N.ie.YyJT2DLwiYsunjivtps/LHkEkb4NUEW', 'starter', '2027-07-20 18:00:00', 5, 15, 0, '2026-07-20 18:00:00'),
+(10, 'Maya', 'Patel', '1996-09-05', 'Germany', 'maya@example.com', '$2y$10$zyLV9yvSOTiM3c7EyRpq7ezcTrIqIE6f7cDyQrgfdQFKDAVEgH0jG', 'elite', '2026-11-12 11:10:00', 45, 999999, 0, '2026-08-12 11:10:00'),
+(11, 'David', 'Kim', '1994-04-17', 'Australia', 'david@example.com', '$2y$10$lWJeF9lyJ0EP1HCn/jnTrOj/xIVXchh3Z/.Aj5rNXlDP6TwPEhCI.', 'pro', '2026-11-28 15:40:00', 12, 50, 0, '2026-08-28 15:40:00'),
+(12, 'Elena', 'Rossi', '1997-12-08', 'Italy', 'elena@example.com', '$2y$10$hBzS5uERjeqk7psur8jq1.UfEWo/vN3Pk0DjVqHu4d9tOGtyU3kvu', 'starter', '2026-11-05 13:25:00', 9, 15, 0, '2026-09-05 13:25:00'),
+(13, 'Liam', 'OConnor', '1993-07-25', 'Ireland', 'liam@example.com', '$2y$10$hOx2Ao5Nn04golUnbe.jN.uWMmqMl3CdcxcSh468RmV9L4s0ngvTa', 'elite', '2027-09-19 17:50:00', 112, 999999, 0, '2026-09-19 17:50:00'),
+(14, 'Sophia', 'Novak', '2000-02-14', 'Sweden', 'sophia@example.com', '$2y$10$RGBiZp1lM7hzCnaXcozS1.eIONmO0tbaJpIjaVrI9RvdCHZI5TYYK', 'free', NULL, 0, 0, 0, '2026-10-01 12:00:00');
 
 -- ── Demo Payments ──────────────────────────────────────
 INSERT IGNORE INTO `payments` (`id`, `user_id`, `amount`, `plan`, `billing_cycle`, `type`, `period_start`, `period_end`, `created_at`) VALUES
@@ -308,7 +308,7 @@ WHERE is_admin = 1
 
 -- The admin master can never lose admin or be banned
 UPDATE `users` SET is_admin = 1, is_banned = 0, banned_at = NULL
-WHERE email = 'admin@hotmail.com' AND (is_admin <> 1 OR is_banned <> 0);
+WHERE email = 'your-admin@example.com' AND (is_admin <> 1 OR is_banned <> 0);
 
 -- Saved favourites of admin exercises used id = 162 + database id; they now use
 -- 100000 + database id (stable even when built-in exercises are added)

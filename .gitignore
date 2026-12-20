@@ -44,3 +44,10 @@ $RECYCLE.BIN/
 
 # Logs
 *.log
+
+# Teacher copy and demo-site helpers (not part of the public project)
+TEACHER-SETUP.txt
+backend/tools/demo_reset.php
+backend/tools/make_demo_snapshot.php
+backend/tools/make_fake_demo_snapshot.php
+backend/tools/test_demo_reset.php

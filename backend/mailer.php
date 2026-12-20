@@ -12,16 +12,15 @@ use PHPMailer\PHPMailer\PHPMailer;
 
 /**
  * Addresses the site must NEVER email. They are login names only:
- *  - ADMIN_EMAIL (admin@hotmail.com) belongs to someone else;
- *  - the demo accounts from database.sql use made-up addresses on real
- *    mail providers, which may belong to real people.
+ *  - ADMIN_EMAIL: a login name only, never a mailbox the site should write to;
+ *  - the demo accounts from database.sql (made-up @example.com addresses).
  */
 function neverEmailList(): array {
     return array_map('strtolower', [
         ADMIN_EMAIL,
-        'johnny@hotmail.com', 'sarah@hotmail.com', 'alex@hotmail.com', 'emma@hotmail.com',
-        'lucas@hotmail.com', 'maya@hotmail.com', 'david@hotmail.com', 'elena@hotmail.com',
-        'liam@hotmail.com', 'sophia@hotmail.com',
+        'johnny@example.com', 'sarah@example.com', 'alex@example.com', 'emma@example.com',
+        'lucas@example.com', 'maya@example.com', 'david@example.com', 'elena@example.com',
+        'liam@example.com', 'sophia@example.com',
     ]);
 }
 
