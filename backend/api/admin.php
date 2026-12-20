@@ -15,6 +15,7 @@
 //  * Admins cannot be banned or deleted while they are admin — de-admin them first.
 // ═══════════════════════════════════════════════════════
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../demo_reset.php'; // nightly demo reset (only when DEMO_MODE is on)
 require_once __DIR__ . '/../subscription.php';
 setCorsHeaders();
 

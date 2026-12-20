@@ -3,7 +3,9 @@
 // FitTrack — Contact form → email to the site owner (OWNER_EMAIL)
 // ═══════════════════════════════════════════════════════
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../demo_reset.php';
 require_once __DIR__ . '/../mailer.php';
+require_once __DIR__ . '/../upload_guard.php';
 
 setCorsHeaders();
 
@@ -29,15 +31,22 @@ $lastName  = mb_substr(str_replace(["\r", "\n"], ' ', $lastName), 0, 100);
 $subject   = mb_substr(str_replace(["\r", "\n"], ' ', $subject), 0, 200);
 $message   = mb_substr($message, 0, 5000);
 
+// Attachment: images only (JPG, PNG, WebP). upload_guard.php checks the real type and
+// re-saves a clean copy in the temp folder; only that copy is emailed, then deleted.
 $attachment = null;
-if (isset($_FILES['attachment']) && $_FILES['attachment']['error'] === UPLOAD_ERR_OK) {
-    if ($_FILES['attachment']['size'] > 5 * 1024 * 1024) {
-        jsonResponse(['error' => 'The file is too large. The maximum size is 5 MB.'], 400);
-    }
+try {
+    $cleanName = saveUploadedImage('attachment', 'The attachment', sys_get_temp_dir(), 'ft_contact_');
+} catch (ImageUploadException $e) {
+    jsonResponse(['error' => $e->getMessage()], $e->httpCode);
+}
+if ($cleanName !== null) {
+    $base = preg_replace('/[^A-Za-z0-9_-]+/', '_', pathinfo($_FILES['attachment']['name'], PATHINFO_FILENAME));
     $attachment = [
-        'path' => $_FILES['attachment']['tmp_name'],
-        'name' => basename($_FILES['attachment']['name']),
+        'path' => sys_get_temp_dir() . DIRECTORY_SEPARATOR . $cleanName,
+        'name' => (trim($base, '_') !== '' ? mb_substr(trim($base, '_'), 0, 60) : 'attachment')
+                  . '.' . pathinfo($cleanName, PATHINFO_EXTENSION),
     ];
+    register_shutdown_function(fn() => @unlink($attachment['path']));
 }
 
 $h = fn($v) => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');

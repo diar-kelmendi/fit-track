@@ -906,7 +906,53 @@ function appendFloatMessage(role, text) {
   msgs.scrollTop = msgs.scrollHeight;
 }
 
+// Site switches from the backend config: { demo: DEMO_MODE, ai: AI_ENABLED }.
+// Asked once per browser tab, then remembered. If the server can't be reached,
+// assume a normal site (ai.php still refuses on its own when AI is off).
+let siteInfoPromise = null;
+function getSiteInfo() {
+  if (!siteInfoPromise) {
+    siteInfoPromise = (async () => {
+      try {
+        const cached = JSON.parse(sessionStorage.getItem('ft_site') || 'null');
+        if (cached && typeof cached.ai === 'boolean') return cached;
+      } catch (e) { /* ignore a broken cache */ }
+      try {
+        const res = await fetch('../backend/api/site.php', { credentials: 'include' });
+        const data = await res.json();
+        const info = { demo: data.demo === true, ai: data.ai !== false };
+        sessionStorage.setItem('ft_site', JSON.stringify(info));
+        return info;
+      } catch (e) {
+        return { demo: false, ai: true };
+      }
+    })();
+  }
+  return siteInfoPromise;
+}
+window.getSiteInfo = getSiteInfo;
+
+// AI_ENABLED = false: hide every link to the AI Trainer (nav, footer, buttons) — see .ft-ai-off in style.css
+async function applyAiSwitch() {
+  if (!(await getSiteInfo()).ai) document.documentElement.classList.add('ft-ai-off');
+}
+
+// "Demo site: data resets every night." — shown only on the public demo copy (DEMO_MODE)
+async function showDemoNotice() {
+  if (!(await getSiteInfo()).demo || document.querySelector('.ft-demo-note')) return;
+  const note = document.createElement('p');
+  note.className = 'ft-demo-note';
+  note.setAttribute('role', 'note');
+  note.textContent = 'Demo site: data resets every night.';
+  const host = document.querySelector('.ft-footer-bottom') || document.querySelector('.auth-legal-footer');
+  if (host) host.appendChild(note);
+  else { note.classList.add('ft-demo-note-standalone'); document.body.appendChild(note); }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+
+  showDemoNotice();
+  applyAiSwitch();
 
   // Sync the stored user with the server in the background, then fix the
   // navbar plan badge if the plan changed on the server (renewal, expiry, admin change)

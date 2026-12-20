@@ -8,6 +8,7 @@
 // Prices are decided here on the server — never trusted from the browser.
 // ═══════════════════════════════════════════════════════
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../demo_reset.php'; // nightly demo reset (only when DEMO_MODE is on)
 require_once __DIR__ . '/../subscription.php';
 setCorsHeaders();
 

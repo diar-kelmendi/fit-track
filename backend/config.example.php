@@ -23,8 +23,20 @@ define('SMTP_PASS', 'your-gmail-app-password');   // a Gmail app password, not y
 define('SMTP_PORT', 465); // or 587
 
 // ── Admin credentials (for first-time hash) ──────────
-define('ADMIN_EMAIL',    'admin@hotmail.com');
+define('ADMIN_EMAIL',    'your-admin@example.com');
 define('ADMIN_PASSWORD', 'choose-a-strong-admin-password'); // used once, on the admin's first login
+
+// ── Public demo site ──────────────────────────────────
+// true  = the site restores the demo data from backend/demo/demo-snapshot.sql
+//         every night (first request after midnight, or the cron job in
+//         backend/tools/demo_reset.php) and shows "Demo site: data resets every night."
+// false = normal site (keep false on your own computer, or your data is reset too)
+define('DEMO_MODE', false);
+
+// ── AI Trainer ────────────────────────────────────────
+// false = the AI Trainer is hidden on every page and backend/api/ai.php refuses
+//         all requests (nothing is sent to NVIDIA). true = AI Trainer on.
+define('AI_ENABLED', true);
 
 // ── PDO Connection ────────────────────────────────────
 function getDB() {

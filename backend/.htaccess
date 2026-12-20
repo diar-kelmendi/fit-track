@@ -1,0 +1,2 @@
+# Nothing in backend/ may be requested directly, except backend/api/ (see its own .htaccess)
+Require all denied

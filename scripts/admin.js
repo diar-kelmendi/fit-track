@@ -532,7 +532,7 @@ function renderExercisesTable() {
 // For each field we remember: a newly picked file, the image already saved on
 // the server, and whether the saved one should be removed.
 const ATTACH_MAX_BYTES = 5 * 1024 * 1024;
-const ATTACH_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+const ATTACH_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const attachments = {
   image:        { file: null, previewUrl: null, existing: null, removed: false },
   muscle_image: { file: null, previewUrl: null, existing: null, removed: false, existingAuto: false }
@@ -564,7 +564,7 @@ function formatBytes(n) {
 
 function attachFile(field, file) {
   if (!ATTACH_TYPES.includes(file.type)) {
-    showToast(`"${file.name}" is not a JPG, PNG, GIF or WebP image.`, 'error');
+    showToast(`"${file.name}" is not a JPG, PNG or WebP image.`, 'error');
     return;
   }
   if (file.size > ATTACH_MAX_BYTES) {

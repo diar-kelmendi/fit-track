@@ -3,7 +3,13 @@
 // FitTrack — AI Chat Proxy (NVIDIA NIM Models)
 // ═══════════════════════════════════════════════════════
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../demo_reset.php'; // nightly demo reset (only when DEMO_MODE is on)
 setCorsHeaders();
+
+// AI_ENABLED = false in config.php: the AI Trainer is switched off, nothing is ever sent to NVIDIA
+if (!aiEnabled()) {
+    jsonResponse(['error' => 'The AI Trainer is turned off on this site.', 'ai_disabled' => true], 403);
+}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     jsonResponse(['error' => 'POST required'], 405);
@@ -126,8 +132,6 @@ $modelsToTry = array_values(array_unique(array_filter([
     $requestedModel,
     $primaryModel,
     'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
-    'meta/llama-3.2-11b-vision-instruct',
-    'google/gemma-4-31b-it',
     'nvidia/nemotron-3.5-lightning-30b-a3b'
 ])));
 

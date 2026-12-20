@@ -3,6 +3,7 @@
 // FitTrack — Authentication API
 // ═══════════════════════════════════════════════════════
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../demo_reset.php'; // nightly demo reset (only when DEMO_MODE is on)
 require_once __DIR__ . '/../subscription.php';
 setCorsHeaders();
 startSessionSafe();
@@ -222,6 +223,10 @@ switch ($action) {
 
         if (!empty($data['new_password'])) {
             if (!$passwordOk) jsonResponse(['error' => 'Current password is incorrect.', 'field' => 'current_password'], 403);
+            // Public demo: the shared demo admin login must keep working for everyone
+            if (demoModeOn() && isMasterAdminEmail($meRow['email'])) {
+                jsonResponse(['error' => 'The demo admin password cannot be changed on the demo site.', 'field' => 'new_password'], 403);
+            }
             if (strlen($data['new_password']) < 8) jsonResponse(['error' => 'The new password must have at least 8 characters.', 'field' => 'new_password'], 400);
             $fields[] = 'password_hash = ?';
             $params[] = password_hash($data['new_password'], PASSWORD_DEFAULT);

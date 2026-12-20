@@ -15,8 +15,17 @@ backups/
 # Empty notes file
 whatneedschanging.txt
 
-# Files uploaded through the admin panel (created while the site runs)
-uploads/
+# Files uploaded through the admin panel (created while the site runs).
+# Only the folder's security rules (.htaccess) are part of the code.
+uploads/*
+!uploads/.htaccess
+
+# Demo snapshot (emails + password hashes) and the nightly-reset state/lock files
+backend/demo/
+
+# Builds made for sending (zip of the site, SQL dumps with real data)
+*.zip
+*-with-data.sql
 
 # OS files
 Thumbs.db

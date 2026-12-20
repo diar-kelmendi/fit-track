@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
   <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../style/style.css?v=3.2">
+  <link rel="stylesheet" href="../style/style.css?v=3.3">
 </head>
 <body>
 
@@ -107,11 +107,11 @@
           <div class="contact-form-group">
             <label class="contact-label" for="contactFile">Attachment <span style="color:var(--laurel);font-weight:400;">(optional)</span></label>
             <div class="contact-file-upload" id="contactFileArea">
-              <input type="file" name="attachment" id="contactFile" class="visually-hidden" accept="image/*,.pdf,.doc,.docx" aria-describedby="contactFileHint">
+              <input type="file" name="attachment" id="contactFile" class="visually-hidden" accept="image/jpeg,image/png,image/webp" aria-describedby="contactFileHint">
               <div class="contact-file-placeholder" id="contactFilePlaceholder">
                 <span class="contact-file-icon" aria-hidden="true">📎</span>
-                <span class="contact-file-text">Click or press Enter to attach an image or document</span>
-                <span class="contact-file-hint" id="contactFileHint">PNG, JPG, PDF, DOC — max 5 MB</span>
+                <span class="contact-file-text">Click or press Enter to attach an image</span>
+                <span class="contact-file-hint" id="contactFileHint">JPG, PNG or WebP image — max 5 MB</span>
               </div>
               <div class="contact-file-selected" id="contactFileSelected" style="display:none;">
                 <span class="contact-file-name" id="contactFileName"></span>
@@ -185,7 +185,7 @@
 
   <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="../scripts/exercises-db.js"></script>
-  <script src="../scripts/main.js?v=3.2"></script>
+  <script src="../scripts/main.js?v=3.3"></script>
   <script>
     // Remove formSubmit specific variables that are no longer needed
 
@@ -206,6 +206,12 @@
     fileInput.addEventListener('change', () => {
       if (fileInput.files.length > 0) {
         const file = fileInput.files[0];
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+          setFieldError(fileInput, 'Only JPG, PNG or WebP images can be attached.');
+          showToast('Only JPG, PNG or WebP images can be attached.', 'error');
+          fileInput.value = '';
+          return;
+        }
         if (file.size > 5 * 1024 * 1024) {
           setFieldError(fileInput, 'The file is too large. The maximum size is 5 MB.');
           showToast('The file is too large. The maximum size is 5 MB.', 'error');

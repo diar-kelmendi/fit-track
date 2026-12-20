@@ -11,13 +11,13 @@
 //                                             from the "muscles" text: ex_automuscle_*.png)
 // ═══════════════════════════════════════════════════════
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../demo_reset.php';
 require_once __DIR__ . '/../muscle_map.php';
+require_once __DIR__ . '/../upload_guard.php';
 setCorsHeaders();
 
 const EX_CATEGORIES   = ['chest','back','shoulders','biceps','triceps','forearms','core','quads','hamstrings','glutes','calves','cardio','fullbody'];
 const EX_DIFFICULTIES = ['beginner','intermediate','advanced'];
-const EX_MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
-const EX_IMAGE_TYPES  = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'];
 const EX_UPLOAD_REL   = 'uploads/exercises/';
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -60,35 +60,17 @@ function deleteExerciseFile(?string $relPath): void {
 
 /**
  * Validate and store one uploaded image. Returns the relative path, null if no file was sent.
- * The file type is detected from the file's content (not its name or the browser's claim),
- * and the extension is chosen by us — so nothing but real images can ever be saved.
+ * upload_guard.php checks the real type (JPG/PNG/WebP only), re-saves the pixels with GD
+ * and picks a random name — so nothing but clean images can ever be saved.
  */
 function storeUploadedImage(string $field, string $prefix, string $uploadDir): ?string {
-    if (!isset($_FILES[$field]) || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE) return null;
-    $f = $_FILES[$field];
     $label = $field === 'image' ? 'Card image' : 'Muscles image';
-
-    if ($f['error'] === UPLOAD_ERR_INI_SIZE || $f['error'] === UPLOAD_ERR_FORM_SIZE) {
-        jsonResponse(['error' => "$label is too large (max 5 MB)."], 400);
+    try {
+        $name = saveUploadedImage($field, $label, $uploadDir, $prefix);
+    } catch (ImageUploadException $e) {
+        jsonResponse(['error' => $e->getMessage()], $e->httpCode);
     }
-    if ($f['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) {
-        jsonResponse(['error' => "$label could not be uploaded (error code {$f['error']}). Please try again."], 400);
-    }
-    if ($f['size'] > EX_MAX_IMAGE_BYTES) {
-        jsonResponse(['error' => "$label is too large (max 5 MB)."], 400);
-    }
-    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
-    if (!isset(EX_IMAGE_TYPES[$mime]) || @getimagesize($f['tmp_name']) === false) {
-        jsonResponse(['error' => "$label must be a JPG, PNG, GIF or WebP image."], 400);
-    }
-    if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true)) {
-        jsonResponse(['error' => 'The uploads/exercises folder could not be created.'], 500);
-    }
-    $name = $prefix . bin2hex(random_bytes(8)) . '.' . EX_IMAGE_TYPES[$mime];
-    if (!move_uploaded_file($f['tmp_name'], $uploadDir . $name)) {
-        jsonResponse(['error' => "$label could not be saved on the server (check folder permissions)."], 500);
-    }
-    return EX_UPLOAD_REL . $name;
+    return $name === null ? null : EX_UPLOAD_REL . $name;
 }
 
 /** Generate the muscles diagram from the muscles text. Returns the relative path or null. */

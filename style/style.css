@@ -7518,3 +7518,17 @@ p a:not([class]), li a:not([class]), .about-value-desc a, .ft-notice a { text-de
 /* YouTube link: darker red so white text has AA contrast (5.9:1) */
 .ex-yt-btn { background: #cc0000 !important; border-color: #cc0000 !important; color: #ffffff !important; }
 .ex-yt-btn:hover { background: #a30000 !important; border-color: #a30000 !important; }
+
+/* Demo notice (public demo copy only, see showDemoNotice in main.js) — laurel on the dark footer and #5b6170 on light are both AA */
+.ft-demo-note { margin: 0; font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--laurel); }
+.ft-footer-bottom .ft-demo-note { flex-basis: 100%; }
+.auth-legal-footer .ft-demo-note { margin-top: 0.5rem; }
+.ft-demo-note-standalone { text-align: center; padding: 0.75rem 1rem; }
+
+/* AI_ENABLED = false: no links to the AI Trainer anywhere (main.js adds .ft-ai-off to <html>) */
+.ft-ai-off a[href="ai.html"],
+.ft-ai-off li.nav-item:has(> a[href="ai.html"]) { display: none !important; }
+
+/* AI Trainer: privacy warning above the message box */
+.ai-personal-warning { margin: 0 0 0.5rem; padding: 0.45rem 0.75rem; border-left: 3px solid var(--warning); background: rgba(255,153,0,0.08); color: var(--ceiling-white); font-size: 0.8rem; border-radius: 4px; }
+[data-theme="light"] .ai-personal-warning { color: #1f2937; background: #fff4e5; border-left-color: #b45309; }

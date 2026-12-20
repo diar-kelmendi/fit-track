@@ -1,0 +1,11 @@
+# FitTrack - keep non-public files private (Apache 2.4)
+Options -Indexes
+DirectoryIndex index.html
+
+# hidden files and leftover/backup/data/doc files can never be downloaded
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<FilesMatch "(?i)(\.(bak|old|orig|save|swp|sql|log|ini|inc|sh|md|txt|zip|gz|tar|dist|example|php~)|~)$">
+    Require all denied
+</FilesMatch>

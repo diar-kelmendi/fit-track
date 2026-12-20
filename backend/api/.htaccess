@@ -1,0 +1,2 @@
+# The browser calls these API scripts; they run on the server and return JSON only.
+Require all granted

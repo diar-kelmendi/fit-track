@@ -9,7 +9,7 @@
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <link href="../vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
   <link href="../vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../style/style.css?v=3.2">
+  <link rel="stylesheet" href="../style/style.css?v=3.3">
   <style>
     .ai-msg-bar-wrap {
       background: rgba(150, 153, 140, 0.2);
@@ -60,6 +60,16 @@
       </div>
     </div>
   </nav>
+
+  <!-- ── AI turned off on this site (config AI_ENABLED = false) ── -->
+  <div class="ai-blocked" id="aiBlockedOff" style="display:none;">
+    <div class="ai-blocked-icon" aria-hidden="true">🤖</div>
+    <h2 class="ai-blocked-title">AI Trainer is turned off</h2>
+    <p class="ai-blocked-desc">The AI Trainer is switched off on this site. All other features work as usual.</p>
+    <div class="ai-blocked-actions">
+      <a href="exercises.html" class="btn-pear ai-blocked-btn">Browse Exercises</a>
+    </div>
+  </div>
 
   <!-- ── BLOCKED: Guest ── -->
   <div class="ai-blocked" id="aiBlockedGuest" style="display:none;">
@@ -181,10 +191,11 @@
           <div class="ai-action-cards" id="aiActionCards" style="display:none;" role="region" aria-label="Suggestions you can save"></div>
 
           <div class="ai-input-area">
+            <p class="ai-personal-warning" id="aiPersonalWarning" role="note"><strong>Don&#39;t type personal details</strong> (full name, address, phone number, passwords, health records) in the chat.</p>
             <div class="ai-input-wrap">
               <label for="aiInput" class="visually-hidden">Your message to the AI Trainer</label>
               <textarea id="aiInput" class="ai-input" placeholder="Ask me anything about fitness..."
-                rows="1" aria-describedby="aiInputNote"></textarea>
+                rows="1" aria-describedby="aiPersonalWarning aiInputNote"></textarea>
               <button type="button" class="ai-send-btn" id="aiSendBtn" onclick="sendMessage()" aria-label="Send message"><span aria-hidden="true">➤</span></button>
             </div>
             <div class="ai-input-note" id="aiInputNote">Enter sends, Shift+Enter adds a new line. Your messages and body metrics are sent to NVIDIA to create the answer (<a href="privacy.html#ai-trainer">details</a>). AI can make mistakes and is not medical advice.</div>
@@ -218,7 +229,7 @@
 
   <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="../scripts/exercises-db.js"></script>
-  <script src="../scripts/main.js?v=3.2"></script>
+  <script src="../scripts/main.js?v=3.3"></script>
   <script>
     // The API key is now securely managed by the local server.py proxy.
     // If you need to change it, please edit server.py directly.
@@ -661,6 +672,11 @@ GENERAL RULES:
           openAIConsent();
           return;
         }
+        if (data.ai_disabled) {
+          sessionStorage.removeItem('ft_site');
+          window.location.reload();
+          return;
+        }
         if (!response.ok || data.error) {
           const errMsg = data.error?.message || data.error || `Server returned ${response.status}`;
           throw new Error(errMsg);
@@ -1016,7 +1032,11 @@ GENERAL RULES:
       }
     });
 
-    init();
+    // AI_ENABLED = false on the server: show the "turned off" panel instead of the chat
+    getSiteInfo().then(info => {
+      if (info.ai) { init(); return; }
+      document.getElementById('aiBlockedOff').style.display = 'block';
+    });
   </script>
 
   <footer class="ft-footer">

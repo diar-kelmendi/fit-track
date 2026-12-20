@@ -8,6 +8,7 @@
 //   DELETE ?all=1           delete all entries of the user
 // ═══════════════════════════════════════════════════════
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../demo_reset.php'; // nightly demo reset (only when DEMO_MODE is on)
 setCorsHeaders();
 
 $userId = requireAuth();
